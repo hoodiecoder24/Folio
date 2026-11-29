@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folio monogram: bold white F on near black, lime accent. -->
+<!-- Status bar icon: solid white, the system tints it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="54" android:viewportHeight="54">
+    <group android:translateX="-27" android:translateY="-27">
+        <path android:fillColor="#FFFFFF" android:pathData="M41,33H69V43H51V50H63V59H51V75H41Z M59.5,70.5a4.5,4.5 0,1 0,9 0a4.5,4.5 0,1 0,-9 0Z" />
+    </group>
+</vector>

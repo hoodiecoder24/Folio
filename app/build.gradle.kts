@@ -20,7 +20,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.pennywiseai.tracker"
+        applicationId = "com.folio.money"
+        // Folio: hides upstream's tip-jar / Pro prompts, which pay the original developer.
+        buildConfigField("boolean", "SHOW_UPSTREAM_SUPPORT", "false")
         minSdk = 26
         targetSdk = 36
         versionCode = 111
@@ -225,6 +227,8 @@ baselineProfile {
 // release has no isProfileable and no src/benchmarkSeed.
 val benchmarkBuildTypes = listOf("benchmarkRelease", "nonMinifiedRelease")
 android.sourceSets {
+    // Folio branding overlay (scripts/folio-strings.py): flavor resources outrank main.
+    listOf("fdroid", "standard").forEach { maybeCreate(it).res.directories.add("src/folio/res") }
     benchmarkBuildTypes.forEach { maybeCreate(it).kotlin.directories.add("src/benchmarkSeed/java") }
 }
 androidComponents.onVariants { variant ->

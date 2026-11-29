@@ -1,5 +1,7 @@
 <a name="top"></a>
-[![PennyWise: no typing, your bank SMS does it](banner.png)](https://github.com/sarim2000/pennywiseai-tracker)
+![Folio](folio-banner.svg)
+
+> Folio is a modified version of PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026.
 
 [![GitHub release](https://img.shields.io/github/v/release/sarim2000/pennywiseai-tracker)](https://github.com/sarim2000/pennywiseai-tracker/releases)
 [![F-Droid](https://img.shields.io/f-droid/v/com.pennywiseai.tracker?color=1976d2)](https://f-droid.org/packages/com.pennywiseai.tracker/)

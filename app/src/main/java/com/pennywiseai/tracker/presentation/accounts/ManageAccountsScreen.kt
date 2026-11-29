@@ -312,7 +312,7 @@ fun ManageAccountsScreen(
 
                 // F-Droid tip nudge after a merge — persists past the transient
                 // success banner; tapping opens the tip jar and dismisses it.
-                if (uiState.showSupportNudge) {
+                if (uiState.showSupportNudge && com.pennywiseai.tracker.BuildConfig.SHOW_UPSTREAM_SUPPORT) {
                     item {
                         Box(Modifier.padding(bottom = Spacing.sm)) {
                             SupportNudgeCard(onClick = {

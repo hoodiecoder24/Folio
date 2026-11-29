@@ -230,7 +230,7 @@ fun SettingsScreen(
             SettingsShortcutTiles(state = hub, onNavigate = navigate)
 
             // Its own block, high on the page: the highest-discoverability slot.
-            SettingsGroup {
+            if (com.pennywiseai.tracker.BuildConfig.SHOW_UPSTREAM_SUPPORT) SettingsGroup {
                 if (isFdroidBuild) {
                     SettingsNavItem(
                         icon = Icons.Default.Favorite,
@@ -427,6 +427,14 @@ fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = Spacing.md),
+                textAlign = TextAlign.Center
+            )
+            // AGPL §5 notice: Folio is a modified PennyWise.
+            Text(
+                text = stringResource(R.string.folio_attribution),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
         }

@@ -273,7 +273,7 @@ fun ExportTransactionsDialog(
                         }
 
                         // F-Droid-only, frequency-capped tip-jar nudge.
-                        if (showSupportNudge) {
+                        if (showSupportNudge && com.pennywiseai.tracker.BuildConfig.SHOW_UPSTREAM_SUPPORT) {
                             Spacer(modifier = Modifier.height(12.dp))
                             SupportNudgeCard(onClick = { showSupportDialog = true })
                         }

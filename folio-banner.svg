@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+  <rect width="1280" height="400" fill="#0E0F0C"/>
+  <g transform="translate(140 74) scale(2.4)">
+    <rect width="108" height="108" rx="24" fill="#1A1C17"/>
+    <path fill="#FFFFFF" d="M41,33H69V43H51V50H63V59H51V75H41Z"/>
+    <circle cx="64" cy="70.5" r="4.5" fill="#C8F169"/>
+  </g>
+  <text x="470" y="230" fill="#FFFFFF" font-family="Helvetica, Arial, sans-serif" font-size="140" font-weight="800">Folio</text>
+  <text x="474" y="292" fill="#C8F169" font-family="Helvetica, Arial, sans-serif" font-size="34">Your bank SMS, tracked on your phone</text>
+</svg>
