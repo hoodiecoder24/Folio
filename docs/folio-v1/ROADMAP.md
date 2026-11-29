@@ -96,14 +96,14 @@ later for GitHub Pages settings and releases.
 - **Check:** `scripts/folio-strings.py` regenerated; manual grep of on-screen strings for
   "PennyWise" finds only the attribution and factual upstream references.
 
-### FOL-7 · Green app icon to match Sprig · `Claude` · P2 · Todo
+### FOL-7 · Green app icon to match Sprig · `Claude` · P2 · Done
 - **Change:** `app/src/folio/res/mipmap-anydpi-v26/*`, `values/folio_icon.xml`,
   `drawable/ic_notification.xml`, `drawable-nodpi/share_card_logo.xml`, `folio-banner.svg`:
   Sprig head on green.
 - **Check:** launcher, themed (monochrome) and notification icons render; APK `aapt2 dump
   badging` shows the icon.
 
-### FOL-8 · M1 APK · `Claude` · P2 · Todo
+### FOL-8 · M1 APK · `Claude` · P2 · Done
 - **Check:** `Folio-M1.apk` on the Desktop.
 
 ---
@@ -285,3 +285,11 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   FOL-30 Data safety, along with the AI-access relay (ai.pennywise.zynth.dev).
   **Test on the phone:** Settings → Help shows FAQ, Report an issue, Rate; Report opens
   the Folio GitHub issues page.
+- **FOL-7 · Done.** Launcher icon is Sprig in soft mint with deep-green eyes on a #16A34A
+  tile; themed (monochrome) icon, notification glyph (eyes cut out), share-card logo and
+  README banner use the same geometry as the in-app Sprig. Generated from one script so
+  they never drift. Check: `assembleFdroidDebug` compiles and links every vector.
+  **Test on the phone:** home-screen icon is a green tile with Sprig; with themed icons on
+  (Android 13+) Sprig follows the wallpaper tint; notifications show a small Sprig.
+- **FOL-8 · Done.** `Folio-M1.apk` (F-Droid debug, installs as `com.folio.money.debug`) is on
+  the Desktop. M1 is complete except FOL-4b (Sprig leaf animations, P3), kept for later.

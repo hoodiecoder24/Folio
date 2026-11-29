@@ -1,11 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Folio monogram: bold white F on near black, lime accent. -->
+<!-- Folio's Sprig icon (generated). Folio is a modified version of PennyWise AI by
+     Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="96dp" android:height="96dp"
     android:viewportWidth="72" android:viewportHeight="72">
     <group android:translateX="-18" android:translateY="-18">
-        <path android:fillColor="#0E0F0C" android:pathData="M0,0H108V108H0Z" />
-        <path android:fillColor="#FFFFFF" android:pathData="M41,33H69V43H51V50H63V59H51V75H41Z" />
-        <path android:fillColor="#C8F169" android:pathData="M59.5,70.5a4.5,4.5 0,1 0,9 0a4.5,4.5 0,1 0,-9 0Z" />
+    <path android:fillColor="#16A34A" android:pathData="M0,0H108V108H0Z" />
+    <group android:scaleX="0.72" android:scaleY="0.72" android:translateX="18" android:translateY="18">
+        <path android:fillColor="#ECFDF5" android:pathData="M49,30 C45,21 37,16 26,18 C28,28 37,33 49,30 Z" />
+        <path android:fillColor="#ECFDF5" android:pathData="M51,28 C56,17 66,11 78,13 C76,25 65,31 51,28 Z" />
+        <path android:fillColor="#ECFDF5" android:pathData="M47.75,27 L52.25,27 L52.25,40 L47.75,40 Z" />
+        <path android:fillColor="#ECFDF5" android:pathData="M24,62 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0 Z" />
+        <path android:fillColor="#14532D" android:pathData="M35.6,60 a3.4,5 0 1,0 6.8,0 a3.4,5 0 1,0 -6.8,0 Z M57.6,60 a3.4,5 0 1,0 6.8,0 a3.4,5 0 1,0 -6.8,0 Z" />
+    </group>
     </group>
 </vector>
