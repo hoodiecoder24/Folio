@@ -454,6 +454,12 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
+            TextButton(
+                onClick = { openLink(Constants.Links.FOLIO_PRIVACY_URL) },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.folio_privacy_policy))
+            }
         }
     }
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-package=com.pennywiseai.tracker.debug
+# Folio: the debug build is com.folio.money.debug; SEED_PACKAGE overrides it.
+package="${SEED_PACKAGE:-com.folio.money.debug}"
 result="$(adb shell am broadcast -f 32 -n "$package/com.pennywiseai.tracker.debug.DemoSeedReceiver")"
 printf '%s\n' "$result"
 [[ "$result" == *"Broadcast completed: result=-1"* ]]

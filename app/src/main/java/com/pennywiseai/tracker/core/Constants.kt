@@ -120,6 +120,9 @@ object Constants {
         /** Folio's own repo and issue tracker (Folio is a modified PennyWise, AGPL v3). */
         const val FOLIO_GITHUB_URL = "https://github.com/hoodiecoder24/Folio"
         const val FOLIO_ISSUES_URL = "$FOLIO_GITHUB_URL/issues/new/choose"
+
+        /** Folio's privacy policy, published from docs/privacy with GitHub Pages. */
+        const val FOLIO_PRIVACY_URL = "https://hoodiecoder24.github.io/Folio/privacy/"
         const val WEB_PARSER_URL = "https://pennywise.zynth.dev"
         /** Where Pro is sold. The Play upgrade sheet shows it as plain text only — never a link. */
         const val PRO_PAGE_URL = "$WEB_PARSER_URL/pro"

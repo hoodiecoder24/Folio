@@ -45,4 +45,5 @@
     <string name="folio_more_advanced_hint">Looking for rules, loans, imports or the assistant? Turn on Settings → Show advanced features.</string>
     <string name="folio_settings_show_advanced">Show advanced features</string>
     <string name="folio_settings_show_advanced_sub">Assistant, rules, loans, shared expenses, imports, webhooks and backups in More</string>
+    <string name="folio_privacy_policy">Privacy policy</string>
 </resources>

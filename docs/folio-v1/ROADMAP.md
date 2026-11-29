@@ -205,7 +205,7 @@ later for GitHub Pages settings and releases.
 ### FOL-25 · targetSdk check · `Claude` · P2 · Done
 - **Change:** confirm targetSdk meets Google Play's current minimum; note the result.
 
-### FOL-26 · Release signing from local.properties / env · `Claude` · P1 · Todo
+### FOL-26 · Release signing from local.properties / env · `Claude` · P1 · Done
 - **Change:** `app/build.gradle.kts` reads keystore path and passwords from
   `local.properties` or env (`FOLIO_KEYSTORE`, …); nothing in git; `.gitignore` covers
   `*.jks`, `*.keystore`.
@@ -213,20 +213,20 @@ later for GitHub Pages settings and releases.
 ### FOL-27 · Generate and back up the upload keystore · `Bilal` · P1 · Todo
 Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
 
-### FOL-28 · Release AAB builds and installs · `Claude` · P2 · Todo
+### FOL-28 · Release AAB builds and installs · `Claude` · P2 · Done
 - **Check:** `bundleStandardRelease` succeeds with a test keystore outside the repo;
   `bundletool` installs it; app opens.
 
-### FOL-29 · Privacy policy on GitHub Pages · `Claude` · P1 · Todo
+### FOL-29 · Privacy policy on GitHub Pages · `Claude` · P1 · Done
 - **Change:** `docs/privacy/index.html` (plain language); link from Settings/About.
 - **Bilal step:** enable Pages (Settings → Pages → Deploy from branch `folio`, folder `/docs`).
 
-### FOL-30 · Play Store docs · `Claude` · P2 · Todo
+### FOL-30 · Play Store docs · `Claude` · P2 · Done
 - **Change:** `docs/play-store/`: listing ("Folio Money"), Data safety answers (checked
   against every network call in the code), SMS permission declaration, 30 s demo video
   script, content rating answers, launch checklist.
 
-### FOL-31 · Screenshots and feature graphic · `Claude` · P2 · Todo
+### FOL-31 · Screenshots and feature graphic · `Claude` · P2 · Done
 - **Change:** phone screenshots with fake demo data; 1024×500 feature graphic with Sprig.
 
 ### FOL-32 · Accessibility pass and M5 APK · `Claude` · P2 · Todo
@@ -234,6 +234,19 @@ Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
   `Folio-M5.apk`.
 
 ---
+
+### FOL-31b · Take the phone screenshots · `Bilal` · P2 · Todo
+Steps in `docs/play-store/screenshots.md` (needs the phone; demo data is loaded with
+`scripts/seed-debug.sh`, never real accounts).
+
+### FOL-29b · Turn on GitHub Pages for the privacy policy · `Bilal` · P1 · Todo
+github.com/hoodiecoder24/Folio → Settings → Pages → Source "Deploy from a branch" → Branch
+`folio`, folder `/docs` → Save. Check https://hoodiecoder24.github.io/Folio/privacy/ loads.
+
+### FOL-28b · Try the release build on the phone · `Bilal` · P2 · Todo
+Install `Folio-release-test.apk` from the Desktop (R8-shrunk release, signed with a throwaway
+test key): onboarding, SMS import, Today, the donut, budgets, More. Report any crash. Then
+**uninstall it** before installing from Play (different signing key).
 
 ## M6 · Launch (Bilal)
 
@@ -413,3 +426,24 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   prompts anywhere and every feature works.
 - **FOL-25 · Done.** targetSdk is 36 (compileSdk 37), which meets Google Play's current rule
   (new apps and updates must target API 36 since August 2026). No change needed.
+- **FOL-26 · Done.** Release signing already read `RELEASE_STORE_FILE`, `RELEASE_STORE_PASSWORD`,
+  `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD` from `local.properties`; now each falls back to
+  an environment variable of the same name, and the config is created when only env vars are
+  set (CI). `*.jks`, `*.keystore` and `local.properties` are git-ignored (checked). Your steps:
+  `docs/play-store/keystore.md` (FOL-27).
+- **FOL-28 · Done.** `bundleStandardRelease` with a throwaway keystore outside the repo builds
+  a 48 MB AAB (R8 on) in about 6 minutes; `jarsigner -verify` passes and `bundletool validate`
+  passes; the universal APK reports `com.folio.money`, label "Folio", targetSdk 36, no billing
+  permission. Choice: installing and running needs a phone, so that check is FOL-28b
+  (`Folio-release-test.apk` is on the Desktop).
+- **FOL-29 · Done.** Plain-language policy at `docs/privacy/index.html` (on-device data, SMS only
+  for bank transactions, no account, ads or tracking, and the four optional network uses).
+  Settings has a "Privacy policy" link under the AGPL line, to
+  https://hoodiecoder24.github.io/Folio/privacy/, which goes live after FOL-29b.
+- **FOL-30 · Done.** `docs/play-store/`: `store-listing.md` (Folio Money), `data-safety.md`,
+  `sms-permission-declaration.md` (SMS-based money management), `demo-video-script.md`,
+  `content-rating.md`, `launch-checklist.md`, `keystore.md`. Choice: the demo video uses a real
+  small card payment, because a text from another phone isn't from a bank sender.
+- **FOL-31 · Done (graphic); screenshots are FOL-31b.** `docs/play-store/art/feature-graphic.png`
+  (1024×500, Sprig with coins). Screenshots need the app running with demo data, so they are a
+  Bilal task; `scripts/seed-debug.sh` now targets Folio's debug package.
