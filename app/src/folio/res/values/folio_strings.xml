@@ -4,6 +4,9 @@
     <string name="folio_attribution" translatable="false">Folio is a modified version of PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026.</string>
     <string name="appearance_style_dynamic">Folio</string>
     <string name="conscience_line_late_night_01">{category} at this hour? Late-night mode: on 🌙</string>
+    <string name="onboarding_welcome_body">Folio tracks your spending for you by reading your bank\'s SMS alerts, right here on your phone.</string>
+    <string name="onboarding_permission_title">Why Folio reads your SMS</string>
+    <string name="onboarding_permission_body">Your bank texts you every time money moves. Folio reads only those bank messages to add your spending for you. Nothing leaves this phone: no account, no uploads. Rather not? Tap Skip and add spending by hand instead.</string>
     <string name="app_name" translatable="false">Folio</string>
     <string name="ai_session_tile">Folio AI</string>
     <string name="settings_notifications_permission_subtitle">Folio summaries and alerts. Bank messages the app reads are separate.</string>
@@ -46,7 +49,6 @@
     <string name="import_statement_balance_newer">Your bank has reported a newer balance since this statement, so Folio keeps that one.</string>
     <string name="onboarding_logo_cd">Folio</string>
     <string name="onboarding_welcome_title">Welcome to Folio</string>
-    <string name="onboarding_permission_body">Folio can automatically detect and categorize your bank transactions from SMS messages.</string>
     <string name="onboarding_notifications_reason">Next, allow notifications so Folio can tell you the moment a new spend is tracked.</string>
     <string name="onboarding_bank_missing_body">Request support for your bank and we\'ll add it to Folio.</string>
     <string name="chat_title" translatable="false">Folio AI</string>

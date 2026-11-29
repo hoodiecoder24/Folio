@@ -35,14 +35,33 @@ EXTRA = (
 )
 
 
+# Folio's own English wording for upstream strings (default language only). A generated
+# copy of the same name is dropped so the overlay never defines a string twice.
+OVERRIDES = {
+    "onboarding_welcome_body": "Folio tracks your spending for you by reading your bank's SMS alerts, "
+    "right here on your phone.",
+    "onboarding_permission_title": "Why Folio reads your SMS",
+    "onboarding_permission_body": "Your bank texts you every time money moves. Folio reads only those bank "
+    "messages to add your spending for you. Nothing leaves this phone: no account, no uploads. "
+    "Rather not? Tap Skip and add spending by hand instead.",
+}
+
+
 def main() -> None:
     for values_dir in sorted(MAIN.glob("values*")):
         found = []
         for xml in sorted(values_dir.glob("strings*.xml")):
             for m in ELEMENT.finditer(xml.read_text(encoding="utf-8")):
+                if values_dir.name == "values" and m.group(2) in OVERRIDES:
+                    continue
                 if "PennyWise" in m.group(0) and not KEEP.match(m.group(2)):
                     found.append("    " + m.group(0).replace("PennyWise", "Folio"))
-        extra = EXTRA if values_dir.name == "values" else ""
+        extra = ""
+        if values_dir.name == "values":
+            extra = EXTRA + "".join(
+                '    <string name="%s">%s</string>\n' % (name, text.replace("'", "\\'"))
+                for name, text in OVERRIDES.items()
+            )
         target = OUT / values_dir.name / "folio_strings.xml"
         if not found and not extra:
             target.unlink(missing_ok=True)

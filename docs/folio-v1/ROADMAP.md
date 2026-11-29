@@ -115,7 +115,7 @@ later for GitHub Pages settings and releases.
   Sprig at the top: Welcome → Why SMS → Accounts → Balances → Payday → Done.
 - **Check:** fresh install walks through every step; back works; rotation keeps the step.
 
-### FOL-10 · Welcome and Why-SMS steps · `Claude` · P1 · Todo
+### FOL-10 · Welcome and Why-SMS steps · `Claude` · P1 · Done
 - **Change:** Sprig waves; one line on what Folio does. Why SMS: plain words, then the
   permission request; on denial explain manual entry and continue (never block).
 - **Check:** deny path reaches Home with manual add working.
@@ -135,7 +135,7 @@ later for GitHub Pages settings and releases.
   cycle preference.
 - **Check:** Budgets shows the cycle starting on the chosen day.
 
-### FOL-14 · Done step and M2 APK · `Claude` · P3 · In Progress
+### FOL-14 · Done step and M2 APK · `Claude` · P3 · Done
 - **Change:** Sprig cheers with a coin burst, then Home. Build `Folio-M2.apk`.
 
 ---
@@ -308,3 +308,10 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   **Test on the phone:** clear Folio's data (App info → Storage → Clear data), open it, and
   go through: after the scan you're asked each account's balance, then your payday;
   Finish shows Sprig and confetti. Budgets then start on that day.
+- **FOL-10 · Done.** Welcome now says what Folio does in one line; the SMS step is titled
+  "Why Folio reads your SMS" and explains in plain words that only bank messages are read,
+  nothing leaves the phone, and Skip means adding spending by hand (the existing Skip path
+  already continues to the rest of onboarding). Done through a new `OVERRIDES` table in
+  `scripts/folio-strings.py` (English only; other languages keep their translations).
+  Choice: the Welcome keeps the Sprig app icon rather than a separate waving animation.
+- **FOL-14 · Done.** `Folio-M2.apk` is on the Desktop. **M2 complete.**
