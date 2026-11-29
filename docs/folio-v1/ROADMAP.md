@@ -1,0 +1,236 @@
+# Folio v1: Play Store launch
+
+Folio is a modified version of PennyWise AI by Sarim Ahmed, licensed under AGPL v3.
+Modified by Bilal Maisoor, 2026.
+
+This file stands in for the Linear project "Folio v1: Play Store launch" (workspace
+bilalbuilds, team Bilalbuilds) until the Linear connector is signed in; see FOL-0.
+Each issue maps one to one onto a Linear issue, so it can be copied across unchanged.
+
+## How to read this
+
+- **Labels:** `Claude` (Claude does it) · `Bilal` (needs Bilal: accounts, payments,
+  anything off this laptop) · `Blocked` (stuck after two real attempts; reason in the log).
+- **Status:** `Todo` → `In Progress` → `Done` (or `Blocked`).
+- **Order:** work the lowest-numbered `Todo` issue labelled `Claude`. Priority:
+  P1 urgent · P2 high · P3 normal · P4 low.
+- **Ground rules:** never change `parser-core/`; keep every AGPL notice; repo stays
+  public; never force push, delete branches, or commit secrets or keystores.
+- **Done means:** `./init.sh app` passes (or, when the machine runs out of memory,
+  `gradlew.bat :app:assembleFdroidDebug --no-parallel --max-workers=2
+  -Dorg.gradle.jvmargs=-Xmx3g` plus the app unit tests), committed with the issue ID,
+  pushed to `origin`, and a log entry added below.
+- **After each milestone:** build the debug APK and copy it to the Desktop as
+  `Folio-M<n>.apk`.
+
+---
+
+## Setup
+
+### FOL-0 · Sign in the Linear connector · `Bilal` · P2 · Todo
+The Linear MCP server is installed but not signed in, so Claude can't create the project.
+1. In Claude Code, type `/mcp`, pick **linear**, and sign in with the bilalbuilds workspace.
+2. Tell Claude "move the roadmap to Linear". Claude will create the labels, the project,
+   milestones M1–M6 and these issues, then keep using Linear.
+
+### FOL-0b · Install and sign in to the GitHub CLI (optional) · `Bilal` · P4 · Todo
+Not needed so far: `folio` is already the default branch on hoodiecoder24/Folio. Useful
+later for GitHub Pages settings and releases.
+1. Run `winget install GitHub.cli` in PowerShell.
+2. Run `gh auth login`, choose GitHub.com → HTTPS → Login with a web browser.
+
+---
+
+## M1 · Foundations and brand
+
+### FOL-1 · Push to the public repo · `Claude` · P1 · Done
+- **Change:** add `origin` = https://github.com/hoodiecoder24/Folio.git, push `folio`,
+  make it the default branch; keep `upstream` = PennyWise.
+- **Check:** `git remote -v` shows both; GitHub API reports `default_branch: folio`.
+
+### FOL-2 · Folio green theme, dynamic colour off · `Claude` · P1 · Todo
+- **Change:** a Folio colour scheme in `core/designsystem/.../ui/theme/` (`Color.kt`,
+  `colorscheme/`, `Theme.kt`): primary #16A34A, bright #22C55E, background #ECFDF5 (light)
+  / #0B1F14 (dark), gold #FBBF24 for coins, amber #F59E0B for over budget (no alarming red
+  for budgets). Make it the default theme; force dynamic colour off; softer, rounder shapes.
+- **Check:** app compiles; light and dark both show green surfaces on Android 12+ with a
+  colourful wallpaper; contrast of text on mint ≥ 4.5:1.
+
+### FOL-3 · Amber, not red, for over budget · `Claude` · P2 · Todo
+- **Change:** budget/over-spend colours in `app/.../presentation/budget*`, `home/`, widgets
+  use the new amber token instead of the error colour.
+- **Check:** grep finds no `colorScheme.error` in budget progress code; compiles.
+
+### FOL-4 · Sprig mascot: art and moods · `Claude` · P1 · Todo
+- **Change:** new `ui/components/sprig/Sprig.kt`: Compose-drawn mint seedling (round body,
+  two leaves, big eyes). Moods: Happy (default), Cheering (leaves wiggle, coins pop),
+  Thinking, Sleepy, Concerned (leaves droop, kind). No angry or crying states. Respect
+  reduced motion.
+- **Check:** `@Preview` for each mood renders; it reads as a seedling, not a bird or owl.
+
+### FOL-5 · Replace the owl with Sprig everywhere · `Claude` · P1 · Todo
+- **Change:** route the existing `Mascot(...)` call sites (about 15 files: Home, Chat,
+  Budgets, Goals, Subscriptions, Loans, Rules, Statement import, Settings, bottom nav…)
+  through Sprig, mapping each owl pose to a Sprig mood. Remove the owl drawing from the
+  APK path (keep `MascotShapes.kt` only if still referenced by tests; otherwise delete).
+- **Check:** no screen renders the owl; `grep -r "MascotShapes"` has no UI users; compiles.
+
+### FOL-6 · Remove remaining PennyWise branding and upstream links · `Claude` · P2 · Todo
+- **Change:** hide Discord, "Rate on Play" (upstream listing), report-issue links pointing
+  to upstream, tip/support and Pro prompts; point "Report an issue" at the Folio repo;
+  rename leftover "PennyWise" strings shown on screen (AI tool messages, rules-file errors,
+  webhook app name, share text URL). Keep the AGPL attribution line.
+- **Check:** `scripts/folio-strings.py` regenerated; manual grep of on-screen strings for
+  "PennyWise" finds only the attribution and factual upstream references.
+
+### FOL-7 · Green app icon to match Sprig · `Claude` · P2 · Todo
+- **Change:** `app/src/folio/res/mipmap-anydpi-v26/*`, `values/folio_icon.xml`,
+  `drawable/ic_notification.xml`, `drawable-nodpi/share_card_logo.xml`, `folio-banner.svg`:
+  Sprig head on green.
+- **Check:** launcher, themed (monochrome) and notification icons render; APK `aapt2 dump
+  badging` shows the icon.
+
+### FOL-8 · M1 APK · `Claude` · P2 · Todo
+- **Check:** `Folio-M1.apk` on the Desktop.
+
+---
+
+## M2 · Simple onboarding (one question per screen, Sprig on each)
+
+### FOL-9 · Onboarding flow scaffold · `Claude` · P1 · Todo
+- **Change:** rebuild `presentation/onboarding/` as a pager of single-question steps with
+  Sprig at the top: Welcome → Why SMS → Accounts → Balances → Payday → Done.
+- **Check:** fresh install walks through every step; back works; rotation keeps the step.
+
+### FOL-10 · Welcome and Why-SMS steps · `Claude` · P1 · Todo
+- **Change:** Sprig waves; one line on what Folio does. Why SMS: plain words, then the
+  permission request; on denial explain manual entry and continue (never block).
+- **Check:** deny path reaches Home with manual add working.
+
+### FOL-11 · Accounts found step · `Claude` · P2 · Todo
+- **Change:** list banks/accounts detected from the initial SMS scan (reuse the existing
+  scan and account repository).
+- **Check:** with seeded demo SMS (`scripts/seed-debug.sh`), accounts appear.
+
+### FOL-12 · Balances step with big keypad · `Claude` · P2 · Todo
+- **Change:** one account at a time, large keypad, Skip; writes the balance the same way
+  Manage Accounts → Update Balance does.
+- **Check:** balance shows on Home and Accounts afterwards.
+
+### FOL-13 · Payday step sets the budget cycle · `Claude` · P2 · Todo
+- **Change:** day-of-month picker plus "last working day"; saves to the existing budget
+  cycle preference.
+- **Check:** Budgets shows the cycle starting on the chosen day.
+
+### FOL-14 · Done step and M2 APK · `Claude` · P3 · Todo
+- **Change:** Sprig cheers with a coin burst, then Home. Build `Folio-M2.apk`.
+
+---
+
+## M3 · Home, animations and charts
+
+### FOL-15 · Today-first Home header · `Claude` · P1 · Todo
+- **Change:** big "Spent today" (counts up on open) and "Left for today" / "Saved today"
+  from the existing safe-to-spend calculation, worded positively.
+- **Check:** numbers match Activity for today; currency-tagged (AGENTS.md rule 1–2).
+
+### FOL-16 · Animated number component · `Claude` · P2 · Todo
+- **Change:** shared `AnimatedMoney` that counts smoothly, honours reduced motion, ≤ 600 ms.
+- **Check:** used by Home, Budgets, Accounts; no jumps; off when animations are disabled.
+
+### FOL-17 · Coin animations · `Claude` · P2 · Todo
+- **Change:** coins drop into a jar on a new transaction; coin burst when a day ends under
+  the daily safe-to-spend. Reduced motion → static.
+- **Check:** triggering a demo SMS shows the drop once.
+
+### FOL-18 · Category donut for this month · `Claude` · P2 · Todo
+- **Change:** donut sweeping in segment by segment, total in the middle, category rows
+  with growing bars; tap opens the category.
+- **Check:** totals equal the Insights category totals.
+
+### FOL-19 · Friendly copy pass and M3 APK · `Claude` · P3 · Todo
+- **Change:** rewrite warnings as calm, helpful lines ("Nice, you're Rs 1,200 under today").
+  Build `Folio-M3.apk`.
+
+---
+
+## M4 · Simpler app
+
+### FOL-20 · Four tabs and one add button · `Claude` · P1 · Todo
+- **Change:** bottom nav = Home, Activity, Budgets, More (`navigation/`); single FAB.
+- **Check:** every old destination is still reachable from More.
+
+### FOL-21 · More screen grouping · `Claude` · P2 · Todo
+- **Change:** grouped, clearly named entries: AI assistant, Rules, Loans & splits,
+  Reports, Backup & export, Statement import, Webhooks, AI access, Settings.
+
+### FOL-22 · "Show advanced features" switch · `Claude` · P2 · Todo
+- **Change:** new preference (default off for new installs, on for upgrades); hides
+  advanced entries. Backup field must have a default (AGENTS.md rule 3).
+- **Check:** `BackupSchemaGuardTest` passes.
+
+### FOL-23 · Clutter and consistency pass and M4 APK · `Claude` · P3 · Todo
+- **Change:** key number first, details on tap; same totals across Home, Activity,
+  Budgets, Insights. Build `Folio-M4.apk`.
+
+---
+
+## M5 · Play Store readiness
+
+### FOL-24 · Free everything in the standard flavor · `Claude` · P1 · Todo
+- **Change:** standard flavor uses an always-Pro billing gateway (like
+  `FdroidBillingGateway`); no paywall, no Play Billing purchase flow, no links to
+  upstream products. Keep the code, disable the wiring.
+- **Check:** standard build has no `com.android.vending.BILLING` permission in the merged
+  manifest; no upgrade sheet reachable.
+
+### FOL-25 · targetSdk check · `Claude` · P2 · Todo
+- **Change:** confirm targetSdk meets Google Play's current minimum; note the result.
+
+### FOL-26 · Release signing from local.properties / env · `Claude` · P1 · Todo
+- **Change:** `app/build.gradle.kts` reads keystore path and passwords from
+  `local.properties` or env (`FOLIO_KEYSTORE`, …); nothing in git; `.gitignore` covers
+  `*.jks`, `*.keystore`.
+
+### FOL-27 · Generate and back up the upload keystore · `Bilal` · P1 · Todo
+Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
+
+### FOL-28 · Release AAB builds and installs · `Claude` · P2 · Todo
+- **Check:** `bundleStandardRelease` succeeds with a test keystore outside the repo;
+  `bundletool` installs it; app opens.
+
+### FOL-29 · Privacy policy on GitHub Pages · `Claude` · P1 · Todo
+- **Change:** `docs/privacy/index.html` (plain language); link from Settings/About.
+- **Bilal step:** enable Pages (Settings → Pages → Deploy from branch `folio`, folder `/docs`).
+
+### FOL-30 · Play Store docs · `Claude` · P2 · Todo
+- **Change:** `docs/play-store/`: listing ("Folio Money"), Data safety answers (checked
+  against every network call in the code), SMS permission declaration, 30 s demo video
+  script, content rating answers, launch checklist.
+
+### FOL-31 · Screenshots and feature graphic · `Claude` · P2 · Todo
+- **Change:** phone screenshots with fake demo data; 1024×500 feature graphic with Sprig.
+
+### FOL-32 · Accessibility pass and M5 APK · `Claude` · P2 · Todo
+- **Change:** content descriptions on icons, contrast, font scaling to 200%. Build
+  `Folio-M5.apk`.
+
+---
+
+## M6 · Launch (Bilal)
+
+### FOL-33 · Play Console developer account · `Bilal` · P1 · Todo
+### FOL-34 · Create the app and fill the listing · `Bilal` · P2 · Todo
+### FOL-35 · Data safety, content rating, SMS declaration, demo video · `Bilal` · P2 · Todo
+### FOL-36 · Closed test with friends for the required days · `Bilal` · P2 · Todo
+### FOL-37 · Apply for production · `Bilal` · P3 · Todo
+
+Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (FOL-30).
+
+---
+
+## Log
+
+- **FOL-1 · Done.** Added `origin`, pushed `folio`; GitHub made it the default branch
+  automatically (first branch in an empty repo), so `gh` wasn't needed. Choice: Linear
+  isn't signed in on this machine, so the plan lives here until FOL-0 is done.
