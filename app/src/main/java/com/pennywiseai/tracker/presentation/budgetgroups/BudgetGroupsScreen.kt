@@ -698,7 +698,7 @@ private fun BudgetDetails(
                             PlanMeter(
                                 fraction = category.percentageUsed / 100f,
                                 color = when {
-                                    isLimit && category.percentageUsed >= DANGER_PERCENT -> MaterialTheme.colorScheme.error
+                                    isLimit && category.percentageUsed >= DANGER_PERCENT -> MaterialTheme.colorScheme.overBudget
                                     isLimit && category.percentageUsed >= WARN_PERCENT -> MaterialTheme.colorScheme.warning
                                     else -> categoryColor
                                 },

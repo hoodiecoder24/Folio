@@ -62,7 +62,7 @@ later for GitHub Pages settings and releases.
 - **Check:** app compiles; light and dark both show green surfaces on Android 12+ with a
   colourful wallpaper; contrast of text on mint ≥ 4.5:1.
 
-### FOL-3 · Amber, not red, for over budget · `Claude` · P2 · Todo
+### FOL-3 · Amber, not red, for over budget · `Claude` · P2 · Done
 - **Change:** budget/over-spend colours in `app/.../presentation/budget*`, `home/`, widgets
   use the new amber token instead of the error colour.
 - **Check:** grep finds no `colorScheme.error` in budget progress code; compiles.
@@ -268,3 +268,10 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   out as FOL-4b. Silhouette checked in a rendered preview; gate: no new test failures.
   **Test on the phone:** Home, Chat (empty), Budgets and the budget widget show a green
   seedling with two leaves instead of the owl; tapping it wobbles and blinks.
+- **FOL-3 · Done.** New `ColorScheme.overBudget` (amber: #B45309 light, #F59E0B dark,
+  contrast-checked by `readableOn`) next to `warning`/`success` in `Theme.kt`; the shared
+  `budget_danger_*` colours (also used by the home-screen widgets) are amber now. Budget
+  History, Budgets and Budget edit use it where they used the error red. Choice: real
+  errors (failed imports, overdue bills, delete buttons) stay red; only budget overspend
+  turned amber. **Test on the phone:** set a small budget and spend past it: the bar and
+  "over by" text are amber, and the budget widget turns amber too.

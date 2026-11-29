@@ -57,6 +57,7 @@ import com.pennywiseai.tracker.ui.icons.categoryLabel
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.PennyWiseText
 import com.pennywiseai.tracker.ui.theme.Spacing
+import com.pennywiseai.tracker.ui.theme.overBudget
 import com.pennywiseai.tracker.ui.theme.success
 import com.pennywiseai.tracker.ui.theme.warning
 import com.pennywiseai.tracker.utils.AmountPrivacy
@@ -450,7 +451,7 @@ private fun BreakdownSheet(
                     else -> stringResource(R.string.budget_history_zero_remaining)
                 },
                 style = MaterialTheme.typography.titleSmall,
-                color = if (isOver) MaterialTheme.colorScheme.error
+                color = if (isOver) MaterialTheme.colorScheme.overBudget
                 else MaterialTheme.colorScheme.onSurface
             )
             if (breakdown.hasLimit && !AmountPrivacy.hidden) {
@@ -467,7 +468,7 @@ private fun BreakdownSheet(
 /** A spending meter's colour by how much is used: the thresholds the budget cards turn at. */
 @Composable
 private fun usedColor(percentUsed: Float): Color = when {
-    percentUsed >= 90f -> MaterialTheme.colorScheme.error
+    percentUsed >= 90f -> MaterialTheme.colorScheme.overBudget
     percentUsed >= 70f -> MaterialTheme.colorScheme.warning
     else -> MaterialTheme.colorScheme.success
 }

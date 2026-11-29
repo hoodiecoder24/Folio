@@ -109,8 +109,9 @@ val budget_warning_light = Color(0xFFFF8F00)  // Amber - good contrast on white
 val budget_warning_dark = Color(0xFFFFCA28)   // Light amber - readable on dark
 
 // Red: over 80% spent (danger)
-val budget_danger_light = Color(0xFFC62828)   // Red 800 - good contrast on white
-val budget_danger_dark = Color(0xFFE57373)    // Red 300 - readable on dark
+// Folio: amber, not red, so going over budget reads as calm, not alarming.
+val budget_danger_light = Color(0xFFB45309)   // Amber 700 - text-safe on white and mint
+val budget_danger_dark = Color(0xFFF59E0B)    // Amber 500 - readable on dark
 
 // Budget Card Colors (for different budget cards)
 val budget_card_colors = listOf(

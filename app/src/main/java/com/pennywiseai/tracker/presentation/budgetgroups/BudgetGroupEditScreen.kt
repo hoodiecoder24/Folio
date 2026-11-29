@@ -104,6 +104,7 @@ import com.pennywiseai.tracker.ui.text.withCommittedText
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.Spacing
 import com.pennywiseai.tracker.ui.theme.money
+import com.pennywiseai.tracker.ui.theme.overBudget
 import com.pennywiseai.tracker.utils.AppDates
 import com.pennywiseai.tracker.utils.CurrencyFormatter
 import com.pennywiseai.tracker.utils.toUtcDate
@@ -534,7 +535,7 @@ private fun CategoriesSection(
                         stringResource(R.string.budget_edit_over_allocated, CurrencyFormatter.formatCurrency(diff.abs(), state.currency))
                     },
                     style = MaterialTheme.typography.bodyMedium,
-                    color = if (diff > BigDecimal.ZERO) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error,
+                    color = if (diff > BigDecimal.ZERO) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.overBudget,
                     modifier = Modifier.padding(horizontal = Spacing.md)
                 )
             }

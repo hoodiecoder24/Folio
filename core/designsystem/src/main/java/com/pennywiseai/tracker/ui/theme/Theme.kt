@@ -136,6 +136,10 @@ val ColorScheme.success: Color
 val ColorScheme.warning: Color
     get() = (if (isDark) warning_dark else warning_light).readableOn(neutralSurfaces)
 
+/** Folio: over budget is a calm amber, never an alarming red. */
+val ColorScheme.overBudget: Color
+    get() = (if (isDark) budget_danger_dark else budget_danger_light).readableOn(neutralSurfaces)
+
 val ColorScheme.income: Color
     get() = (if (isDark) income_dark else income_light).readableOn(neutralSurfaces)
 
