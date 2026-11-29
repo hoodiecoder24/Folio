@@ -25,8 +25,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
@@ -203,13 +203,20 @@ class AiSessionService : Service() {
         private const val EXTEND_MS = 15 * 60_000L
         private const val PING_MS = 25_000L
 
-        fun start(context: Context, minutes: Int) = ContextCompat.startForegroundService(
-            context, Intent(context, AiSessionService::class.java).putExtra(EXTRA_MINUTES, minutes)
-        )
+        // Folio: AI access is off, so a session never starts and nothing reaches the relay.
+        fun start(context: Context, minutes: Int) {
+            if (!com.pennywiseai.tracker.BuildConfig.FOLIO_AI_ACCESS) return
+            ContextCompat.startForegroundService(
+                context, Intent(context, AiSessionService::class.java).putExtra(EXTRA_MINUTES, minutes)
+            )
+        }
 
-        fun extend(context: Context) = ContextCompat.startForegroundService(
-            context, Intent(context, AiSessionService::class.java).setAction(ACTION_EXTEND)
-        )
+        fun extend(context: Context) {
+            if (!com.pennywiseai.tracker.BuildConfig.FOLIO_AI_ACCESS) return
+            ContextCompat.startForegroundService(
+                context, Intent(context, AiSessionService::class.java).setAction(ACTION_EXTEND)
+            )
+        }
 
         fun stop(context: Context) = context.stopService(Intent(context, AiSessionService::class.java))
     }

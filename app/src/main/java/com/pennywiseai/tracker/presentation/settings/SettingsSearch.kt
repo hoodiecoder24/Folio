@@ -239,8 +239,11 @@ internal fun settingsSearchIndex(sdkInt: Int = Build.VERSION.SDK_INT): List<Sett
     )
     section(
         R.string.settings_ai_section, R.string.settings_ai_summary, Icons.Default.AutoAwesome, SettingsSection.AI,
-        Row(R.string.settings_ai_chat_title),
-        Row(R.string.ai_access_settings_title),
+        *listOfNotNull(
+            Row(R.string.settings_ai_chat_title),
+            // Folio: AI access is off (PennyWise relay), so it isn't searchable.
+            if (com.pennywiseai.tracker.BuildConfig.FOLIO_AI_ACCESS) Row(R.string.ai_access_settings_title) else null,
+        ).toTypedArray(),
     )
     section(
         R.string.settings_developer_section, R.string.settings_developer_summary, Icons.Default.Code, SettingsSection.DEVELOPER,

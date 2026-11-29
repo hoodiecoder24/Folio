@@ -140,6 +140,11 @@ later for GitHub Pages settings and releases.
 
 ---
 
+### FOL-38 · Report unrecognised SMS to Folio's GitHub · `Claude` · P1 · Done
+### FOL-39 · No feature talks to PennyWise's servers · `Claude` · P1 · Done
+
+---
+
 ## M3 · Home, animations and charts
 
 ### FOL-15 · Today-first Home header · `Claude` · P1 · Todo
@@ -315,3 +320,21 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   `scripts/folio-strings.py` (English only; other languages keep their translations).
   Choice: the Welcome keeps the Sprig app icon rather than a separate waving animation.
 - **FOL-14 · Done.** `Folio-M2.apk` is on the Desktop. **M2 complete.**
+- **FOL-38 · Done.** Every "report this SMS" button (Settings, Unrecognised messages,
+  transaction details, transactions list) goes through `SmsReportUrlBuilder`, which now opens
+  `github.com/hoodiecoder24/Folio/issues/new` with the sender and text pre-filled and a bold
+  reminder to mask account numbers, card digits, balances and names. The old link also sent an
+  encrypted device fingerprint; that is gone. Choice: no automatic digit masking, since it
+  would corrupt the amounts needed to write a parser. Tests: `SmsReportUrlBuilderTest` (5).
+  **Test on the phone:** open an unrecognised message → Report: the browser shows a new
+  Folio issue with the message filled in.
+- **FOL-39 · Done.** Audited every network call (only 5 classes open connections). AI access
+  is off via `BuildConfig.FOLIO_AI_ACCESS=false`: Settings row and search entry hidden,
+  Quick Settings tile disabled in the manifest, `AiSessionService` refuses to start. The
+  on-device AI model now downloads Google's official LiteRT build from Hugging Face
+  (`litert-community/Qwen2.5-1.5B-Instruct`, q8, 4096 context; size and SHA-256 pinned)
+  instead of upstream's R2 bucket. Share cards and share text link to the Folio repo instead
+  of pennywise.zynth.dev. Pro licence checks (dodopayments) are unreachable in the F-Droid
+  build and go in FOL-24. Notes: `docs/play-store/data-safety.md`.
+  **Needs a phone check:** the Hugging Face model is a different build from upstream's, so
+  download it once (Settings → AI chat) and ask the assistant a question to confirm it loads.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Upstream default; Folio overrides it to false in app/src/folio/res. -->
+    <bool name="ai_session_tile_enabled">true</bool>
+</resources>

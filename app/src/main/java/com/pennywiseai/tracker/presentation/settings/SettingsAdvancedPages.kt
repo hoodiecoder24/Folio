@@ -61,7 +61,8 @@ internal fun AiPage(
             onDelete = { settingsViewModel.deleteModel() }
         )
     }
-    SettingsGroup {
+    // Folio: AI access uses PennyWise's relay, so it is hidden.
+    if (com.pennywiseai.tracker.BuildConfig.FOLIO_AI_ACCESS) SettingsGroup {
         SettingsNavItem(
             icon = Icons.Default.AutoAwesome,
             title = stringResource(R.string.ai_access_settings_title),

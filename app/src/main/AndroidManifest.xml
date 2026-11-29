@@ -161,6 +161,7 @@
 
         <service
             android:name=".aiaccess.AiSessionTileService"
+            android:enabled="@bool/ai_session_tile_enabled"
             android:exported="true"
             android:icon="@drawable/ic_ai_session"
             android:label="@string/ai_session_tile"

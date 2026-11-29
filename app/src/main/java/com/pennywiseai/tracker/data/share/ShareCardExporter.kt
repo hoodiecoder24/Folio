@@ -11,7 +11,8 @@ import java.io.File
 import java.io.FileOutputStream
 
 /** Printed on the share card and appended to the share text. */
-const val SHARE_CARD_URL = "pennywise.zynth.dev"
+// Folio: shared cards and texts point at Folio, not upstream's site (swap for the Play link at launch).
+const val SHARE_CARD_URL = "github.com/hoodiecoder24/Folio"
 
 /**
  * Writes a rendered share card to disk and hands it to the system share sheet.

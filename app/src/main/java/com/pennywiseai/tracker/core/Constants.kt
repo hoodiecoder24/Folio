@@ -79,20 +79,22 @@ object Constants {
      * together. This makes a silently-swapped model impossible to ship.
      */
     object ModelDownload {
-        const val MODEL_FILE_NAME = "Qwen2.5-1.5B-Instruct-q8-ekv4096.litertlm"
+        // Folio: Google's official LiteRT build on Hugging Face, not upstream PennyWise's bucket,
+        // so no Folio feature talks to PennyWise's servers.
+        const val MODEL_FILE_NAME = "Qwen2.5-1.5B-Instruct_multi-prefill-seq_q8_ekv4096.litertlm"
 
         /** Bump when a new model build is published under a new versioned key. */
         const val MODEL_VERSION = "v1"
 
-        private const val R2_PUBLIC_BASE =
-            "https://pub-fcfb3ffddb184540a758a7fe68249908.r2.dev"
+        private const val HF_REPO_BASE =
+            "https://huggingface.co/litert-community/Qwen2.5-1.5B-Instruct/resolve/main"
 
         /**
          * Pinned to an immutable, versioned path — NOT the bare bucket root, so a
          * given URL always resolves to the same bytes. The object must be uploaded
          * to this exact key in R2 (`models/$MODEL_VERSION/$MODEL_FILE_NAME`).
          */
-        const val MODEL_URL = "$R2_PUBLIC_BASE/models/$MODEL_VERSION/$MODEL_FILE_NAME"
+        const val MODEL_URL = "$HF_REPO_BASE/$MODEL_FILE_NAME"
 
         /**
          * Lowercase-hex SHA-256 of the exact bytes served at [MODEL_URL]. The
@@ -101,11 +103,11 @@ object Constants {
          * model change. Leave blank ONLY to intentionally disable verification (a
          * warning is logged and any file is accepted).
          */
-        const val MODEL_SHA256 = "faa60663b333290c1496c499828b21d3e3254a788cacd8cce917ce0f761a2dc9"
+        const val MODEL_SHA256 = "c4a9b7289365ab80fe599b844b77ad253eb3c53fb0e5d963d699146a6f01255e"
 
         const val MODEL_SIZE_MB = 1524L
-        const val MODEL_SIZE_BYTES = 1_597_931_520L
-        const val REQUIRED_SPACE_BYTES = 3_195_863_040L // ~3.0GB (2x model size for safety)
+        const val MODEL_SIZE_BYTES = 1_597_922_856L
+        const val REQUIRED_SPACE_BYTES = 3_195_845_712L // ~3.0GB (2x model size for safety)
     }
 
     /**

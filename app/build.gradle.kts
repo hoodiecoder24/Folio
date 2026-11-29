@@ -23,6 +23,8 @@ android {
         applicationId = "com.folio.money"
         // Folio: hides upstream's tip-jar / Pro prompts, which pay the original developer.
         buildConfigField("boolean", "SHOW_UPSTREAM_SUPPORT", "false")
+        // Folio: AI access runs through PennyWise's relay server, so it is off (code kept).
+        buildConfigField("boolean", "FOLIO_AI_ACCESS", "false")
         minSdk = 26
         targetSdk = 36
         versionCode = 111
