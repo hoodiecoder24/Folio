@@ -166,7 +166,7 @@ later for GitHub Pages settings and releases.
   with growing bars; tap opens the category.
 - **Check:** totals equal the Insights category totals.
 
-### FOL-19 · Friendly copy pass and M3 APK · `Claude` · P3 · Todo
+### FOL-19 · Friendly copy pass and M3 APK · `Claude` · P3 · Done
 - **Change:** rewrite warnings as calm, helpful lines ("Nice, you're Rs 1,200 under today").
   Build `Folio-M3.apk`.
 
@@ -367,3 +367,9 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   "See transactions" opens Insights (Home has no per-category transaction route yet).
   **Test on the phone:** Home → the donut draws in; tap a slice for its detail; the total
   matches Insights → This month.
+- **FOL-19 · Done.** Budget overspend copy is calm and neutral ("Rs 500 over the plan",
+  "At this pace you'd end about Rs 2,000 over. Small changes add up.") via `OVERRIDES` in
+  `scripts/folio-strings.py`, together with Today's kind lines (FOL-15) and amber instead of
+  red (FOL-3). Choice: "over the plan" rather than "a little over", which would be untrue
+  when far over. English only; translations keep upstream wording. `Folio-M3.apk` is on the
+  Desktop. **M3 complete** (Budgets/Accounts adopting AnimatedMoney moves to FOL-23).

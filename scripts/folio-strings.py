@@ -44,6 +44,14 @@ OVERRIDES = {
     "onboarding_permission_body": "Your bank texts you every time money moves. Folio reads only those bank "
     "messages to add your spending for you. Nothing leaves this phone: no account, no uploads. "
     "Rather not? Tap Skip and add spending by hand instead.",
+    # Calm, never alarming: going over is information, not a telling-off.
+    "budgets_over_budget": "%1$s over the plan",
+    "budget_card_over_budget": "%1$s over the plan",
+    "plan_budget_status_over": "Over the plan",
+    "home_hero_over_in_month": "Over the plan in %1$s",
+    "home_nudge_over_budget": "At this pace you'd end about %1$s over. Small changes add up.",
+    "budget_alert_over_title": "%1$s: over the plan",
+    "widget_summary_over": "Over the plan",
 }
 
 

@@ -7,6 +7,13 @@
     <string name="onboarding_welcome_body">Folio tracks your spending for you by reading your bank\'s SMS alerts, right here on your phone.</string>
     <string name="onboarding_permission_title">Why Folio reads your SMS</string>
     <string name="onboarding_permission_body">Your bank texts you every time money moves. Folio reads only those bank messages to add your spending for you. Nothing leaves this phone: no account, no uploads. Rather not? Tap Skip and add spending by hand instead.</string>
+    <string name="budgets_over_budget">%1$s over the plan</string>
+    <string name="budget_card_over_budget">%1$s over the plan</string>
+    <string name="plan_budget_status_over">Over the plan</string>
+    <string name="home_hero_over_in_month">Over the plan in %1$s</string>
+    <string name="home_nudge_over_budget">At this pace you\'d end about %1$s over. Small changes add up.</string>
+    <string name="budget_alert_over_title">%1$s: over the plan</string>
+    <string name="widget_summary_over">Over the plan</string>
     <string name="app_name" translatable="false">Folio</string>
     <string name="ai_session_tile">Folio AI</string>
     <string name="settings_notifications_permission_subtitle">Folio summaries and alerts. Bank messages the app reads are separate.</string>
