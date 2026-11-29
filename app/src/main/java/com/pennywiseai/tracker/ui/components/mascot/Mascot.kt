@@ -53,6 +53,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.pennywiseai.tracker.ui.animations.rememberAnimationsEnabled
 import com.pennywiseai.tracker.ui.theme.Dimensions
+import com.pennywiseai.tracker.ui.theme.colorscheme.FolioColors
 import com.pennywiseai.tracker.ui.theme.isDark
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
@@ -107,7 +108,8 @@ fun Mascot(
     modifier: Modifier = Modifier,
     mood: MascotMood = MascotMood.Calm,
     shape: MascotShape = MascotShape.Owl,
-    tint: Color = MaterialTheme.colorScheme.primary,
+    // Folio: Sprig is mint green unless a host passes its own tint.
+    tint: Color = if (MaterialTheme.colorScheme.isDark) SPRIG_MINT_DARK else FolioColors.BrightGreen,
     value: Float = 0f,
     look: Offset? = null,
     interactive: Boolean = false,
@@ -247,7 +249,13 @@ private const val BOX = 100f
 private const val TWO_TONE_EYE_SCALE = 1.5f
 
 /** The owl's eyes grow less: any bigger and a full look would run them into the rings cut around them. */
-private const val OWL_TWO_TONE_EYE_SCALE = 1.15f
+private const val OWL_TWO_TONE_EYE_SCALE = 1.3f
+
+/** Sprig's mint on dark surfaces; light uses [FolioColors.BrightGreen]. */
+private val SPRIG_MINT_DARK = Color(0xFF4ADE80)
+
+/** Folio: the Owl shape draws Sprig, which has no rings or beak to cut. */
+private const val SPRIG = true
 
 /** A pie's profile follows its share; past this many cached, they're rebuilt as needed. */
 private const val MAX_PROFILES = 32
@@ -761,7 +769,8 @@ private const val OWL_RINGS_FROM = 0.6f
  * way: fainter and smaller below 1, exactly the owl's own cut-outs at 1.
  */
 private fun DrawScope.drawOwlCuts(e: EyeSpec, strength: Float, beak: Path, scratch: Path) {
-    if (strength <= 0f) return
+    // Folio: Sprig has no eye rings or beak, so a morph into it opens nothing.
+    if (SPRIG || strength <= 0f) return
     val cut = CUT.copy(alpha = strength)
     val r = OwlEye.RING_R * lerp(OWL_RINGS_FROM, 1f, strength)
     // Both rings in one path, so where they meet isn't cut twice.

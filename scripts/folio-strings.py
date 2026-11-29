@@ -30,6 +30,8 @@ EXTRA = (
     "PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026.</string>\n"
     # The DYNAMIC theme style draws the Folio palette (core/designsystem Theme.kt).
     '    <string name="appearance_style_dynamic">Folio</string>\n'
+    # Folio's mascot is Sprig, a seedling, so no owl jokes.
+    '    <string name="conscience_line_late_night_01">{category} at this hour? Late-night mode: on 🌙</string>\n'
 )
 
 

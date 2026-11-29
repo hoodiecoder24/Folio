@@ -3,6 +3,7 @@
 <resources>
     <string name="folio_attribution" translatable="false">Folio is a modified version of PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026.</string>
     <string name="appearance_style_dynamic">Folio</string>
+    <string name="conscience_line_late_night_01">{category} at this hour? Late-night mode: on 🌙</string>
     <string name="app_name" translatable="false">Folio</string>
     <string name="ai_session_tile">Folio AI</string>
     <string name="settings_notifications_permission_subtitle">Folio summaries and alerts. Bank messages the app reads are separate.</string>

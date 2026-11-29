@@ -20,6 +20,12 @@ Each issue maps one to one onto a Linear issue, so it can be copied across uncha
   `gradlew.bat :app:assembleFdroidDebug --no-parallel --max-workers=2
   -Dorg.gradle.jvmargs=-Xmx3g` plus the app unit tests), committed with the issue ID,
   pushed to `origin`, and a log entry added below.
+- **Known Windows test failures (not Folio bugs):** on this laptop these fail on
+  unmodified upstream too, so the gate passes when nothing else fails: every DataStore
+  test that writes preferences (`Unable to rename …preferences_pb.tmp`: Windows file
+  locking), `AccountBalanceRepositoryAccountTypeTest` (1), `RootDestinationsTest` (1),
+  `CelebrationClaimsTest` (4). Checked against `upstream/main` in the `E:\pw-baseline`
+  worktree on 2026-11-29.
 - **After each milestone:** build the debug APK and copy it to the Desktop as
   `Folio-M<n>.apk`.
 
@@ -48,7 +54,7 @@ later for GitHub Pages settings and releases.
   make it the default branch; keep `upstream` = PennyWise.
 - **Check:** `git remote -v` shows both; GitHub API reports `default_branch: folio`.
 
-### FOL-2 · Folio green theme, dynamic colour off · `Claude` · P1 · Todo
+### FOL-2 · Folio green theme, dynamic colour off · `Claude` · P1 · Done
 - **Change:** a Folio colour scheme in `core/designsystem/.../ui/theme/` (`Color.kt`,
   `colorscheme/`, `Theme.kt`): primary #16A34A, bright #22C55E, background #ECFDF5 (light)
   / #0B1F14 (dark), gold #FBBF24 for coins, amber #F59E0B for over budget (no alarming red
@@ -234,3 +240,14 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
 - **FOL-1 · Done.** Added `origin`, pushed `folio`; GitHub made it the default branch
   automatically (first branch in an empty repo), so `gh` wasn't needed. Choice: Linear
   isn't signed in on this machine, so the plan lives here until FOL-0 is done.
+- **FOL-2 · Done** (57e51228, 7a4e72de). Folio palette in
+  `core/designsystem/.../colorscheme/FolioColorScheme.kt`. Choices: the stored default
+  style `DYNAMIC` now draws the Folio palette, which turns wallpaper colour off for
+  everyone without a preference migration or backup change; the other fixed palettes
+  stay as opt-in themes in Settings → Appearance (where the first card is now called
+  "Folio"). Light primary is #166534, darker than the brand #16A34A, because
+  `PaletteContrastTest` requires 4.5:1 for primary text on every surface; #16A34A and
+  #22C55E remain as accents (`FolioColors`). Shapes are one step rounder. Also renamed a
+  test whose name contained `"`, which Windows can't use in a file name.
+  **Test on the phone:** open Folio in light and dark mode: backgrounds are soft mint /
+  deep green, buttons and toggles green, nothing follows the wallpaper.

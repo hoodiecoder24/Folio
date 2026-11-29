@@ -34,7 +34,8 @@ internal data class EyeSpec(val x: Float, val y: Float, val spacing: Float, val 
 internal object OwlEye {
     const val LEFT_X = 36f
     const val RIGHT_X = 64f
-    const val Y = 54f
+    // Folio: Sprig's eye line (the old owl constants below are unused by Sprig).
+    const val Y = 60f
     const val RING_R = 13.5f
 
     /** How far the face reaches past its path; the rings cut out are a touch finer, the beak finer still. */
@@ -68,20 +69,17 @@ private const val DETAIL_ALPHA = 0.32f
  * slice share, how full a [MascotShape.Jar] is, how much of a [MascotShape.Gauge] is used.
  */
 internal fun MascotShape.geometry(value: Float = 0f): MascotGeometry = when (this) {
+    // Folio: Sprig, a round seedling with two leaves on a short stem. The shape keeps the
+    // name Owl so every screen and the widget draw Sprig with no call site changed; its
+    // big pill eyes are cut out of the body (Mascot.kt).
     MascotShape.Owl -> MascotGeometry(
-        // A solid round face with soft-tipped ears. Its eye rings and diamond beak are cut
-        // out of it, and so are the pill eyes inside the rings (Mascot.kt).
-        // ic_notification.xml is the same drawing.
-        body = Path.combine(
-            PathOperation.Difference,
-            union(svgPath(OWL_FACE), stroked(svgPath(OWL_FACE), OwlEye.LINE)),
-            union(
-                stroked(Path().apply { addOval(circle(OwlEye.LEFT_X, OwlEye.Y, OwlEye.RING_R)) }, OwlEye.RING_LINE),
-                stroked(Path().apply { addOval(circle(OwlEye.RIGHT_X, OwlEye.Y, OwlEye.RING_R)) }, OwlEye.RING_LINE),
-                owlBeak(),
-            ),
+        body = union(
+            Path().apply { addOval(circle(50f, SPRIG_BODY_Y, SPRIG_BODY_R)) },
+            stroked(svgPath(SPRIG_STEM), SPRIG_STEM_WIDTH),
+            union(svgPath(SPRIG_LEAF_LEFT), stroked(svgPath(SPRIG_LEAF_LEFT), SPRIG_LEAF_EDGE)),
+            union(svgPath(SPRIG_LEAF_RIGHT), stroked(svgPath(SPRIG_LEAF_RIGHT), SPRIG_LEAF_EDGE)),
         ),
-        eyes = EyeSpec(x = 50f, y = OwlEye.Y, spacing = OwlEye.RIGHT_X - OwlEye.LEFT_X, scale = 1.1f),
+        eyes = EyeSpec(x = 50f, y = OwlEye.Y, spacing = 22f, scale = 1.35f),
         pivot = STANDING,
     )
     MascotShape.Coin -> MascotGeometry(
@@ -266,10 +264,17 @@ private fun union(vararg parts: Path): Path = parts.reduce { a, b -> Path.combin
 
 private fun svgPath(d: String): Path = PathParser().parsePathString(d).toPath()
 
-private const val OWL_FACE =
-    "M50 22 C58 22 64 23 70 25 L77 17 Q81 13 82 19 L83 31 C87 38 89 45 89 53 C89 74 72 89 50 89 " +
-        "C28 89 11 74 11 53 C11 45 13 38 17 31 L18 19 Q19 13 23 17 L30 25 C36 23 42 22 50 22 Z"
 private const val OWL_BEAK = "M50 66 L53 70 L50 75 L47 70 Z"
+
+// Sprig in the 0..100 box: a body standing on STANDING, a stem, and two leaves, the right
+// one a little higher and larger so it reads as a sprout rather than ears.
+private const val SPRIG_BODY_Y = 62f
+private const val SPRIG_BODY_R = 26f
+private const val SPRIG_STEM = "M50 38 L50 28"
+private const val SPRIG_STEM_WIDTH = 4.5f
+private const val SPRIG_LEAF_LEFT = "M49 30 C45 21 37 16 26 18 C28 28 37 33 49 30 Z"
+private const val SPRIG_LEAF_RIGHT = "M51 28 C56 17 66 11 78 13 C76 25 65 31 51 28 Z"
+private const val SPRIG_LEAF_EDGE = 2f
 
 /** The owl's beak as cut out of its face: the diamond with its rounded edge. */
 internal fun owlBeak(): Path = union(svgPath(OWL_BEAK), stroked(svgPath(OWL_BEAK), OwlEye.BEAK_LINE))
