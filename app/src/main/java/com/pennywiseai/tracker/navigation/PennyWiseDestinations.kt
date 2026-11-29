@@ -82,6 +82,10 @@ data object Analytics : NavKey
 @Serializable
 data object Chat : NavKey
 
+/** Folio: the More tab, everything beyond Home, Activity and Budgets. */
+@Serializable
+data object More : NavKey
+
 @Serializable
 data class TransactionDetail(val transactionId: Long) : NavKey
 

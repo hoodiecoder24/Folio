@@ -93,6 +93,7 @@ private fun tabOf(key: NavKey?): BottomNavItem? = when (key) {
     is Plan -> BottomNavItem.Plan
     Analytics -> BottomNavItem.Analytics
     Chat -> BottomNavItem.Chat
+    More -> BottomNavItem.More
     else -> null
 }
 
@@ -103,6 +104,7 @@ private fun rootOf(tab: BottomNavItem): NavKey = when (tab) {
     BottomNavItem.Plan -> Plan()
     BottomNavItem.Analytics -> Analytics
     BottomNavItem.Chat -> Chat
+    BottomNavItem.More -> More
 }
 
 /** The list behind a chat figure: its days, its category, its profile, and only its currency. */
@@ -213,6 +215,7 @@ fun MainScreen(
         BottomNavItem.Plan to rememberNavBackStack(Plan()),
         BottomNavItem.Analytics to rememberNavBackStack(Analytics),
         BottomNavItem.Chat to rememberNavBackStack(Chat),
+        BottomNavItem.More to rememberNavBackStack(More),
     )
     var currentTabRoute by rememberSaveable { mutableStateOf(BottomNavItem.Home.route) }
     // The tab a link (e.g. Ask's "see your bills") jumped to Plan from: Back from Plan's
@@ -661,6 +664,15 @@ fun MainScreen(
             }
         }
 
+        entry<More> {
+            TabRoot(tab) {
+                com.pennywiseai.tracker.presentation.more.MoreScreen(
+                    onNavigate = { openFromSettings(tab, it) },
+                    onOpenInsights = { selectTab(BottomNavItem.Analytics) },
+                    onOpenAssistant = { openAsk() },
+                )
+            }
+        }
         entry<Settings> { key ->
             SettingsScreen(
                 onNavigateBack = { backFrom(tab, key) },

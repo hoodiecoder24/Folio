@@ -174,11 +174,11 @@ later for GitHub Pages settings and releases.
 
 ## M4 · Simpler app
 
-### FOL-20 · Four tabs and one add button · `Claude` · P1 · Todo
+### FOL-20 · Four tabs and one add button · `Claude` · P1 · Done
 - **Change:** bottom nav = Home, Activity, Budgets, More (`navigation/`); single FAB.
 - **Check:** every old destination is still reachable from More.
 
-### FOL-21 · More screen grouping · `Claude` · P2 · Todo
+### FOL-21 · More screen grouping · `Claude` · P2 · Done
 - **Change:** grouped, clearly named entries: AI assistant, Rules, Loans & splits,
   Reports, Backup & export, Statement import, Webhooks, AI access, Settings.
 
@@ -373,3 +373,15 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   red (FOL-3). Choice: "over the plan" rather than "a little over", which would be untrue
   when far over. English only; translations keep upstream wording. `Folio-M3.apk` is on the
   Desktop. **M3 complete** (Budgets/Accounts adopting AnimatedMoney moves to FOL-23).
+- **FOL-20, FOL-21 · Done.** The bar is Home, Activity (was Transactions), Budgets (was
+  Plan: budgets, bills, goals) and More. More (`presentation/more/MoreScreen.kt`) groups
+  everything else under plain names: See where it goes (Insights, Ask Sprig, Reports,
+  Calendar), Your money (Accounts, Net worth, Bills and subscriptions, Repeating payments,
+  Loans, Shared expenses, Reimbursements), Tools (Rules, Categories, Import a statement,
+  Webhooks) and App (Backup and export, Settings). Nothing was deleted. Choices: Insights and
+  the assistant stay as off-bar tabs (`BottomNavItem.offBar`) with their own back stacks, so
+  "ask Sprig", chart drill-downs and Back keep working; only Activity and Budgets can be
+  hidden in Appearance. The single add button is the existing floating Add (unchanged).
+  Test updated: `BottomNavItemTest`.
+  **Test on the phone:** four tabs at the bottom; More → Insights opens the charts, Ask Sprig
+  opens the assistant, every other row opens its screen; Back returns.

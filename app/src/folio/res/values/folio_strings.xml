@@ -14,6 +14,8 @@
     <string name="home_nudge_over_budget">At this pace you\'d end about %1$s over. Small changes add up.</string>
     <string name="budget_alert_over_title">%1$s: over the plan</string>
     <string name="widget_summary_over">Over the plan</string>
+    <string name="nav_transactions">Activity</string>
+    <string name="nav_plan">Budgets</string>
     <string name="app_name" translatable="false">Folio</string>
     <string name="ai_session_tile">Folio AI</string>
     <string name="settings_notifications_permission_subtitle">Folio summaries and alerts. Bank messages the app reads are separate.</string>

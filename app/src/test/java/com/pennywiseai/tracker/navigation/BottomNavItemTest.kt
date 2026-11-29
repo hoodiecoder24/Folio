@@ -14,36 +14,38 @@ class BottomNavItemTest {
         // The hidden-tabs preference and MainScreen's saved current tab hold these
         // strings. Renaming one would lose that state on update.
         assertEquals(
-            listOf("home", "transactions", "plan", "analytics", "chat"),
+            listOf("home", "transactions", "plan", "analytics", "chat", "more"),
             BottomNavItem.all.map { it.route },
         )
     }
 
     @Test
     fun `nothing hidden by default shows every tab in order`() {
+        // Folio: four tabs. Analytics and Chat keep their screens but open from More.
         assertEquals(
-            listOf(BottomNavItem.Home, BottomNavItem.Transactions, BottomNavItem.Plan, BottomNavItem.Analytics, BottomNavItem.Chat),
+            listOf(BottomNavItem.Home, BottomNavItem.Transactions, BottomNavItem.Plan, BottomNavItem.More),
             BottomNavItem.visible(emptySet())
         )
     }
 
     @Test
-    fun `home stays even when every route is hidden`() {
-        assertEquals(listOf(BottomNavItem.Home), BottomNavItem.visible(allRoutes))
+    fun `home and more stay even when every route is hidden`() {
+        assertEquals(listOf(BottomNavItem.Home, BottomNavItem.More), BottomNavItem.visible(allRoutes))
     }
 
     @Test
     fun `hidden tabs drop out and the rest keep their order`() {
         assertEquals(
-            listOf(BottomNavItem.Home, BottomNavItem.Plan, BottomNavItem.Analytics),
+            listOf(BottomNavItem.Home, BottomNavItem.Plan, BottomNavItem.More),
             BottomNavItem.visible(setOf("transactions", "chat"))
         )
     }
 
     @Test
-    fun `home is not offered as hideable`() {
+    fun `only activity and budgets are offered as hideable`() {
         assertFalse(BottomNavItem.Home in BottomNavItem.hideable)
-        assertEquals(BottomNavItem.all.size - 1, BottomNavItem.hideable.size)
+        assertFalse(BottomNavItem.More in BottomNavItem.hideable)
+        assertEquals(listOf(BottomNavItem.Transactions, BottomNavItem.Plan), BottomNavItem.hideable)
     }
 
     @Test

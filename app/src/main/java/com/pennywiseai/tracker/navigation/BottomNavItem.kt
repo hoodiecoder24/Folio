@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.filled.Chat
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Analytics
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.Savings
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.pennywiseai.tracker.R
@@ -46,18 +47,31 @@ sealed class BottomNavItem(
         icon = Icons.AutoMirrored.Filled.Chat
     )
 
+    /** Folio: Insights, the assistant and every advanced tool, grouped. */
+    data object More : BottomNavItem(
+        route = "more",
+        titleRes = R.string.folio_nav_more,
+        icon = Icons.Default.MoreHoriz
+    )
+
     companion object {
         // Getters, not vals: a companion val naming the subclasses can be read
         // before they're initialised and come back null.
         /** Every tab, in bar order. */
-        val all: List<BottomNavItem> get() = listOf(Home, Transactions, Plan, Analytics, Chat)
+        val all: List<BottomNavItem> get() = listOf(Home, Transactions, Plan, Analytics, Chat, More)
 
-        /** Tabs the user can hide from the bar (#912). Home always stays. */
-        val hideable: List<BottomNavItem> get() = all - Home
+        /**
+         * Folio: tabs that keep their own screen and back stack but aren't drawn in the bar;
+         * More opens them. The bar is Home, Activity, Budgets, More.
+         */
+        val offBar: List<BottomNavItem> get() = listOf(Analytics, Chat)
+
+        /** Tabs the user can hide from the bar (#912). Home and More always stay. */
+        val hideable: List<BottomNavItem> get() = all - Home - More - offBar
 
         /** The tabs to draw, given the routes the user hid. */
         fun visible(hiddenRoutes: Set<String>): List<BottomNavItem> =
-            all.filter { it == Home || it.route !in hiddenRoutes }
+            (all - offBar).filter { it == Home || it == More || it.route !in hiddenRoutes }
 
         /**
          * Where to go when [route] is on screen right after the user hid tabs:

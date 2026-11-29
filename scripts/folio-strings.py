@@ -52,6 +52,9 @@ OVERRIDES = {
     "home_nudge_over_budget": "At this pace you'd end about %1$s over. Small changes add up.",
     "budget_alert_over_title": "%1$s: over the plan",
     "widget_summary_over": "Over the plan",
+    # Folio's four tabs: Home, Activity, Budgets, More.
+    "nav_transactions": "Activity",
+    "nav_plan": "Budgets",
 }
 
 

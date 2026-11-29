@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folio-only text for the More tab (not generated). Folio is a modified version of
+     PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026. -->
+<resources>
+    <string name="folio_nav_more">More</string>
+    <string name="folio_more_title">More</string>
+    <string name="folio_more_group_understand">See where it goes</string>
+    <string name="folio_more_group_money">Your money</string>
+    <string name="folio_more_group_tools">Tools</string>
+    <string name="folio_more_group_app">App</string>
+    <string name="folio_more_insights">Insights</string>
+    <string name="folio_more_insights_sub">Spending by category, merchant and month</string>
+    <string name="folio_more_assistant">Ask Sprig</string>
+    <string name="folio_more_assistant_sub">An on-phone assistant for questions about your money</string>
+    <string name="folio_more_reports">Reports</string>
+    <string name="folio_more_reports_sub">Your month in review</string>
+    <string name="folio_more_calendar">Calendar</string>
+    <string name="folio_more_calendar_sub">Spending day by day</string>
+    <string name="folio_more_accounts">Accounts</string>
+    <string name="folio_more_accounts_sub">Balances and cards</string>
+    <string name="folio_more_net_worth">Net worth</string>
+    <string name="folio_more_net_worth_sub">What you own minus what you owe</string>
+    <string name="folio_more_subscriptions">Bills and subscriptions</string>
+    <string name="folio_more_subscriptions_sub">What\'s coming up</string>
+    <string name="folio_more_recurring">Repeating payments</string>
+    <string name="folio_more_recurring_sub">Charges that come back every month</string>
+    <string name="folio_more_loans">Loans</string>
+    <string name="folio_more_loans_sub">Money you lent or borrowed</string>
+    <string name="folio_more_groups">Shared expenses</string>
+    <string name="folio_more_groups_sub">Trips and splits with others</string>
+    <string name="folio_more_reimbursements">Reimbursements</string>
+    <string name="folio_more_reimbursements_sub">Money you\'re owed back</string>
+    <string name="folio_more_rules">Rules</string>
+    <string name="folio_more_rules_sub">Sort transactions automatically</string>
+    <string name="folio_more_categories">Categories</string>
+    <string name="folio_more_categories_sub">Names, colours and icons</string>
+    <string name="folio_more_import">Import a statement</string>
+    <string name="folio_more_import_sub">Add past transactions from a PDF, Excel or CSV</string>
+    <string name="folio_more_webhooks">Webhooks</string>
+    <string name="folio_more_webhooks_sub">Send summaries to your own address</string>
+    <string name="folio_more_backup">Backup and export</string>
+    <string name="folio_more_backup_sub">Keep a copy of your data</string>
+    <string name="folio_more_settings">Settings</string>
+    <string name="folio_more_settings_sub">Notifications, security, appearance</string>
+</resources>
