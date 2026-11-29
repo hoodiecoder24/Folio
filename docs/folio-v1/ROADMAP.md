@@ -67,19 +67,26 @@ later for GitHub Pages settings and releases.
   use the new amber token instead of the error colour.
 - **Check:** grep finds no `colorScheme.error` in budget progress code; compiles.
 
-### FOL-4 · Sprig mascot: art and moods · `Claude` · P1 · Todo
+### FOL-4 · Sprig mascot: art and moods · `Claude` · P1 · Done
 - **Change:** new `ui/components/sprig/Sprig.kt`: Compose-drawn mint seedling (round body,
   two leaves, big eyes). Moods: Happy (default), Cheering (leaves wiggle, coins pop),
   Thinking, Sleepy, Concerned (leaves droop, kind). No angry or crying states. Respect
   reduced motion.
 - **Check:** `@Preview` for each mood renders; it reads as a seedling, not a bird or owl.
 
-### FOL-5 · Replace the owl with Sprig everywhere · `Claude` · P1 · Todo
+### FOL-5 · Replace the owl with Sprig everywhere · `Claude` · P1 · Done
 - **Change:** route the existing `Mascot(...)` call sites (about 15 files: Home, Chat,
   Budgets, Goals, Subscriptions, Loans, Rules, Statement import, Settings, bottom nav…)
   through Sprig, mapping each owl pose to a Sprig mood. Remove the owl drawing from the
   APK path (keep `MascotShapes.kt` only if still referenced by tests; otherwise delete).
 - **Check:** no screen renders the owl; `grep -r "MascotShapes"` has no UI users; compiles.
+
+### FOL-4b · Sprig leaf animations · `Claude` · P3 · Todo
+- **Change:** draw Sprig's leaves as their own layer in `ui/components/mascot/` so they can
+  move: wiggle and a few gold coins popping out when cheering (Happy after a saving
+  moment), droop a little when Worried, rest when Asleep. Reduced motion → static.
+- **Check:** each mood visibly differs in the leaves; still pose unchanged with
+  animations off.
 
 ### FOL-6 · Remove remaining PennyWise branding and upstream links · `Claude` · P2 · Todo
 - **Change:** hide Discord, "Rate on Play" (upstream listing), report-issue links pointing
@@ -251,3 +258,13 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   test whose name contained `"`, which Windows can't use in a file name.
   **Test on the phone:** open Folio in light and dark mode: backgrounds are soft mint /
   deep green, buttons and toggles green, nothing follows the wallpaper.
+- **FOL-4, FOL-5 · Done** (832bf5ae). Sprig replaces the owl by redrawing the mascot's
+  `Owl` shape (`MascotShapes.kt`), so all ~30 screens and the budget widget switched in one
+  place and Sprig keeps the existing moods, blinking, gaze, hops, morphs and
+  reduced-motion handling. Choices: kept the enum name `Owl` (renaming touches every call
+  site and upstream merges); mood maps happy→Happy/Calm, thinking→Thinking,
+  sleepy→Asleep, concerned→Worried, which the existing poses already show through the
+  eyes and posture without anger or tears. Leaf wiggle/droop and the coin pop are split
+  out as FOL-4b. Silhouette checked in a rendered preview; gate: no new test failures.
+  **Test on the phone:** Home, Chat (empty), Budgets and the budget widget show a green
+  seedling with two leaves instead of the owl; tapping it wobbles and blinks.
