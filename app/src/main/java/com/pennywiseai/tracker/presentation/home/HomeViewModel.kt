@@ -454,6 +454,14 @@ class HomeViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /**
+     * Folio: true once per day, the first time Home sees the user still under today's amount
+     * in the evening. ponytail: one celebration key per day accumulates (~365 a year); prune
+     * old keys if the celebration store ever matters.
+     */
+    suspend fun claimUnderTodayCheer(day: LocalDate): Boolean =
+        userPreferencesRepository.celebrateOnce("folio_under_today_$day")
+
+    /**
      * Folio: today's spending per currency, from the same rows and rules as "Spent this
      * month" (tracked rows, loans and excluded rows out, refunds netted, card spend as set).
      */

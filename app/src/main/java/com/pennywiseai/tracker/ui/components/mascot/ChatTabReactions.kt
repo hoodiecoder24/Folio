@@ -90,13 +90,17 @@ internal val SCANNING = MascotReaction(MascotShape.Bubble, MascotMood.Thinking)
 /** The scan saved something new: the bubble stays one calm beat. */
 internal val SCANNED = MascotReaction(MascotShape.Bubble, MascotMood.Calm)
 
+/** How full the jar looks when income drops in: comfortably, not to the brim (that's a goal reached). */
+private const val INCOME_JAR_FILL = 0.6f
+
 /**
  * The tab's shape and mood for a save of [type]. A credit-card purchase spends, so it is
  * a receipt like an expense; only income is happy.
  */
 internal fun reactionFor(type: TransactionType): MascotReaction = when (type) {
-    TransactionType.INCOME -> MascotReaction(MascotShape.Coin, MascotMood.Happy)
-    TransactionType.EXPENSE, TransactionType.CREDIT -> MascotReaction(MascotShape.Receipt, MascotMood.Calm)
+    // Folio: money in drops coins into the jar; money out goes from the wallet.
+    TransactionType.INCOME -> MascotReaction(MascotShape.Jar, MascotMood.Happy, cue = MascotCue.CoinDrop, value = INCOME_JAR_FILL)
+    TransactionType.EXPENSE, TransactionType.CREDIT -> MascotReaction(MascotShape.Wallet, MascotMood.Calm)
     TransactionType.TRANSFER -> MascotReaction(MascotShape.Wallet, MascotMood.Calm)
     TransactionType.INVESTMENT -> MascotReaction(MascotShape.Jar, MascotMood.Calm)
 }

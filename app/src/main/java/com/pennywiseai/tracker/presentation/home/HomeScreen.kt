@@ -429,12 +429,31 @@ fun HomeScreen(
                 // is Safe to spend's per-day share when it is in that currency.
                 item(key = "today") {
                     val currency = uiState.selectedCurrency
-                    TodayHeader(
-                        spent = spentToday[currency] ?: java.math.BigDecimal.ZERO,
-                        perDay = safeToSpend?.primary?.takeIf { showSafeToSpend && it.currency == currency }?.perDay,
-                        currency = currency,
-                        modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
-                    )
+                    val spent = spentToday[currency] ?: java.math.BigDecimal.ZERO
+                    val perDay = safeToSpend?.primary?.takeIf { showSafeToSpend && it.currency == currency }?.perDay
+                    // A gentle burst, once a day, when the evening finds the user still under.
+                    var cheer by remember { mutableStateOf(false) }
+                    val under = perDay != null && spent <= perDay
+                    LaunchedEffect(under) {
+                        if (under && java.time.LocalTime.now().hour >= UNDER_TODAY_CHEER_HOUR &&
+                            viewModel.claimUnderTodayCheer(java.time.LocalDate.now())
+                        ) {
+                            cheer = true
+                        }
+                    }
+                    Box {
+                        TodayHeader(
+                            spent = spent,
+                            perDay = perDay,
+                            currency = currency,
+                            modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
+                        )
+                        com.pennywiseai.tracker.ui.components.celebration.Celebration(
+                            play = cheer,
+                            onFinished = { cheer = false },
+                            modifier = Modifier.matchParentSize(),
+                        )
+                    }
                 }
 
                 // 1. The hero: what's left in the overall budget, or this month's spending.

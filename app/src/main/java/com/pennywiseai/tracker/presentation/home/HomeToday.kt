@@ -39,6 +39,9 @@ internal fun todayNote(spent: BigDecimal, perDay: BigDecimal?): TodayNote = when
     else -> TodayNote.None
 }
 
+/** From this hour on, still being under today's amount counts as finishing the day under. */
+internal const val UNDER_TODAY_CHEER_HOUR = 20
+
 /** Home's first block: today's spending, counting up as Home opens, and a friendly note. */
 @Composable
 internal fun TodayHeader(

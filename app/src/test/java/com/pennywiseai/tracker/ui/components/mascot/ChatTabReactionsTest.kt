@@ -40,9 +40,13 @@ class ChatTabReactionsTest {
 
     @Test
     fun `each type maps to its shape and mood`() {
-        assertEquals(MascotReaction(MascotShape.Coin, MascotMood.Happy), reactionFor(TransactionType.INCOME))
-        assertEquals(MascotReaction(MascotShape.Receipt, MascotMood.Calm), reactionFor(TransactionType.EXPENSE))
-        assertEquals(MascotReaction(MascotShape.Receipt, MascotMood.Calm), reactionFor(TransactionType.CREDIT))
+        // Folio: income drops coins into the jar; spending goes from the wallet.
+        assertEquals(
+            MascotReaction(MascotShape.Jar, MascotMood.Happy, cue = MascotCue.CoinDrop, value = 0.6f),
+            reactionFor(TransactionType.INCOME),
+        )
+        assertEquals(MascotReaction(MascotShape.Wallet, MascotMood.Calm), reactionFor(TransactionType.EXPENSE))
+        assertEquals(MascotReaction(MascotShape.Wallet, MascotMood.Calm), reactionFor(TransactionType.CREDIT))
         assertEquals(MascotReaction(MascotShape.Wallet, MascotMood.Calm), reactionFor(TransactionType.TRANSFER))
         assertEquals(MascotReaction(MascotShape.Jar, MascotMood.Calm), reactionFor(TransactionType.INVESTMENT))
         // Every type reacts, and only income is happy.

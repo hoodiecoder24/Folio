@@ -156,7 +156,7 @@ later for GitHub Pages settings and releases.
 - **Change:** shared `AnimatedMoney` that counts smoothly, honours reduced motion, ≤ 600 ms.
 - **Check:** used by Home, Budgets, Accounts; no jumps; off when animations are disabled.
 
-### FOL-17 · Coin animations · `Claude` · P2 · Todo
+### FOL-17 · Coin animations · `Claude` · P2 · Done
 - **Change:** coins drop into a jar on a new transaction; coin burst when a day ends under
   the daily safe-to-spend. Reduced motion → static.
 - **Check:** triggering a demo SMS shows the drop once.
@@ -349,3 +349,13 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
 - **FOL-16 · In progress.** `ui/components/AnimatedMoney.kt` (≤ 550 ms, plain number when
   animations are off, masked when amounts are hidden) is used by Today; Budgets and Accounts
   adopt it in FOL-23's consistency pass.
+- **FOL-17 · Done.** When a transaction arrives, Sprig on the Chat tab now morphs into a jar
+  that coins drop into (income, happy) or a wallet (spending), using the mascot's existing
+  `CoinDrop` cue and morph engine, which already turn off with "remove animations". Finishing
+  the day under: the first time Home is opened after 8 pm while still under today's amount, a
+  short confetti burst plays over the Today figure, once per day (`celebrateOnce`); no burst
+  with animations off. Choice: "finished the day" is approximated as "evening and still
+  under", because the app has no end-of-day job, and the existing confetti is used as the
+  coin burst. Test updated: `ChatTabReactionsTest` (new mapping).
+  **Test on the phone:** add an income: the Chat tab icon becomes a jar with a coin
+  dropping in. After 8 pm, under budget, open Home: a short burst over "Spent today".
