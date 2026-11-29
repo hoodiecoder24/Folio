@@ -15,8 +15,11 @@
     automatically for `standardDebug` / `standardRelease`; F-Droid builds
     use only `app/src/main/AndroidManifest.xml`.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!-- Folio: every feature is free and nothing is sold, so the billing permission (also added
+     by the Play Billing library's own manifest) is removed from the merged manifest. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="com.android.vending.BILLING" />
+    <uses-permission android:name="com.android.vending.BILLING" tools:node="remove" />
 
 </manifest>

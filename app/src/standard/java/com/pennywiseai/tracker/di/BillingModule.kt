@@ -1,7 +1,7 @@
 package com.pennywiseai.tracker.di
 
 import com.pennywiseai.tracker.billing.EntitlementSource
-import com.pennywiseai.tracker.billing.PlayBillingGateway
+import com.pennywiseai.tracker.billing.FolioFreeBillingGateway
 import com.pennywiseai.tracker.billing.PurchaseGateway
 import com.pennywiseai.tracker.billing.PurchaseLauncher
 import dagger.Binds
@@ -18,6 +18,9 @@ import javax.inject.Singleton
  *
  * F-Droid has a sibling module under `app/src/fdroid/` binding everything to
  * the always-Pro stub. Shared `main` sources only ever import the interfaces.
+ *
+ * Folio: everything is free, so the Play build binds [FolioFreeBillingGateway] too;
+ * upstream's PlayBillingGateway is kept in the source but unbound.
  */
 @Module
 @InstallIn(SingletonComponent::class)
@@ -25,13 +28,13 @@ abstract class BillingModule {
 
     @Binds
     @Singleton
-    abstract fun bindPurchaseGateway(impl: PlayBillingGateway): PurchaseGateway
+    abstract fun bindPurchaseGateway(impl: FolioFreeBillingGateway): PurchaseGateway
 
     @Binds
     @Singleton
-    abstract fun bindEntitlementSource(impl: PlayBillingGateway): EntitlementSource
+    abstract fun bindEntitlementSource(impl: FolioFreeBillingGateway): EntitlementSource
 
     @Binds
     @Singleton
-    abstract fun bindPurchaseLauncher(impl: PlayBillingGateway): PurchaseLauncher
+    abstract fun bindPurchaseLauncher(impl: FolioFreeBillingGateway): PurchaseLauncher
 }

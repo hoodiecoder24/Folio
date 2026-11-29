@@ -195,14 +195,14 @@ later for GitHub Pages settings and releases.
 
 ## M5 · Play Store readiness
 
-### FOL-24 · Free everything in the standard flavor · `Claude` · P1 · Todo
+### FOL-24 · Free everything in the standard flavor · `Claude` · P1 · Done
 - **Change:** standard flavor uses an always-Pro billing gateway (like
   `FdroidBillingGateway`); no paywall, no Play Billing purchase flow, no links to
   upstream products. Keep the code, disable the wiring.
 - **Check:** standard build has no `com.android.vending.BILLING` permission in the merged
   manifest; no upgrade sheet reachable.
 
-### FOL-25 · targetSdk check · `Claude` · P2 · Todo
+### FOL-25 · targetSdk check · `Claude` · P2 · Done
 - **Change:** confirm targetSdk meets Google Play's current minimum; note the result.
 
 ### FOL-26 · Release signing from local.properties / env · `Claude` · P1 · Todo
@@ -404,3 +404,12 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   make upstream merges painful); the simplification is structural instead: four tabs, More
   grouping, advanced features hidden, Home starting with Today. `Folio-M4.apk` is on the
   Desktop. **M4 complete.**
+- **FOL-24 · Done.** The Play (standard) build binds `FolioFreeBillingGateway` (everyone is
+  "Pro", nothing to sell, no purchase flow) instead of upstream's `PlayBillingGateway`, which
+  stays in the source unbound. The standard manifest removes `com.android.vending.BILLING`
+  (`tools:node="remove"`, since the Billing library adds it); checked: the merged
+  standardDebug manifest has none. Paywalls, Pro rows and licence-key entry (dodopayments)
+  can't be reached because every gate sees Pro. **Test:** a Play build shows no upgrade
+  prompts anywhere and every feature works.
+- **FOL-25 · Done.** targetSdk is 36 (compileSdk 37), which meets Google Play's current rule
+  (new apps and updates must target API 36 since August 2026). No change needed.
