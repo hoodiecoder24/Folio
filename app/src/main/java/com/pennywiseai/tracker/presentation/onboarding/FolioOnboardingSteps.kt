@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
@@ -45,6 +46,7 @@ import com.pennywiseai.tracker.domain.model.BudgetCycle
 import com.pennywiseai.tracker.ui.components.celebration.Celebration
 import com.pennywiseai.tracker.ui.components.mascot.Mascot
 import com.pennywiseai.tracker.ui.components.mascot.MascotMood
+import com.pennywiseai.tracker.ui.theme.PennyWiseText
 import com.pennywiseai.tracker.ui.theme.Spacing
 import com.pennywiseai.tracker.utils.CurrencyFormatter
 import java.text.DecimalFormat
@@ -99,6 +101,8 @@ internal fun BalancesStep(uiState: OnBoardingUiState, onKey: (Char) -> Unit) {
             color = if (uiState.balanceInput.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center,
             maxLines = 1,
+            // Large font sizes shrink the amount to fit rather than cutting it off.
+            autoSize = TextAutoSize.StepBased(PennyWiseText.autoSizeFloor, MaterialTheme.typography.displaySmall.fontSize),
         )
         Spacer(Modifier.height(Spacing.lg))
         BalanceKeypad(onKey)

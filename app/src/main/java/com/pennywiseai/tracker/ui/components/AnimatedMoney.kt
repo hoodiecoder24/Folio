@@ -5,6 +5,7 @@ package com.pennywiseai.tracker.ui.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import com.pennywiseai.tracker.ui.animations.rememberAnimationsEnabled
+import com.pennywiseai.tracker.ui.theme.PennyWiseText
 import com.pennywiseai.tracker.utils.CurrencyFormatter
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -52,5 +54,7 @@ fun AnimatedMoney(
         style = style,
         color = color,
         maxLines = 1,
+        // Large font sizes (up to 200%) shrink the figure to fit instead of cutting it off.
+        autoSize = if (style.fontSize.isSp) TextAutoSize.StepBased(PennyWiseText.autoSizeFloor, style.fontSize) else null,
     )
 }

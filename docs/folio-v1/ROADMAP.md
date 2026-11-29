@@ -229,7 +229,7 @@ Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
 ### FOL-31 · Screenshots and feature graphic · `Claude` · P2 · Done
 - **Change:** phone screenshots with fake demo data; 1024×500 feature graphic with Sprig.
 
-### FOL-32 · Accessibility pass and M5 APK · `Claude` · P2 · Todo
+### FOL-32 · Accessibility pass and M5 APK · `Claude` · P2 · Done
 - **Change:** content descriptions on icons, contrast, font scaling to 200%. Build
   `Folio-M5.apk`.
 
@@ -250,13 +250,25 @@ test key): onboarding, SMS import, Today, the donut, budgets, More. Report any c
 
 ## M6 · Launch (Bilal)
 
-### FOL-33 · Play Console developer account · `Bilal` · P1 · Todo
-### FOL-34 · Create the app and fill the listing · `Bilal` · P2 · Todo
-### FOL-35 · Data safety, content rating, SMS declaration, demo video · `Bilal` · P2 · Todo
-### FOL-36 · Closed test with friends for the required days · `Bilal` · P2 · Todo
-### FOL-37 · Apply for production · `Bilal` · P3 · Todo
+Work these in order; every step is spelled out in `docs/play-store/launch-checklist.md`.
 
-Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (FOL-30).
+### FOL-33 · Play Console developer account · `Bilal` · P1 · Todo
+play.google.com/console → personal account → USD 25 → verify ID, address and phone.
+
+### FOL-34 · Create the app and fill the listing · `Bilal` · P2 · Todo
+Create "Folio Money" (app, free). Paste `store-listing.md`; upload the 512 px icon, the
+feature graphic and the screenshots from FOL-31b.
+
+### FOL-35 · Data safety, content rating, SMS declaration, demo video · `Bilal` · P2 · Todo
+Use `data-safety.md`, `content-rating.md`, `sms-permission-declaration.md`; record the video
+from `demo-video-script.md`; privacy URL needs FOL-29b first.
+
+### FOL-36 · Closed test with friends for the required days · `Bilal` · P2 · Todo
+Build the AAB with your real upload key (FOL-27), upload to a closed track, 12+ testers
+opted in for 14 days in a row.
+
+### FOL-37 · Apply for production · `Bilal` · P3 · Todo
+Dashboard → Apply for production after the 14 days, then release.
 
 ---
 
@@ -447,3 +459,10 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
 - **FOL-31 · Done (graphic); screenshots are FOL-31b.** `docs/play-store/art/feature-graphic.png`
   (1024×500, Sprig with coins). Screenshots need the app running with demo data, so they are a
   Bilal task; `scripts/seed-debug.sh` now targets Folio's debug package.
+- **FOL-32 · Done.** Accessibility: scanned every `IconButton` for an unlabeled icon (none
+  found; upstream already labels them), and Folio's own screens use semantics (keypad
+  backspace labelled, payday days are radio buttons, More's groups are headings, Sprig stays
+  silent as decoration). Text scaling: Today's figure, the donut total and the onboarding
+  balance shrink to fit at large font sizes instead of being cut off. Contrast: every Folio
+  palette colour passes `PaletteContrastTest` (4.5:1); over-budget amber goes through
+  `readableOn`. `Folio-M5.apk` is on the Desktop. **M5 complete.**
