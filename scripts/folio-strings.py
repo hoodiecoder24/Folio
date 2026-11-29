@@ -20,7 +20,7 @@ OUT = ROOT / "app/src/folio/res"
 # tip jar): renaming them would be false, so they keep saying PennyWise.
 KEEP = re.compile(
     r"^(ai_access_relay_|settings_help_community_|support_|upgrade_|settings_pro_|pro_"
-    r"|unrecognized_header_body$|onboarding_bank_missing_body$)"
+    r"|unrecognized_header_body$)"
 )
 ELEMENT = re.compile(r'<(string|plurals|string-array)\b[^>]*\bname="([^"]+)"[^>]*>.*?</\1>', re.S)
 

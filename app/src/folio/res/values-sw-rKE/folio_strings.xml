@@ -17,6 +17,7 @@
     <string name="import_statement_balance_newer">Benki yako imeripoti salio jipya zaidi tangu taarifa hii, kwa hiyo Folio inabaki na hilo.</string>
     <string name="onboarding_welcome_title">Karibu Folio</string>
     <string name="onboarding_permission_body">Folio inaweza kutambua na kupanga miamala yako ya benki kutoka kwa SMS moja kwa moja.</string>
+    <string name="onboarding_bank_missing_body">Omba usaidizi wa benki yako na tutaiongeza kwenye Folio.</string>
     <string name="chat_download_notification_description">Inapakua msaidizi wa mazungumzo wa AI kwa Folio</string>
     <string name="settings_import_csv_subtitle">Ingiza kutoka faili ya CSV ya Folio</string>
     <string name="settings_share_backup_subject">Nakala ya Folio</string>

@@ -17,6 +17,7 @@
     <string name="import_statement_balance_newer">Ihre Bank hat seit diesem Kontoauszug einen neueren Kontostand gemeldet, daher behält Folio diesen.</string>
     <string name="onboarding_welcome_title">Willkommen bei Folio</string>
     <string name="onboarding_permission_body">Folio erkennt und kategorisiert Ihre Banktransaktionen automatisch aus SMS-Nachrichten.</string>
+    <string name="onboarding_bank_missing_body">Beantrage Unterstützung für deine Bank und wir fügen sie Folio hinzu.</string>
     <string name="chat_download_notification_description">KI-Chat-Assistent für Folio herunterladen</string>
     <string name="settings_import_csv_subtitle">Import aus einem Folio CSV Export</string>
     <string name="settings_share_backup_subject">Folio-Backup</string>

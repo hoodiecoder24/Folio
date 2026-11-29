@@ -17,6 +17,7 @@
     <string name="import_statement_balance_newer">Пасля гэтай выпіскі банк паведаміў пра навейшы баланс, таму Folio пакідае яго.</string>
     <string name="onboarding_welcome_title">Вітаем у Folio</string>
     <string name="onboarding_permission_body">Folio можа сам знаходзіць банкаўскія транзакцыі ў SMS і раскладваць іх па катэгорыях.</string>
+    <string name="onboarding_bank_missing_body">Запытайце падтрымку вашага банка, і мы дадамо яго ў Folio.</string>
     <string name="chat_download_notification_description">Спампоўка AI-памочніка для Folio</string>
     <string name="settings_import_csv_subtitle">Імпарт з экспарту Folio у CSV</string>
     <string name="settings_share_backup_subject">Рэзервовая копія Folio</string>

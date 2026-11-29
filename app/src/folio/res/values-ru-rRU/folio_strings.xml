@@ -18,6 +18,7 @@
     <string name="onboarding_logo_cd">Folio</string>
     <string name="onboarding_welcome_title">Добро пожаловать в Folio</string>
     <string name="onboarding_permission_body">Folio может автоматически определять и классифицировать Ваши банковские операции из SMS-сообщений.</string>
+    <string name="onboarding_bank_missing_body">Запросите поддержку вашего банка, и мы добавим его в Folio.</string>
     <string name="chat_download_notification_description">Загрузка помощника AI для Folio</string>
     <string name="settings_import_csv_subtitle">Импортировать из CSV Folio</string>
     <string name="settings_share_backup_subject">Резервное копирование Folio</string>

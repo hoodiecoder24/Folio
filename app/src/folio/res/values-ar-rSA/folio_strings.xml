@@ -38,6 +38,7 @@
     <string name="onboarding_welcome_title">مرحبًا بك في Folio</string>
     <string name="onboarding_permission_body">يستطيع Folio اكتشاف معاملاتك البنكية وتصنيفها تلقائيًا من الرسائل القصيرة.</string>
     <string name="onboarding_notifications_reason">بعد ذلك، اسمح بالإشعارات ليُعلمك Folio فور تسجيل أي مصروف جديد.</string>
+    <string name="onboarding_bank_missing_body">اطلب دعم بنكك وسنضيفه إلى Folio.</string>
     <string name="chat_welcome">مرحبًا! أنا Folio AI.\n\nأخبرني بما صرفته وسأضيفه بعد تأكيدك، مثل \"قهوة 120 في Starbucks\" أو \"استلمت راتب 50000\". واسأل \"كم صرفت على البقالة هذا الشهر؟\" لتعرف الإجمالي.\n\nالإنفاق حتى الآن (%1$s): %2$s.\nلا يُحفظ شيء دون ضغطة منك.</string>
     <string name="chat_download_notification_description">جارٍ تنزيل مساعد الدردشة الذكي لـ Folio</string>
     <string name="settings_import_csv_subtitle">استيراد من ملف CSV صدّرته من Folio</string>

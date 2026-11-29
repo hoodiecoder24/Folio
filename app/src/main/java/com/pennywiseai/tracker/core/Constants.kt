@@ -1,11 +1,10 @@
 package com.pennywiseai.tracker.core
 
-
 /**
  * Application-wide constants to avoid hardcoded values
  */
 object Constants {
-    
+
     /**
      * SMS Processing Configuration
      */
@@ -20,7 +19,7 @@ object Constants {
         /** Stored in [last_scan_period] when SMS scan period is a custom start date. */
         const val SCAN_PERIOD_CUSTOM_DATE = -2
     }
-    
+
     /**
      * UI Configuration - Moved to ui/theme/Dimensions.kt for better organization
      * Keeping only non-dimension constants here
@@ -29,7 +28,7 @@ object Constants {
         const val BUTTON_WIDTH_RATIO = 0.8f
         const val PROGRESS_STROKE_WIDTH = 2f
     }
-    
+
     /**
      * Database Configuration
      */
@@ -38,7 +37,7 @@ object Constants {
         const val CURRENT_VERSION = 2
         const val TRANSACTION_HASH_DEFAULT = ""
     }
-    
+
     /**
      * WorkManager Configuration
      */
@@ -47,7 +46,7 @@ object Constants {
         const val PERIODIC_SCAN_INTERVAL_HOURS = 24L
         const val INITIAL_DELAY_MINUTES = 15L
     }
-    
+
     /**
      * Parsing Configuration
      */
@@ -58,7 +57,7 @@ object Constants {
         const val CONFIDENCE_PATTERN_BASED = 0.7f
         const val CONFIDENCE_AI_BASED = 0.9f
     }
-    
+
     /**
      * Navigation Routes
      */
@@ -69,7 +68,7 @@ object Constants {
         const val CHAT = "chat"
         const val SETTINGS = "settings"
     }
-    
+
     /**
      * LLM Model Configuration
      *
@@ -115,6 +114,10 @@ object Constants {
     object Links {
         const val DISCORD_URL = "https://discord.gg/H3xWeMWjKQ"
         const val GITHUB_URL = "https://github.com/sarim2000/pennywiseai-tracker"
+
+        /** Folio's own repo and issue tracker (Folio is a modified PennyWise, AGPL v3). */
+        const val FOLIO_GITHUB_URL = "https://github.com/hoodiecoder24/Folio"
+        const val FOLIO_ISSUES_URL = "$FOLIO_GITHUB_URL/issues/new/choose"
         const val WEB_PARSER_URL = "https://pennywise.zynth.dev"
         /** Where Pro is sold. The Play upgrade sheet shows it as plain text only — never a link. */
         const val PRO_PAGE_URL = "$WEB_PARSER_URL/pro"

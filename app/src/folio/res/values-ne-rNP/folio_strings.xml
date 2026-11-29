@@ -16,6 +16,7 @@
     <string name="import_statement_balance_newer">यो स्टेटमेन्टपछि तपाईंको बैंकले नयाँ बालान्स पठाएको छ, त्यसैले Folio ले त्यही राख्छ।</string>
     <string name="onboarding_welcome_title">Folio मा स्वागत छ</string>
     <string name="onboarding_permission_body">Folio ले SMS सन्देशबाट तपाईंका बैंक लेनदेन आफैं पत्ता लगाएर वर्गीकरण गर्न सक्छ।</string>
+    <string name="onboarding_bank_missing_body">आफ्नो बैंकको समर्थन अनुरोध गर्नुहोस्, हामी यसलाई Folio मा थप्नेछौं।</string>
     <string name="chat_download_notification_description">Folio का लागि AI च्याट सहायक डाउनलोड हुँदै</string>
     <string name="settings_import_csv_subtitle">Folio CSV निर्यातबाट आयात गर्नुहोस्</string>
     <string name="settings_share_backup_subject">Folio ब्याकअप</string>

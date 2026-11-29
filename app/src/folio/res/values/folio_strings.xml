@@ -48,6 +48,7 @@
     <string name="onboarding_welcome_title">Welcome to Folio</string>
     <string name="onboarding_permission_body">Folio can automatically detect and categorize your bank transactions from SMS messages.</string>
     <string name="onboarding_notifications_reason">Next, allow notifications so Folio can tell you the moment a new spend is tracked.</string>
+    <string name="onboarding_bank_missing_body">Request support for your bank and we\'ll add it to Folio.</string>
     <string name="chat_title" translatable="false">Folio AI</string>
     <string name="chat_welcome">Hi! I\'m Folio AI.\n\nTell me what you spent and I\'ll add it after you confirm — e.g. \"coffee 120 at Starbucks\" or \"got 50000 salary\". Ask \"how much on groceries this month?\" for a total.\n\nSpent so far (%1$s): %2$s.\nNothing is saved without your tap.</string>
     <string name="chat_download_notification_description">Downloading AI chat assistant for Folio</string>

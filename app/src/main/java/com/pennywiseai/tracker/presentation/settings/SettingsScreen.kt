@@ -372,7 +372,8 @@ fun SettingsScreen(
                     onClick = { navigate(Faq) },
                     position = ListItemPosition.Top,
                 )
-                HubRow(
+                // Folio: upstream's guide and Discord are PennyWise's, so hidden (code kept).
+                if (com.pennywiseai.tracker.BuildConfig.SHOW_UPSTREAM_SUPPORT) HubRow(
                     icon = Icons.AutoMirrored.Filled.MenuBook,
                     title = stringResource(R.string.settings_user_guide_title),
                     subtitle = stringResource(R.string.settings_user_guide_subtitle),
@@ -387,13 +388,13 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_report_issue_title),
                     subtitle = stringResource(R.string.settings_report_issue_subtitle),
                     onClick = {
-                        openLink("https://github.com/sarim2000/pennywiseai-tracker/issues/new/choose")
+                        openLink(Constants.Links.FOLIO_ISSUES_URL)
                     },
                     position = ListItemPosition.Middle,
                     trailingIcon = Icons.AutoMirrored.Filled.OpenInNew,
                 )
                 // Moved here from Home's overflow sheet.
-                HubRow(
+                if (com.pennywiseai.tracker.BuildConfig.SHOW_UPSTREAM_SUPPORT) HubRow(
                     icon = Icons.Default.Forum,
                     title = stringResource(R.string.home_menu_discord),
                     subtitle = stringResource(R.string.settings_help_community_subtitle),

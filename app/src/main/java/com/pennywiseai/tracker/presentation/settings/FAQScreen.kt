@@ -21,6 +21,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.core.Constants
 import com.pennywiseai.tracker.ui.animations.pwCollapse
 import com.pennywiseai.tracker.ui.animations.pwExpand
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
@@ -232,7 +233,7 @@ fun FAQScreen(
                 onClick = {
                     val intent = Intent(
                         Intent.ACTION_VIEW,
-                        Uri.parse("https://github.com/sarim2000/pennywiseai-tracker/issues/new/choose")
+                        Uri.parse(Constants.Links.FOLIO_ISSUES_URL)
                     )
                     context.startActivity(intent)
                 },

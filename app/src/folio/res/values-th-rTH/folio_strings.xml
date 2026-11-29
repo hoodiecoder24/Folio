@@ -17,6 +17,7 @@
     <string name="import_statement_balance_newer">ธนาคารของคุณแจ้งยอดคงเหลือที่ใหม่กว่า Statement นี้แล้ว Folio จึงใช้ยอดนั้นต่อไป</string>
     <string name="onboarding_welcome_title">ยินดีต้อนรับสู่ Folio</string>
     <string name="onboarding_permission_body">Folio ตรวจจับและจัดหมวดหมู่ธุรกรรมธนาคารจากข้อความ SMS ให้อัตโนมัติ</string>
+    <string name="onboarding_bank_missing_body">ขอให้รองรับธนาคารของคุณ แล้วเราจะเพิ่มลงใน Folio</string>
     <string name="chat_download_notification_description">กำลังดาวน์โหลดผู้ช่วยแชท AI ของ Folio</string>
     <string name="settings_import_csv_subtitle">นำเข้าจากไฟล์ CSV ที่ส่งออกจาก Folio</string>
     <string name="settings_share_backup_subject">ข้อมูลสำรอง Folio</string>

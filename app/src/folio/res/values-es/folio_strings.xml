@@ -17,6 +17,7 @@
     <string name="import_statement_balance_newer">Tu banco informó un saldo más reciente después de este estado de cuenta, así que Folio conserva ese.</string>
     <string name="onboarding_welcome_title">Te damos la bienvenida a Folio</string>
     <string name="onboarding_permission_body">Folio puede detectar y clasificar automáticamente tus transacciones bancarias a partir de los SMS.</string>
+    <string name="onboarding_bank_missing_body">Solicita soporte para tu banco y lo añadiremos a Folio.</string>
     <string name="chat_download_notification_description">Descargando el asistente de chat de AI para Folio</string>
     <string name="settings_import_csv_subtitle">Importa desde un CSV exportado de Folio</string>
     <string name="settings_share_backup_subject">Copia de seguridad de Folio</string>

@@ -88,7 +88,7 @@ later for GitHub Pages settings and releases.
 - **Check:** each mood visibly differs in the leaves; still pose unchanged with
   animations off.
 
-### FOL-6 · Remove remaining PennyWise branding and upstream links · `Claude` · P2 · Todo
+### FOL-6 · Remove remaining PennyWise branding and upstream links · `Claude` · P2 · Done
 - **Change:** hide Discord, "Rate on Play" (upstream listing), report-issue links pointing
   to upstream, tip/support and Pro prompts; point "Report an issue" at the Folio repo;
   rename leftover "PennyWise" strings shown on screen (AI tool messages, rules-file errors,
@@ -275,3 +275,13 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   errors (failed imports, overdue bills, delete buttons) stay red; only budget overspend
   turned amber. **Test on the phone:** set a small budget and spend past it: the bar and
   "over by" text are amber, and the budget widget turns amber too.
+- **FOL-6 · Done.** Settings → Help: upstream user guide and Discord hidden behind
+  `SHOW_UPSTREAM_SUPPORT` (code kept); "Report an issue", the FAQ link and the onboarding
+  "request your bank" link go to github.com/hoodiecoder24/Folio. Messages returned to AI
+  apps and the webhook `app` field say Folio. Choices: kept "Rate on Play": with the
+  `com.folio.money` app ID it opens Folio's own listing once published, not upstream's.
+  Kept the "report unrecognised SMS" button that opens upstream's web parser
+  (pennywise.zynth.dev), since it is user-initiated and factual; it must be declared in
+  FOL-30 Data safety, along with the AI-access relay (ai.pennywise.zynth.dev).
+  **Test on the phone:** Settings → Help shows FAQ, Report an issue, Rate; Report opens
+  the Folio GitHub issues page.
