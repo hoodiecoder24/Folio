@@ -182,7 +182,7 @@ later for GitHub Pages settings and releases.
 - **Change:** grouped, clearly named entries: AI assistant, Rules, Loans & splits,
   Reports, Backup & export, Statement import, Webhooks, AI access, Settings.
 
-### FOL-22 · "Show advanced features" switch · `Claude` · P2 · Todo
+### FOL-22 · "Show advanced features" switch · `Claude` · P2 · Done
 - **Change:** new preference (default off for new installs, on for upgrades); hides
   advanced entries. Backup field must have a default (AGENTS.md rule 3).
 - **Check:** `BackupSchemaGuardTest` passes.
@@ -385,3 +385,13 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   Test updated: `BottomNavItemTest`.
   **Test on the phone:** four tabs at the bottom; More → Insights opens the charts, Ask Sprig
   opens the assistant, every other row opens its screen; Back returns.
+- **FOL-22 · Done.** Settings has "Show advanced features" (off for new installs). Off, More
+  shows only everyday rows (Insights, Calendar, Accounts, Net worth, Bills, Repeating
+  payments, Categories, Settings) plus a hint; on, it adds Ask Sprig, Reports, Loans, Shared
+  expenses, Reimbursements, Rules, Import a statement, Webhooks and Backup. Nothing is
+  removed: every screen also stays reachable from where it was (e.g. Backup in Settings →
+  Data). Choices: stored in Folio's own `FolioSettings` (SharedPreferences), not in backups,
+  so the backup format stays upstream's and AGENTS.md rule 3 doesn't apply; the assistant
+  counts as advanced, per the brief.
+  **Test on the phone:** More shows the short list and the hint; Settings → turn on Show
+  advanced features; More now lists everything.

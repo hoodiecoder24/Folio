@@ -363,6 +363,22 @@ fun SettingsScreen(
                 )
             }
 
+            // Folio: advanced tools (assistant, rules, loans, imports...) stay in More, hidden until asked for.
+            var showAdvanced by com.pennywiseai.tracker.data.preferences.FolioSettings.rememberShowAdvanced()
+            SettingsGroup {
+                SettingsSwitchRow(
+                    icon = Icons.Default.Tune,
+                    title = stringResource(R.string.folio_settings_show_advanced),
+                    subtitle = stringResource(R.string.folio_settings_show_advanced_sub),
+                    checked = showAdvanced,
+                    onCheckedChange = {
+                        showAdvanced = it
+                        com.pennywiseai.tracker.data.preferences.FolioSettings.setShowAdvanced(context, it)
+                    },
+                    position = ListItemPosition.Single,
+                )
+            }
+
             SettingsGroupHeader(stringResource(R.string.settings_hub_help))
             SettingsGroup {
                 HubRow(

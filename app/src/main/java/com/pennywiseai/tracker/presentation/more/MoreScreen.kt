@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -42,6 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.navigation3.runtime.NavKey
 import com.pennywiseai.tracker.R
+import com.pennywiseai.tracker.data.preferences.FolioSettings
 import com.pennywiseai.tracker.navigation.Categories
 import com.pennywiseai.tracker.navigation.ImportStatement
 import com.pennywiseai.tracker.navigation.Loans
@@ -68,6 +70,8 @@ private data class MoreRow(
     val icon: ImageVector,
     val key: NavKey? = null,
     val action: (() -> Unit)? = null,
+    /** Shown only with Settings → Show advanced features on. */
+    val advanced: Boolean = false,
 )
 
 /**
@@ -79,8 +83,8 @@ fun MoreScreen(onNavigate: (NavKey) -> Unit, onOpenInsights: () -> Unit, onOpenA
     val groups = listOf(
         R.string.folio_more_group_understand to listOf(
             MoreRow(R.string.folio_more_insights, R.string.folio_more_insights_sub, Icons.Default.Insights, action = onOpenInsights),
-            MoreRow(R.string.folio_more_assistant, R.string.folio_more_assistant_sub, Icons.Default.AutoAwesome, action = onOpenAssistant),
-            MoreRow(R.string.folio_more_reports, R.string.folio_more_reports_sub, Icons.Default.Assessment, Review()),
+            MoreRow(R.string.folio_more_assistant, R.string.folio_more_assistant_sub, Icons.Default.AutoAwesome, action = onOpenAssistant, advanced = true),
+            MoreRow(R.string.folio_more_reports, R.string.folio_more_reports_sub, Icons.Default.Assessment, Review(), advanced = true),
             MoreRow(R.string.folio_more_calendar, R.string.folio_more_calendar_sub, Icons.Default.CalendarMonth, SpendCalendar),
         ),
         R.string.folio_more_group_money to listOf(
@@ -88,21 +92,22 @@ fun MoreScreen(onNavigate: (NavKey) -> Unit, onOpenInsights: () -> Unit, onOpenA
             MoreRow(R.string.folio_more_net_worth, R.string.folio_more_net_worth_sub, Icons.AutoMirrored.Filled.ShowChart, NetWorth()),
             MoreRow(R.string.folio_more_subscriptions, R.string.folio_more_subscriptions_sub, Icons.Default.Subscriptions, Subscriptions()),
             MoreRow(R.string.folio_more_recurring, R.string.folio_more_recurring_sub, Icons.Default.Repeat, RecurringTransactions),
-            MoreRow(R.string.folio_more_loans, R.string.folio_more_loans_sub, Icons.Default.Handshake, Loans),
-            MoreRow(R.string.folio_more_groups, R.string.folio_more_groups_sub, Icons.AutoMirrored.Filled.CallSplit, TransactionGroups),
-            MoreRow(R.string.folio_more_reimbursements, R.string.folio_more_reimbursements_sub, Icons.Default.Payments, Reimbursements),
+            MoreRow(R.string.folio_more_loans, R.string.folio_more_loans_sub, Icons.Default.Handshake, Loans, advanced = true),
+            MoreRow(R.string.folio_more_groups, R.string.folio_more_groups_sub, Icons.AutoMirrored.Filled.CallSplit, TransactionGroups, advanced = true),
+            MoreRow(R.string.folio_more_reimbursements, R.string.folio_more_reimbursements_sub, Icons.Default.Payments, Reimbursements, advanced = true),
         ),
         R.string.folio_more_group_tools to listOf(
-            MoreRow(R.string.folio_more_rules, R.string.folio_more_rules_sub, Icons.Default.Rule, Rules),
+            MoreRow(R.string.folio_more_rules, R.string.folio_more_rules_sub, Icons.Default.Rule, Rules, advanced = true),
             MoreRow(R.string.folio_more_categories, R.string.folio_more_categories_sub, Icons.Default.Category, Categories),
-            MoreRow(R.string.folio_more_import, R.string.folio_more_import_sub, Icons.Default.UploadFile, ImportStatement),
-            MoreRow(R.string.folio_more_webhooks, R.string.folio_more_webhooks_sub, Icons.Default.Webhook, Webhooks),
+            MoreRow(R.string.folio_more_import, R.string.folio_more_import_sub, Icons.Default.UploadFile, ImportStatement, advanced = true),
+            MoreRow(R.string.folio_more_webhooks, R.string.folio_more_webhooks_sub, Icons.Default.Webhook, Webhooks, advanced = true),
         ),
         R.string.folio_more_group_app to listOf(
-            MoreRow(R.string.folio_more_backup, R.string.folio_more_backup_sub, Icons.Default.Backup, SettingsPage(SettingsSection.DATA)),
+            MoreRow(R.string.folio_more_backup, R.string.folio_more_backup_sub, Icons.Default.Backup, SettingsPage(SettingsSection.DATA), advanced = true),
             MoreRow(R.string.folio_more_settings, R.string.folio_more_settings_sub, Icons.Default.Settings, Settings),
         ),
     )
+    val showAdvanced by FolioSettings.rememberShowAdvanced()
     PennyWiseScaffold(title = stringResource(R.string.folio_more_title)) { padding ->
         Column(
             Modifier
@@ -111,7 +116,9 @@ fun MoreScreen(onNavigate: (NavKey) -> Unit, onOpenInsights: () -> Unit, onOpenA
                 .padding(padding)
                 .padding(horizontal = Spacing.md, vertical = Spacing.sm),
         ) {
-            groups.forEach { (title, rows) ->
+            groups.forEach { (title, allRows) ->
+                val rows = allRows.filter { showAdvanced || !it.advanced }
+                if (rows.isEmpty()) return@forEach
                 Text(
                     text = stringResource(title),
                     style = MaterialTheme.typography.titleSmall,
@@ -135,6 +142,14 @@ fun MoreScreen(onNavigate: (NavKey) -> Unit, onOpenInsights: () -> Unit, onOpenA
                         }
                     }
                 }
+            }
+            if (!showAdvanced) {
+                Text(
+                    text = stringResource(R.string.folio_more_advanced_hint),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(Spacing.md),
+                )
             }
         }
     }
