@@ -27,6 +27,7 @@
     <string name="permission_description">يستطيع Folio اكتشاف معاملاتك البنكية وتصنيفها تلقائيًا من الرسائل القصيرة، ليوفّر عليك الوقت والجهد.</string>
     <string name="permission_notification_description">اسمح لـ Folio بقراءة إشعارات المعاملات من التطبيقات البنكية المدعومة. يساعد ذلك على تسجيل المشتريات عندما تتأخر الرسائل القصيرة أو لا تصل.</string>
     <string name="sms_access_card_body">يرصد Folio إنفاقك من رسائل البنك القصيرة. بدون هذا الإذن، لن تُسجَّل رسائل البنك.</string>
+    <string name="unrecognized_header_body">تعذّر تحليل هذه الرسائل تلقائيًا، ويُرجَّح أنها من بنوك. ساعد في تحسين Folio بالإبلاغ عنها لنضيف دعم مزيد من البنوك.</string>
     <string name="import_statement_map_body">حدّد لـ Folio وظيفة كل عمود. سيتذكّر ذلك في الكشف التالي الذي يحمل الأعمدة نفسها.</string>
     <string name="import_statement_preview_matched">موجودة في Folio</string>
     <string name="import_statement_preview_all_matched">كل صفوف هذا الكشف موجودة في Folio.</string>

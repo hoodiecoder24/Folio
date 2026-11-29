@@ -8,6 +8,7 @@
     <string name="applock_title">Folio je uzamčen</string>
     <string name="permission_description">Folio může automaticky rozpoznat a kategorizovat vaše bankovní transakce pomocí SMS zpráv, ušetřit vám čas a úsilí.</string>
     <string name="permission_notification_description">Povolit Folio číst oznámení o transakcích z podporovaných bankovních aplikací. To pomáhá zachytávat nákupy, když je SMS zpožděna nebo není dostupná.</string>
+    <string name="unrecognized_header_body">Tyto zprávy od potenciálních bank nelze automaticky analyzovat. Pomozte zlepšit Folio jejich oznámením, abychom mohli přidat podporu pro více bank.</string>
     <string name="import_statement_map_body">Řekněte Folio, který sloupec je který. Zapamatuje si to pro příští výpis se stejnými sloupci.</string>
     <string name="import_statement_preview_matched">Už v Folio</string>
     <string name="import_statement_preview_all_matched">Všechny řádky tohoto výpisu už v Folio jsou.</string>

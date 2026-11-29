@@ -8,6 +8,7 @@
     <string name="applock_title">Folio заблокирован</string>
     <string name="permission_description">Folio может автоматически определять и классифицировать Ваши банковские операции из SMS сообщений, что экономит Ваше время и усилия.</string>
     <string name="permission_notification_description">Разрешить Folio читать уведомления о транзакциях из поддерживаемых банковских приложений. Это помогает захватывать покупки, когда SMS отложен или недоступен.</string>
+    <string name="unrecognized_header_body">Эти сообщения от потенциальных банков не удалось автоматически распознать. Помогите улучшить Folio, сообщая о них, чтобы мы могли добавить поддержку большего числа банков.</string>
     <string name="import_statement_map_body">Укажите Folio, какой столбец что означает. Приложение запомнит это для следующей выписки с такими же столбцами.</string>
     <string name="import_statement_preview_matched">Уже есть в Folio</string>
     <string name="import_statement_preview_all_matched">Все строки этой выписки уже есть в Folio.</string>

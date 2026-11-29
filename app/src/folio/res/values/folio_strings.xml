@@ -40,6 +40,7 @@
     <string name="permission_description">Folio can automatically detect and categorize your bank transactions from SMS messages, saving you time and effort.</string>
     <string name="permission_notification_description">Allow Folio to read transaction notifications from supported banking apps. This helps capture purchases when SMS is delayed or unavailable.</string>
     <string name="sms_access_card_body">Folio finds your spending in bank SMS. Without access, bank SMS aren\'t tracked.</string>
+    <string name="unrecognized_header_body">These messages from potential banks couldn\'t be automatically parsed. Help improve Folio by reporting them so we can add support for more banks.</string>
     <string name="import_statement_map_body">Tell Folio which column is which. It remembers this for the next statement with the same columns.</string>
     <string name="import_statement_preview_matched">Already in Folio</string>
     <string name="import_statement_preview_all_matched">Every row in this statement is already in Folio.</string>

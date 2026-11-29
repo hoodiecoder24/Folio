@@ -8,6 +8,7 @@
     <string name="applock_title">Folio लॉक है</string>
     <string name="permission_description">Folio SMS से आपके बैंक लेन-देन अपने-आप पहचानकर उनकी श्रेणी तय कर सकता है, जिससे आपका समय और मेहनत बचती है।</string>
     <string name="permission_notification_description">Folio को सपोर्टेड बैंकिंग ऐप्स के लेन-देन नोटिफ़िकेशन पढ़ने दें। इससे SMS देर से आने या न आने पर भी खरीदारी दर्ज हो जाती है।</string>
+    <string name="unrecognized_header_body">संभावित बैंकों से ये संदेश स्वचालित रूप से पार्स नहीं किए जा सके। उन्हें रिपोर्ट करके Folio को सुधारने में मदद करें ताकि हम अधिक बैंकों के लिए समर्थन जोड़ सकें।</string>
     <string name="import_statement_map_body">Folio को बताएँ कि कौन-सा कॉलम क्या है। अगली बार इन्हीं कॉलम वाले स्टेटमेंट के लिए यह याद रखेगा।</string>
     <string name="import_statement_preview_matched">Folio में पहले से है</string>
     <string name="import_statement_preview_all_matched">इस स्टेटमेंट की हर पंक्ति पहले से Folio में है।</string>

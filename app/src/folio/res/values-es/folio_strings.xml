@@ -8,6 +8,7 @@
     <string name="applock_title">Folio está bloqueada</string>
     <string name="permission_description">Folio puede detectar y clasificar automáticamente tus transacciones bancarias a partir de los SMS, y así ahorrarte tiempo y esfuerzo.</string>
     <string name="permission_notification_description">Permite que Folio lea las notificaciones de transacciones de las apps bancarias compatibles. Así se registran las compras cuando el SMS llega tarde o no llega.</string>
+    <string name="unrecognized_header_body">Estos mensajes de posibles bancos no se pudieron leer automáticamente. Ayuda a mejorar Folio reportándolos para que podamos agregar más bancos.</string>
     <string name="import_statement_map_body">Indica a Folio qué es cada columna. Lo recordará para el próximo estado de cuenta con las mismas columnas.</string>
     <string name="import_statement_preview_matched">Ya están en Folio</string>
     <string name="import_statement_preview_all_matched">Todas las filas de este estado de cuenta ya están en Folio.</string>

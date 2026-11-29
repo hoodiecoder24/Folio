@@ -8,6 +8,7 @@
     <string name="applock_title">Folio Imefungwa</string>
     <string name="permission_description">Folio inaweza kutambua na kupanga miamala yako ya benki kutoka kwa SMS moja kwa moja, ikikuokolea muda na juhudi.</string>
     <string name="permission_notification_description">Ruhusu Folio isome arifa za miamala kutoka app za benki zinazotumika. Hii husaidia kunasa manunuzi SMS ikichelewa au isipopatikana.</string>
+    <string name="unrecognized_header_body">Ujumbe huu kutoka kwa benki zinazowezekana haukuweza kusomwa moja kwa moja. Saidia kuboresha Folio kwa kuuripoti ili tuongeze benki zaidi.</string>
     <string name="import_statement_map_body">Iambie Folio safu wima ipi ni ipi. Itakumbuka hili kwa taarifa ijayo yenye safu wima zilezile.</string>
     <string name="import_statement_preview_matched">Tayari ipo kwenye Folio</string>
     <string name="import_statement_preview_all_matched">Kila safu kwenye taarifa hii tayari ipo kwenye Folio.</string>

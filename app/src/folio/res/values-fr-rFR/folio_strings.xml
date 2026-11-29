@@ -8,6 +8,7 @@
     <string name="applock_title">Folio est verrouillé</string>
     <string name="permission_description">Folio peut automatiquement détecter et catégoriser vos transactions bancaires à partir de SMS et vous faire gagner du temps et de l\'effort.</string>
     <string name="permission_notification_description">Permettre à Folio de lire les notifications de transactions des applications bancaires prises en charge. Cela permet de capturer les achats lorsque les SMS sont retardés ou indisponibles.</string>
+    <string name="unrecognized_header_body">Ces messages provenant de banques potentielles n\'ont pas pu être analysés automatiquement. Aidez à améliorer Folio en les signalant afin que nous puissions ajouter le support pour plus de banques.</string>
     <string name="import_statement_map_body">Indiquez à Folio à quoi correspond chaque colonne. Il s\'en souviendra pour le prochain relevé avec les mêmes colonnes.</string>
     <string name="import_statement_preview_matched">Déjà dans Folio</string>
     <string name="import_statement_preview_all_matched">Toutes les lignes de ce relevé sont déjà dans Folio.</string>

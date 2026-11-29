@@ -7,6 +7,7 @@
     <string name="applock_prompt_title">Folio अनलक गर्नुहोस्</string>
     <string name="permission_description">Folio ले SMS सन्देशबाट तपाईंका बैंक लेनदेन आफैं पत्ता लगाएर वर्गीकरण गर्न सक्छ, जसले तपाईंको समय र मेहनत बचाउँछ।</string>
     <string name="permission_notification_description">समर्थित बैंकिङ app का लेनदेन सूचनाहरू पढ्न Folio लाई अनुमति दिनुहोस्। SMS ढिलो आउँदा वा नआउँदा पनि खरिदहरू समेट्न यसले मद्दत गर्छ।</string>
+    <string name="unrecognized_header_body">संभावित बैंकहरूबाट आएका यी सन्देशहरू स्वचालित रुपमा पार्स गर्न सकिएन। कृपया तिनीहरूलाई रिपोर्ट गरेर Folio सुधार गर्न मद्दत गर्नुहोस् ताकि हामी थप बैंकहरूको समर्थन थप्न सकौं।</string>
     <string name="import_statement_map_body">कुन कोलम के हो Folio लाई बताउनुहोस्। उही कोलम भएको अर्को स्टेटमेन्टका लागि यसले यो सम्झन्छ।</string>
     <string name="import_statement_preview_matched">Folio मा पहिले नै छ</string>
     <string name="import_statement_preview_all_matched">यो स्टेटमेन्टका सबै पङ्क्ति Folio मा पहिले नै छन्।</string>

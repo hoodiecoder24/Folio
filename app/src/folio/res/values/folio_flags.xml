@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Folio: the AI access Quick Settings tile is off (it uses PennyWise's relay). -->
+    <bool name="ai_session_tile_enabled">false</bool>
+</resources>

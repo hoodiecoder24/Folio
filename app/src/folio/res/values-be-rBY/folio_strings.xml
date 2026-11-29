@@ -8,6 +8,7 @@
     <string name="applock_title">Folio заблакіраваны</string>
     <string name="permission_description">Folio можа сам знаходзіць банкаўскія транзакцыі ў SMS і раскладваць іх па катэгорыях, эканомячы ваш час.</string>
     <string name="permission_notification_description">Дазвольце Folio чытаць апавяшчэнні пра транзакцыі з падтрымліваемых банкаўскіх праграм. Гэта дапамагае ўлічваць пакупкі, калі SMS затрымліваецца або не прыходзіць.</string>
+    <string name="unrecognized_header_body">Гэтыя паведамленні ад магчымых банкаў не ўдалося разабраць аўтаматычна. Дапамажыце палепшыць Folio: паведаміце пра іх, і мы дададзім падтрымку новых банкаў.</string>
     <string name="import_statement_map_body">Пакажыце Folio, які слупок што азначае. Ён запомніць гэта для наступнай выпіскі з такімі ж слупкамі.</string>
     <string name="import_statement_preview_matched">Ужо ёсць у Folio</string>
     <string name="import_statement_preview_all_matched">Усе радкі гэтай выпіскі ўжо ёсць у Folio.</string>

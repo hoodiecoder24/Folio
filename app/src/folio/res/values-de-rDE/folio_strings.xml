@@ -8,6 +8,7 @@
     <string name="applock_title">Folio ist gesperrt</string>
     <string name="permission_description">Folio erkennt und kategorisiert Ihre Banktransaktionen automatisch aus SMS und spart Ihnen Zeit und Aufwand.</string>
     <string name="permission_notification_description">Erlaube Folio Transaktionsbenachrichtigungen von unterstützten Banking-Apps zu lesen. Dies hilft, Einkäufe zu erfassen, wenn SMS verzögert oder nicht verfügbar ist.</string>
+    <string name="unrecognized_header_body">Diese Nachrichten von potenziellen Banken konnten nicht automatisch geparst werden. Hilf dabei, Folio zu verbessern, indem du sie meldest, damit wir Unterstützung für mehr Banken hinzufügen können.</string>
     <string name="import_statement_map_body">Sagen Sie Folio, welche Spalte was enthält. Die Zuordnung wird für den nächsten Kontoauszug mit denselben Spalten gespeichert.</string>
     <string name="import_statement_preview_matched">Bereits in Folio</string>
     <string name="import_statement_preview_all_matched">Jede Zeile dieses Kontoauszugs ist bereits in Folio.</string>
