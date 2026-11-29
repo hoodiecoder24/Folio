@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folio-only Home text (not generated). Folio is a modified version of PennyWise AI by
+     Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026. -->
+<resources>
+    <string name="folio_home_spent_today">Spent today</string>
+    <string name="folio_home_today_left">Nice, you\'re %1$s under for today</string>
+    <string name="folio_home_today_all_left">You have %1$s to spend today</string>
+    <string name="folio_home_today_over">%1$s over today\'s amount. Tomorrow\'s a fresh start.</string>
+    <string name="folio_home_today_nothing_yet">Nothing spent yet today</string>
+</resources>

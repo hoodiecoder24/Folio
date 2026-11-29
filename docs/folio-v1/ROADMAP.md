@@ -147,12 +147,12 @@ later for GitHub Pages settings and releases.
 
 ## M3 · Home, animations and charts
 
-### FOL-15 · Today-first Home header · `Claude` · P1 · Todo
+### FOL-15 · Today-first Home header · `Claude` · P1 · Done
 - **Change:** big "Spent today" (counts up on open) and "Left for today" / "Saved today"
   from the existing safe-to-spend calculation, worded positively.
 - **Check:** numbers match Activity for today; currency-tagged (AGENTS.md rule 1–2).
 
-### FOL-16 · Animated number component · `Claude` · P2 · Todo
+### FOL-16 · Animated number component · `Claude` · P2 · In Progress
 - **Change:** shared `AnimatedMoney` that counts smoothly, honours reduced motion, ≤ 600 ms.
 - **Check:** used by Home, Budgets, Accounts; no jumps; off when animations are disabled.
 
@@ -338,3 +338,14 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   build and go in FOL-24. Notes: `docs/play-store/data-safety.md`.
   **Needs a phone check:** the Hugging Face model is a different build from upstream's, so
   download it once (Settings → AI chat) and ask the assistant a question to confirm it loads.
+- **FOL-15 · Done.** Home opens on "Spent today" (big, counts up), then one kind line:
+  "Nice, you're Rs 1,200 under for today", "You have Rs 2,000 to spend today", or "Rs 500 over
+  today's amount. Tomorrow's a fresh start." (amber, never red). Today's figure comes from
+  the same rows and rules as "Spent this month" (`spentToday` in `HomeViewModel`), per
+  currency, shown in the hero's currency; the daily amount is Safe to spend's per-day share
+  in that currency, and only when Safe to spend is on. Tests: `TodayNoteTest` (5).
+  **Test on the phone:** open Home: the number counts up from zero; add a cash expense
+  and the line under it updates.
+- **FOL-16 · In progress.** `ui/components/AnimatedMoney.kt` (≤ 550 ms, plain number when
+  animations are off, masked when amounts are hidden) is used by Today; Budgets and Accounts
+  adopt it in FOL-23's consistency pass.

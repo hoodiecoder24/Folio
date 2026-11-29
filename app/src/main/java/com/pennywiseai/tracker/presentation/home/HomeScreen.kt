@@ -110,6 +110,7 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val safeToSpend by viewModel.safeToSpend.collectAsStateWithLifecycle()
+    val spentToday by viewModel.spentToday.collectAsStateWithLifecycle()
     // Time to full display: the hero and recent list show data, not skeletons.
     ReportDrawnWhen { !uiState.isLoading && uiState.isHeroReady(safeToSpend) }
     val isProEntitled by viewModel.isProEntitled.collectAsStateWithLifecycle()
@@ -424,6 +425,18 @@ fun HomeScreen(
                 ),
                 verticalArrangement = Arrangement.spacedBy(Spacing.md)
             ) {
+                // Folio: Home starts with today. Same currency as the hero; the daily figure
+                // is Safe to spend's per-day share when it is in that currency.
+                item(key = "today") {
+                    val currency = uiState.selectedCurrency
+                    TodayHeader(
+                        spent = spentToday[currency] ?: java.math.BigDecimal.ZERO,
+                        perDay = safeToSpend?.primary?.takeIf { showSafeToSpend && it.currency == currency }?.perDay,
+                        currency = currency,
+                        modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
+                    )
+                }
+
                 // 1. The hero: what's left in the overall budget, or this month's spending.
                 item(key = "hero") {
                     StaggeredEntrance(delayMs = 0L, skip = hasAnimated) {

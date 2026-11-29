@@ -454,6 +454,19 @@ class HomeViewModel @Inject constructor(
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /**
+     * Folio: today's spending per currency, from the same rows and rules as "Spent this
+     * month" (tracked rows, loans and excluded rows out, refunds netted, card spend as set).
+     */
+    val spentToday: StateFlow<Map<String, BigDecimal>> = today
+        .flatMapLatest { day -> transactionRepository.getTransactionsBetweenDates(day, day) }
+        .combine(trackedRows) { transactions, keep -> transactions.filter(keep).forTotals() }
+        .combine(userPreferencesRepository.countCreditCardAsExpense) { rows, creditAsExpense ->
+            breakdownByCurrency(rows, creditAsExpense).mapValues { it.value.expenses }
+        }
+        .flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    /**
      * Called when Home resumes. On a new day, move the cycle window (if it rolled over)
      * and re-run the day-based figures: forecast and Safe to spend.
      */
