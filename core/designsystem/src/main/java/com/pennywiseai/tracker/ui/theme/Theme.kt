@@ -32,6 +32,7 @@ import com.pennywiseai.tracker.data.preferences.ThemeStyle
 import com.pennywiseai.tracker.ui.effects.LocalBlurEffects
 import com.pennywiseai.tracker.ui.theme.colorscheme.BaseColorScheme
 import com.pennywiseai.tracker.ui.theme.colorscheme.CatppuccinColorScheme
+import com.pennywiseai.tracker.ui.theme.colorscheme.FolioColorScheme
 import com.pennywiseai.tracker.ui.theme.colorscheme.GreenAppleColorScheme
 import com.pennywiseai.tracker.ui.theme.colorscheme.LavenderColorScheme
 import com.pennywiseai.tracker.ui.theme.colorscheme.MidnightDuskColorScheme
@@ -196,7 +197,9 @@ fun pennyWiseColorScheme(
 
 /** The fixed palette behind a style, or null for the accent-driven (BRANDED) and wallpaper (DYNAMIC) styles. */
 internal fun ThemeStyle.palette(): BaseColorScheme? = when (this) {
-    ThemeStyle.BRANDED, ThemeStyle.DYNAMIC -> null
+    ThemeStyle.BRANDED -> null
+    // Folio: the default style draws Folio's own palette, never the wallpaper's.
+    ThemeStyle.DYNAMIC -> FolioColorScheme
     ThemeStyle.CATPPUCCIN -> CatppuccinColorScheme
     ThemeStyle.GREEN_APPLE -> GreenAppleColorScheme
     ThemeStyle.LAVENDER -> LavenderColorScheme

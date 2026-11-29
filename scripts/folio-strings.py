@@ -28,6 +28,8 @@ ELEMENT = re.compile(r'<(string|plurals|string-array)\b[^>]*\bname="([^"]+)"[^>]
 EXTRA = (
     '    <string name="folio_attribution" translatable="false">Folio is a modified version of '
     "PennyWise AI by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026.</string>\n"
+    # The DYNAMIC theme style draws the Folio palette (core/designsystem Theme.kt).
+    '    <string name="appearance_style_dynamic">Folio</string>\n'
 )
 
 

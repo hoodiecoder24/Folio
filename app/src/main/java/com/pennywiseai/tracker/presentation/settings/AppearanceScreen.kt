@@ -350,7 +350,7 @@ private fun ThemePicker(
     onStyleSelected: (ThemeStyle) -> Unit
 ) {
     val themes = remember {
-        pickerThemes.filter { it != ThemeStyle.DYNAMIC || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }
+        pickerThemes // Folio: DYNAMIC is the Folio palette, so it shows on every Android version.
     }
     // Open on the chosen theme, which may sit past the first screenful.
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = themes.indexOf(currentStyle).coerceAtLeast(0))

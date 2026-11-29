@@ -5,12 +5,13 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 val Shapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(28.dp),
-    largeIncreased = RoundedCornerShape(20.dp),
-    extraLargeIncreased = RoundedCornerShape(32.dp),
+    // Folio: a notch rounder than Material's defaults, for a softer feel.
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(32.dp),
+    largeIncreased = RoundedCornerShape(24.dp),
+    extraLargeIncreased = RoundedCornerShape(36.dp),
     extraExtraLarge = RoundedCornerShape(48.dp)
 )
