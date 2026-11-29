@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Folio-only onboarding text (not generated). Folio is a modified version of PennyWise AI
+     by Sarim Ahmed, licensed under AGPL v3. Modified by Bilal Maisoor, 2026. -->
+<resources>
+    <string name="folio_onboarding_balance_title">How much is in %1$s right now?</string>
+    <string name="folio_onboarding_balance_progress">Account %1$d of %2$d. Check your banking app, or skip.</string>
+    <string name="folio_onboarding_keypad_backspace">Delete last digit</string>
+    <string name="folio_onboarding_payday_title">When does your salary come?</string>
+    <string name="folio_onboarding_payday_body">Your monthly budget will start on this day. You can change it any time.</string>
+    <string name="folio_onboarding_payday_last_working_day">Last working day of the month</string>
+    <string name="folio_onboarding_done_title">You\'re all set!</string>
+    <string name="folio_onboarding_done_body">Folio will add your spending as your bank texts arrive. Everything stays on this phone.</string>
+    <string name="folio_onboarding_save">Save</string>
+</resources>

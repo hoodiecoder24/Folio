@@ -110,7 +110,7 @@ later for GitHub Pages settings and releases.
 
 ## M2 · Simple onboarding (one question per screen, Sprig on each)
 
-### FOL-9 · Onboarding flow scaffold · `Claude` · P1 · Todo
+### FOL-9 · Onboarding flow scaffold · `Claude` · P1 · Done
 - **Change:** rebuild `presentation/onboarding/` as a pager of single-question steps with
   Sprig at the top: Welcome → Why SMS → Accounts → Balances → Payday → Done.
 - **Check:** fresh install walks through every step; back works; rotation keeps the step.
@@ -120,22 +120,22 @@ later for GitHub Pages settings and releases.
   permission request; on denial explain manual entry and continue (never block).
 - **Check:** deny path reaches Home with manual add working.
 
-### FOL-11 · Accounts found step · `Claude` · P2 · Todo
+### FOL-11 · Accounts found step · `Claude` · P2 · Done
 - **Change:** list banks/accounts detected from the initial SMS scan (reuse the existing
   scan and account repository).
 - **Check:** with seeded demo SMS (`scripts/seed-debug.sh`), accounts appear.
 
-### FOL-12 · Balances step with big keypad · `Claude` · P2 · Todo
+### FOL-12 · Balances step with big keypad · `Claude` · P2 · Done
 - **Change:** one account at a time, large keypad, Skip; writes the balance the same way
   Manage Accounts → Update Balance does.
 - **Check:** balance shows on Home and Accounts afterwards.
 
-### FOL-13 · Payday step sets the budget cycle · `Claude` · P2 · Todo
+### FOL-13 · Payday step sets the budget cycle · `Claude` · P2 · Done
 - **Change:** day-of-month picker plus "last working day"; saves to the existing budget
   cycle preference.
 - **Check:** Budgets shows the cycle starting on the chosen day.
 
-### FOL-14 · Done step and M2 APK · `Claude` · P3 · Todo
+### FOL-14 · Done step and M2 APK · `Claude` · P3 · In Progress
 - **Change:** Sprig cheers with a coin burst, then Home. Build `Folio-M2.apk`.
 
 ---
@@ -293,3 +293,18 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   (Android 13+) Sprig follows the wallpaper tint; notifications show a small Sprig.
 - **FOL-8 · Done.** `Folio-M1.apk` (F-Droid debug, installs as `com.folio.money.debug`) is on
   the Desktop. M1 is complete except FOL-4b (Sprig leaf animations, P3), kept for later.
+- **FOL-9, 11, 12, 13 · Done; FOL-14 in progress.** Onboarding now runs Welcome → Profile →
+  Why SMS (permission) → Background access → Scan → Accounts found → **Balances** →
+  **Payday** → **Done**, with Sprig above every step after Welcome (thinking while the scan
+  runs). Balances asks one account at a time on a big keypad (Save or Skip) and saves
+  through `setCurrentBalance`, exactly like Accounts → Update Balance; it includes accounts
+  whose SMS never show a balance (ComBank). Payday offers days 1–31 or "last working day"
+  and sets the budget cycle on Finish. Done: Sprig happy with a confetti burst.
+  Choices: kept the existing Profile, Background-access and Scan steps rather than
+  rebuilding (they hold the currency choice, battery setup and the scan, and are covered by
+  tests), so this is not strictly one question per screen yet; the coin burst reuses the
+  existing confetti `Celebration`. New tests: `FolioKeypadInputTest` (8). Remaining for M2:
+  FOL-10 wording, then the M2 APK.
+  **Test on the phone:** clear Folio's data (App info → Storage → Clear data), open it, and
+  go through: after the scan you're asked each account's balance, then your payday;
+  Finish shows Sprig and confetti. Budgets then start on that day.

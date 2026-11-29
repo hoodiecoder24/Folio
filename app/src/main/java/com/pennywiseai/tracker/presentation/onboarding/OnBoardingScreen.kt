@@ -37,6 +37,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -151,6 +152,12 @@ fun OnBoardingScreen(
     // not again on coming back to the first step.
     var wordmarkPlayed by rememberSaveable { mutableStateOf(false) }
     Scaffold(
+        // Folio: Sprig keeps the user company on every question.
+        topBar = {
+            if (uiState.currentStep != OnBoardingStep.WELCOME && uiState.currentStep != OnBoardingStep.DONE) {
+                SprigHeader(uiState, Modifier.statusBarsPadding())
+            }
+        },
         bottomBar = {
             OnBoardingBottomBar(
                 uiState = uiState,
@@ -167,9 +174,10 @@ fun OnBoardingScreen(
                         } else {
                             viewModel.goToNextStep()
                         }
-                        OnBoardingStep.ACCOUNT_SETUP -> {
-                            viewModel.completeOnboarding(onOnboardingComplete)
-                        }
+                        OnBoardingStep.ACCOUNT_SETUP -> viewModel.goToNextStep()
+                        OnBoardingStep.BALANCES -> viewModel.saveBalance()
+                        OnBoardingStep.PAYDAY -> viewModel.goToNextStep()
+                        OnBoardingStep.DONE -> viewModel.completeOnboarding(onOnboardingComplete)
                     }
                 },
                 onSkip = withCommittedText {
@@ -179,9 +187,8 @@ fun OnBoardingScreen(
                             viewModel.goToNextStep()
                         }
                         OnBoardingStep.SMS_SCAN -> viewModel.goToNextStep()
-                        OnBoardingStep.ACCOUNT_SETUP -> {
-                            viewModel.completeOnboarding(onOnboardingComplete)
-                        }
+                        OnBoardingStep.BALANCES -> viewModel.skipBalance()
+                        OnBoardingStep.DONE -> viewModel.completeOnboarding(onOnboardingComplete)
                         else -> viewModel.goToNextStep()
                     }
                 },
@@ -233,6 +240,9 @@ fun OnBoardingScreen(
                     uiState = uiState,
                     onSelectAccount = { viewModel.selectAccount(it) }
                 )
+                OnBoardingStep.BALANCES -> BalancesStep(uiState, onKey = viewModel::typeBalance)
+                OnBoardingStep.PAYDAY -> PaydayStep(uiState, onSelect = viewModel::selectPayday)
+                OnBoardingStep.DONE -> DoneStep()
             }
         }
     }
@@ -1203,7 +1213,7 @@ private fun OnBoardingBottomBar(
                     OnBoardingStep.ACCOUNT_SETUP -> {
                         if (uiState.accounts.isEmpty()) {
                             Button(onClick = onNext, shapes = ButtonDefaults.shapes()) {
-                                Text(stringResource(R.string.onboarding_finish))
+                                Text(stringResource(R.string.onboarding_continue))
                             }
                         } else {
                             if (uiState.selectedAccountKey == null) {
@@ -1216,14 +1226,48 @@ private fun OnBoardingBottomBar(
                                 enabled = uiState.selectedAccountKey != null || uiState.accounts.isEmpty(),
                                 shapes = ButtonDefaults.shapes()
                             ) {
-                                if (uiState.isCompleting) {
-                                    CircularProgressIndicator(
-                                        modifier = Modifier.size(Dimensions.Icon.medium),
-                                        strokeWidth = 2.dp
-                                    )
-                                } else {
-                                    Text(stringResource(R.string.onboarding_finish))
-                                }
+                                Text(stringResource(R.string.onboarding_continue))
+                            }
+                        }
+                    }
+
+                    OnBoardingStep.BALANCES -> {
+                        TextButton(onClick = onSkip, shapes = ButtonDefaults.shapes()) {
+                            Text(stringResource(R.string.onboarding_skip))
+                        }
+                        Button(
+                            onClick = onNext,
+                            enabled = uiState.balanceInput.isNotEmpty(),
+                            shapes = ButtonDefaults.shapes()
+                        ) {
+                            Text(stringResource(R.string.folio_onboarding_save))
+                        }
+                    }
+
+                    OnBoardingStep.PAYDAY -> {
+                        if (uiState.paydayDay == null) {
+                            TextButton(onClick = onSkip, shapes = ButtonDefaults.shapes()) {
+                                Text(stringResource(R.string.onboarding_skip))
+                            }
+                        }
+                        Button(
+                            onClick = onNext,
+                            enabled = uiState.paydayDay != null,
+                            shapes = ButtonDefaults.shapes()
+                        ) {
+                            Text(stringResource(R.string.onboarding_continue))
+                        }
+                    }
+
+                    OnBoardingStep.DONE -> {
+                        Button(onClick = onNext, enabled = !uiState.isCompleting, shapes = ButtonDefaults.shapes()) {
+                            if (uiState.isCompleting) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(Dimensions.Icon.medium),
+                                    strokeWidth = 2.dp
+                                )
+                            } else {
+                                Text(stringResource(R.string.onboarding_finish))
                             }
                         }
                     }

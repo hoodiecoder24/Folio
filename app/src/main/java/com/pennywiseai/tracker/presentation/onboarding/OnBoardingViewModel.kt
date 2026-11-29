@@ -55,7 +55,12 @@ enum class OnBoardingStep {
     PERMISSIONS,
     BACKGROUND_ACCESS,
     SMS_SCAN,
-    ACCOUNT_SETUP
+    ACCOUNT_SETUP,
+
+    // Folio: one question each, after the accounts are known.
+    BALANCES,
+    PAYDAY,
+    DONE
 }
 
 data class OnBoardingUiState(
@@ -79,7 +84,14 @@ data class OnBoardingUiState(
     val scanCompleted: Boolean = false,
     val accounts: List<AccountBalanceEntity> = emptyList(),
     val selectedAccountKey: String? = null,
-    val isCompleting: Boolean = false
+    val isCompleting: Boolean = false,
+    /** Folio: every own account (also those whose SMS carry no balance), asked one at a time. */
+    val balanceAccounts: List<AccountBalanceEntity> = emptyList(),
+    val balanceIndex: Int = 0,
+    /** Digits typed on the balance keypad, e.g. "12500.5". */
+    val balanceInput: String = "",
+    /** Day of month salary arrives, [BudgetCycle.LAST_WORKING_DAY], or null to keep the default. */
+    val paydayDay: Int? = null,
 ) {
     /** Back (the on-screen arrow and system Back) returns a step; on the first step it leaves the app. */
     val canGoBack: Boolean get() = currentStep != OnBoardingStep.WELCOME && !isScanning
@@ -216,7 +228,11 @@ class OnBoardingViewModel @Inject constructor(
             }
             OnBoardingStep.BACKGROUND_ACCESS -> OnBoardingStep.SMS_SCAN
             OnBoardingStep.SMS_SCAN -> OnBoardingStep.ACCOUNT_SETUP
-            OnBoardingStep.ACCOUNT_SETUP -> OnBoardingStep.ACCOUNT_SETUP // Already last
+            OnBoardingStep.ACCOUNT_SETUP ->
+                if (_uiState.value.balanceAccounts.isNotEmpty()) OnBoardingStep.BALANCES else OnBoardingStep.PAYDAY
+            OnBoardingStep.BALANCES -> OnBoardingStep.PAYDAY
+            OnBoardingStep.PAYDAY -> OnBoardingStep.DONE
+            OnBoardingStep.DONE -> OnBoardingStep.DONE // Already last
         }
         _uiState.update { it.copy(currentStep = nextStep) }
         saveProgress()
@@ -237,6 +253,10 @@ class OnBoardingViewModel @Inject constructor(
                     OnBoardingStep.PERMISSIONS
                 }
             }
+            OnBoardingStep.BALANCES -> OnBoardingStep.ACCOUNT_SETUP
+            OnBoardingStep.PAYDAY ->
+                if (_uiState.value.balanceAccounts.isNotEmpty()) OnBoardingStep.BALANCES else OnBoardingStep.ACCOUNT_SETUP
+            OnBoardingStep.DONE -> OnBoardingStep.PAYDAY
         }
         _uiState.update { it.copy(currentStep = previousStep) }
         saveProgress()
@@ -304,11 +324,12 @@ class OnBoardingViewModel @Inject constructor(
 
     fun loadAccounts() {
         viewModelScope.launch {
-            val accounts = accountBalanceRepository.getAllLatestBalances().first()
-                .filter { !it.isLiability && it.balance != BigDecimal.ZERO }
+            val all = accountBalanceRepository.getAllLatestBalances().first().filter { !it.isLiability }
+            val accounts = all.filter { it.balance != BigDecimal.ZERO }
             _uiState.update { state ->
                 state.copy(
                     accounts = accounts,
+                    balanceAccounts = all,
                     selectedAccountKey = if (accounts.size == 1) {
                         "${accounts[0].bankName}_${accounts[0].accountLast4}"
                     } else {
@@ -321,6 +342,41 @@ class OnBoardingViewModel @Inject constructor(
 
     fun selectAccount(accountKey: String) {
         _uiState.update { it.copy(selectedAccountKey = accountKey) }
+    }
+
+    /** Folio balance keypad: a digit, "." or backspace ("<"). */
+    fun typeBalance(key: Char) {
+        _uiState.update { it.copy(balanceInput = keypadInput(it.balanceInput, key)) }
+    }
+
+    /** Saves the typed balance for the account on screen (like Accounts → Update Balance), then moves on. */
+    fun saveBalance() {
+        val state = _uiState.value
+        val account = state.balanceAccounts.getOrNull(state.balanceIndex) ?: return goToNextStep()
+        val amount = state.balanceInput.toBigDecimalOrNull()
+        if (amount != null) {
+            viewModelScope.launch {
+                accountBalanceRepository.setCurrentBalance(account.bankName, account.accountLast4, amount)
+            }
+        }
+        nextBalance()
+    }
+
+    /** Leaves this account's balance as it is and asks about the next one. */
+    fun skipBalance() = nextBalance()
+
+    private fun nextBalance() {
+        val state = _uiState.value
+        if (state.balanceIndex + 1 < state.balanceAccounts.size) {
+            _uiState.update { it.copy(balanceIndex = it.balanceIndex + 1, balanceInput = "") }
+        } else {
+            _uiState.update { it.copy(balanceInput = "") }
+            goToNextStep()
+        }
+    }
+
+    fun selectPayday(day: Int) {
+        _uiState.update { it.copy(paydayDay = day) }
     }
 
     fun completeOnboarding(onComplete: () -> Unit) {
@@ -359,6 +415,11 @@ class OnBoardingViewModel @Inject constructor(
                 // Won't override a currency the user explicitly picked in Settings.
                 userPreferencesRepository.applyMainAccountCurrency(currency)
             }
+            // Folio: the budget cycle starts on payday.
+            state.paydayDay?.let {
+                userPreferencesRepository.updateBudgetCycleStartDay(it)
+                userPreferencesRepository.markPaydaySuggestionHandled()
+            }
             // A widget added before onboarding finished holds the ₹ default.
             com.pennywiseai.tracker.widget.WidgetRefresher.refreshTransactionWidgets(context)
             // Onboarding already scanned: Home's "tap here to scan" hint would teach a step done.
@@ -383,6 +444,20 @@ internal fun OnBoardingUiState.completedWith(out: Data): OnBoardingUiState = cop
     scanParsed = out.getInt(OptimizedSmsReaderWorker.PROGRESS_PARSED, scanParsed),
     scanSaved = out.getInt(OptimizedSmsReaderWorker.PROGRESS_SAVED, scanSaved)
 )
+
+/**
+ * The balance keypad's text after [key]: a digit, "." or "<" (backspace). At most one
+ * point, two decimals and 12 whole digits; a leading zero gives way to the next digit.
+ */
+internal fun keypadInput(current: String, key: Char): String = when {
+    key == '<' -> current.dropLast(1)
+    key == '.' -> if ('.' in current) current else (current.ifEmpty { "0" } + ".")
+    !key.isDigit() -> current
+    '.' in current -> if (current.substringAfter('.').length >= 2) current else current + key
+    current == "0" -> key.toString()
+    current.length >= 12 -> current
+    else -> current + key
+}
 
 /**
  * The step to reopen at for a saved step name. Steps from the background-access step on
