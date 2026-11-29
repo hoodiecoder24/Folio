@@ -456,6 +456,14 @@ fun HomeScreen(
                     }
                 }
 
+                // Folio: this month by category, right under today.
+                item(key = "month_categories") {
+                    HomeMonthCategories(
+                        onOpenInsights = onNavigateToInsights,
+                        modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
+                    )
+                }
+
                 // 1. The hero: what's left in the overall budget, or this month's spending.
                 item(key = "hero") {
                     StaggeredEntrance(delayMs = 0L, skip = hasAnimated) {

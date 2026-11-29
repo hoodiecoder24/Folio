@@ -161,7 +161,7 @@ later for GitHub Pages settings and releases.
   the daily safe-to-spend. Reduced motion → static.
 - **Check:** triggering a demo SMS shows the drop once.
 
-### FOL-18 · Category donut for this month · `Claude` · P2 · Todo
+### FOL-18 · Category donut for this month · `Claude` · P2 · Done
 - **Change:** donut sweeping in segment by segment, total in the middle, category rows
   with growing bars; tap opens the category.
 - **Check:** totals equal the Insights category totals.
@@ -359,3 +359,11 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   coin burst. Test updated: `ChatTabReactionsTest` (new mapping).
   **Test on the phone:** add an income: the Chat tab icon becomes a jar with a coin
   dropping in. After 8 pm, under budget, open Home: a short burst over "Spent today".
+- **FOL-18 · Done.** Home shows "This month by category" under Today: the existing donut
+  (sweeps in slice by slice), this month's total counting up in its middle, and the
+  ranked category rows below. Choice: it reads the Insights screen's own view model in its
+  default view, so every figure equals Insights' (splits, refunds, sub-categories, unified
+  currency all handled the same way). Tapping a slice opens the category's detail sheet;
+  "See transactions" opens Insights (Home has no per-category transaction route yet).
+  **Test on the phone:** Home → the donut draws in; tap a slice for its detail; the total
+  matches Insights → This month.

@@ -7,4 +7,5 @@
     <string name="folio_home_today_all_left">You have %1$s to spend today</string>
     <string name="folio_home_today_over">%1$s over today\'s amount. Tomorrow\'s a fresh start.</string>
     <string name="folio_home_today_nothing_yet">Nothing spent yet today</string>
+    <string name="folio_home_month_by_category">This month by category</string>
 </resources>

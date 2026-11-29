@@ -42,7 +42,9 @@ fun CategoryPieChart(
     categories: List<CategoryData>,
     currency: String,
     modifier: Modifier = Modifier,
-    onCategoryClick: (CategoryData) -> Unit = {}
+    onCategoryClick: (CategoryData) -> Unit = {},
+    // Folio: shown in the donut's middle while no slice is selected (Home's total).
+    center: (@Composable () -> Unit)? = null,
 ) {
     if (categories.isEmpty()) return
 
@@ -104,6 +106,7 @@ fun CategoryPieChart(
             )
 
             val selectedPie = chartData.find { it.selected }
+            if (selectedPie == null) center?.invoke()
             BlurredAnimatedVisibility(
                 visible = selectedPie != null,
                 enter = fadeIn(motion.defaultEffectsSpec()),
