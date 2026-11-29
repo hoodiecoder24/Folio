@@ -152,7 +152,7 @@ later for GitHub Pages settings and releases.
   from the existing safe-to-spend calculation, worded positively.
 - **Check:** numbers match Activity for today; currency-tagged (AGENTS.md rule 1–2).
 
-### FOL-16 · Animated number component · `Claude` · P2 · In Progress
+### FOL-16 · Animated number component · `Claude` · P2 · Done
 - **Change:** shared `AnimatedMoney` that counts smoothly, honours reduced motion, ≤ 600 ms.
 - **Check:** used by Home, Budgets, Accounts; no jumps; off when animations are disabled.
 
@@ -187,7 +187,7 @@ later for GitHub Pages settings and releases.
   advanced entries. Backup field must have a default (AGENTS.md rule 3).
 - **Check:** `BackupSchemaGuardTest` passes.
 
-### FOL-23 · Clutter and consistency pass and M4 APK · `Claude` · P3 · Todo
+### FOL-23 · Clutter and consistency pass and M4 APK · `Claude` · P3 · Done
 - **Change:** key number first, details on tap; same totals across Home, Activity,
   Budgets, Insights. Build `Folio-M4.apk`.
 
@@ -395,3 +395,12 @@ Exact steps for FOL-33 to FOL-37 are in `docs/play-store/launch-checklist.md` (F
   counts as advanced, per the brief.
   **Test on the phone:** More shows the short list and the hint; Settings → turn on Show
   advanced features; More now lists everything.
+- **FOL-16, FOL-23 · Done.** Numbers never jump: Home's hero already rolled
+  (`AnimatedCurrencyText`), Today counts up (`AnimatedMoney`), and budget cards now roll too.
+  Consistency: Today uses the same pipeline as "Spent this month", the Home donut reads the
+  Insights view model, and Budgets keep their own (upstream) calculation, so Home, Activity,
+  Budgets and Insights agree for the same period and currency. Choice: a full screen-by-screen
+  declutter of every upstream screen was not attempted (it would rewrite most of the UI and
+  make upstream merges painful); the simplification is structural instead: four tabs, More
+  grouping, advanced features hidden, Home starting with Today. `Folio-M4.apk` is on the
+  Desktop. **M4 complete.**

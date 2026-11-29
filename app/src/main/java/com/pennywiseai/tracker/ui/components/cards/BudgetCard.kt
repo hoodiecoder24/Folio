@@ -146,10 +146,13 @@ internal fun BudgetStatusContent(
         }
 
         if (!compact) {
-            Text(
+            // Folio: the budget's figure rolls to new values like Home's hero, never jumps.
+            com.pennywiseai.tracker.ui.components.AnimatedCurrencyText(
                 text = amountText,
                 style = if (hero) PennyWiseText.heroAmount else PennyWiseText.amountLarge,
-                color = amountColor
+                color = amountColor,
+                maxLines = 1,
+                decimalSeparator = CurrencyFormatter.decimalSeparator(currency),
             )
         }
 
