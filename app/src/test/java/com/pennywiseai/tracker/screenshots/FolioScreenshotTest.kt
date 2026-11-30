@@ -2,14 +2,21 @@
 // Modified by Bilal Maisoor, 2026.
 package com.pennywiseai.tracker.screenshots
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
@@ -19,8 +26,11 @@ import com.pennywiseai.tracker.presentation.analytics.CategoryData
 import com.pennywiseai.tracker.presentation.analytics.CategoryPieChart
 import com.pennywiseai.tracker.presentation.home.TodayHeader
 import com.pennywiseai.tracker.presentation.more.MoreScreen
-import com.pennywiseai.tracker.ui.components.mascot.Mascot
-import com.pennywiseai.tracker.ui.components.mascot.MascotMood
+import com.pennywiseai.tracker.ui.components.sprig.SprigAccessory
+import com.pennywiseai.tracker.ui.components.sprig.SprigMood
+import com.pennywiseai.tracker.ui.components.sprig.drawSprig
+import com.pennywiseai.tracker.ui.components.sprig.restPose
+import com.pennywiseai.tracker.ui.components.sprig.sprigColors
 import com.pennywiseai.tracker.ui.theme.PennyWiseTheme
 import org.junit.Rule
 import org.junit.Test
@@ -67,10 +77,23 @@ class FolioScreenshotTest(private val dark: Boolean) {
     @Test
     fun more() = shot("more") { MoreScreen(onNavigate = {}, onOpenInsights = {}, onOpenAssistant = {}) }
 
+    /** Every Sprig mood's still pose (what shows with animations off), plus accessories. */
     @Test
     fun sprigMoods() = shot("sprig-moods") {
-        Column(Modifier.padding(24.dp)) {
-            MascotMood.entries.forEach { Mascot(size = 120.dp, mood = it) }
+        val poses = SprigMood.entries.map { it.name to it.restPose() } +
+            listOf("Crown" to SprigMood.Happy.restPose(SprigAccessory.Crown), "Nightcap" to SprigMood.Sleepy.restPose(SprigAccessory.Nightcap))
+        val colors = sprigColors()
+        Column(Modifier.padding(16.dp)) {
+            poses.chunked(3).forEach { row ->
+                Row {
+                    row.forEach { (name, pose) ->
+                        Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Canvas(Modifier.size(110.dp)) { scale(size.minDimension / 100f, pivot = Offset.Zero) { drawSprig(pose, colors) } }
+                            Text(name, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                    }
+                }
+            }
         }
     }
 

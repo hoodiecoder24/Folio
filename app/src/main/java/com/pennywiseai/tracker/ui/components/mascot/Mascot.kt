@@ -52,6 +52,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.pennywiseai.tracker.ui.animations.rememberAnimationsEnabled
+import com.pennywiseai.tracker.ui.components.sprig.toSprigMood
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.colorscheme.FolioColors
 import com.pennywiseai.tracker.ui.theme.isDark
@@ -117,6 +118,13 @@ fun Mascot(
     cue: MascotCue? = null,
     containerColor: Color = Color.Unspecified,
 ) {
+    // Folio: every mascot spot (the assistant, empty states, Budgets' gauge, ...) is Sprig, a
+    // character drawn from parts (ui/components/sprig). The old shape engine below is kept but
+    // no longer reached, so upstream changes to it still merge.
+    if (FOLIO_SPRIG_CHARACTER) {
+        com.pennywiseai.tracker.ui.components.sprig.Sprig(mood = mood.toSprigMood(), size = size, modifier = modifier)
+        return
+    }
     val detailed = size > Dimensions.Icon.large
     val motion = when {
         !rememberAnimationsEnabled() -> MascotMotion.Still
@@ -253,6 +261,9 @@ private const val OWL_TWO_TONE_EYE_SCALE = 1.3f
 
 /** Sprig's mint on dark surfaces; light uses [FolioColors.BrightGreen]. */
 private val SPRIG_MINT_DARK = Color(0xFF4ADE80)
+
+/** Folio: route every Mascot to the Sprig character. */
+private const val FOLIO_SPRIG_CHARACTER = true
 
 /** Folio: the Owl shape draws Sprig, which has no rings or beak to cut. */
 private const val SPRIG = true

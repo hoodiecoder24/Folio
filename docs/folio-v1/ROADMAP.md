@@ -196,7 +196,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Change:** 28sp one-line titles, tabular figures for amounts, LKR shown as "Rs" with a
   setting for Rs / LKR / local symbol.
 
-### FOL-44 · Sprig redrawn as a character with parts · `Claude` · P1 · Todo
+### FOL-44 · Sprig redrawn as a character with parts · `Claude` · P1 · Done
 - **Change:** new `ui/components/sprig/` (body, eyes, lids, mouth, leaves, arms, tears, sweat,
   crown, nightcap); every old mascot shape (including Budgets' blob) draws Sprig.
 - **Check:** `sprig-moods` render shows all moods.
@@ -541,3 +541,14 @@ Dashboard → Apply for production after the 14 days, then release.
   distinguishable; tests updated plus a new marker test. Tabular figures: upstream's money
   styles already use `tnum`; Folio's `AnimatedMoney` now goes through `.money()` too. 28sp
   page titles move to FOL-46 with the Home layout.
+- **FOL-44 · Done.** New `ui/components/sprig/Sprig.kt`: Sprig drawn from parts (body with a
+  soft belly sheen, stem, two leaves, big eyes with highlights and eyelids, mouth, pink cheeks,
+  arms, tears, sweat drop, coin, crown, nightcap), each driven by a `SprigPose`. Nine moods
+  (Calm, Happy, Relaxed, Nervous, Sad, VerySad, Celebrating, Sleepy, Thinking) with a still
+  pose for "remove animations" and a gentle loop otherwise (bounce, sway, blinks, tears rolling;
+  VerySad cries, then wipes its eyes and gives a thumbs up). Every `Mascot(...)` call (about 30
+  screens, including Budgets' gauge blob) now draws Sprig; the old shape engine is kept but
+  unreached so upstream changes still merge. Reviewed in `sprig-moods-*`: a first render had a
+  muzzle-like belly patch, muddy cheeks, invisible arms and a broken nightcap; all fixed and
+  re-rendered. Choice: the home-screen widget keeps its single-colour seedling silhouette
+  (widgets draw a tinted glyph).
