@@ -7,7 +7,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
@@ -23,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.pennywiseai.tracker.data.preferences.ThemeStyle
 import com.pennywiseai.tracker.presentation.analytics.CategoryData
-import com.pennywiseai.tracker.presentation.analytics.CategoryPieChart
+import com.pennywiseai.tracker.presentation.home.MonthCategoryCard
 import com.pennywiseai.tracker.presentation.home.TodayHero
 import com.pennywiseai.tracker.presentation.more.MoreScreen
 import com.pennywiseai.tracker.ui.components.sprig.SprigAccessory
@@ -70,7 +72,14 @@ class FolioScreenshotTest(private val dark: Boolean) {
     fun homeToday() = shot("home-today") {
         Column(Modifier.padding(16.dp)) {
             TodayHero(greeting = "Good afternoon, Alex", spent = BigDecimal("1250"), perDay = BigDecimal("3000"), currency = "LKR", now = NOON)
-            CategoryPieChart(categories = DEMO_CATEGORIES, currency = "LKR")
+            Spacer(Modifier.height(12.dp))
+            MonthCategoryCard(
+                categories = DEMO_CATEGORIES,
+                total = BigDecimal("54350"),
+                currency = "LKR",
+                onCategory = {},
+                onSeeAll = {},
+            )
         }
     }
 

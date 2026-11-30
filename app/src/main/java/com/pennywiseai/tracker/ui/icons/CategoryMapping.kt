@@ -126,14 +126,43 @@ object CategoryMapping {
      * then gray — so user-created categories no longer render gray in Analytics (#586).
      */
     fun colorFor(name: String, overrideHex: String? = null): Color {
-        if (!overrideHex.isNullOrBlank()) {
+        // Folio: a built-in's stored default colour gives way to the palette below; a category the
+        // user created keeps its own colour, muted.
+        if (!overrideHex.isNullOrBlank() && categories[name] == null) {
             runCatching { Color(android.graphics.Color.parseColor(overrideHex)) }
                 .getOrNull()?.let { return folioMuted(it) }
         }
         val userColor = userStyles[name]?.colorHex?.let { hex -> runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull() }
         if (userColor != null && userStyles[name]?.customColor == true) return userColor
-        return (categories[name]?.color ?: userColor)?.let(::folioMuted) ?: FOLIO_UNCATEGORISED
+        if (name.isBlank() || name == "Others" || name == "Uncategorized") return FOLIO_UNCATEGORISED
+        return folioPaletteColor(userStyles[name]?.builtinKey ?: name)
     }
+
+    /**
+     * Folio: the design spec's 8 muted hues (docs/design/folio-design.md §2). Common built-ins get
+     * fixed, distinct slots so neighbours on a chart never match; anything else takes a stable
+     * slot from its name.
+     */
+    private val FOLIO_PALETTE = listOf(
+        Color(0xFF7C9CBF), // slate blue
+        Color(0xFFC49A6C), // sand
+        Color(0xFF8FB59A), // sage
+        Color(0xFFB58DB6), // mauve
+        Color(0xFFC7A35A), // ochre
+        Color(0xFF7FB2B0), // teal grey
+        Color(0xFFC48585), // clay
+        Color(0xFF9A9BC9), // periwinkle
+    )
+
+    private val FOLIO_SLOTS = mapOf(
+        "Food & Dining" to 1, "Groceries" to 2, "Transportation" to 0, "Bills & Utilities" to 7,
+        "Shopping" to 3, "Entertainment" to 6, "Healthcare" to 5, "Travel" to 4,
+        "Personal Care" to 3, "Education" to 0, "Mobile" to 7, "Fitness" to 5,
+        "Insurance" to 4, "Investments" to 5, "Salary" to 2, "Income" to 2,
+    )
+
+    private fun folioPaletteColor(name: String): Color =
+        FOLIO_PALETTE[FOLIO_SLOTS[name] ?: Math.floorMod(name.hashCode(), FOLIO_PALETTE.size)]
 
     /** Folio: uncategorised is a quiet grey (docs/design/folio-design.md §2). */
     private val FOLIO_UNCATEGORISED = Color(0xFF8A8A93)

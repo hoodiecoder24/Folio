@@ -562,3 +562,12 @@ Dashboard → Apply for production after the 14 days, then release.
   on the real clock (Sprig was asleep at 10 PM), so the hero takes a `now` the test pins.
   Not yet: the 3-days-under crown needs a streak count (the parameter exists), and the morning
   stretch. Renders: `home-today-*`, `home-over-*`.
+- **FOL-46 · category card done.** "This month by category" is one neutral card
+  (`MonthCategoryCard`): a thin 12 dp donut whose segments sweep in one after another (600 ms,
+  once per app open), the month's total in the middle, the top 4 categories with thin bars that
+  grow in, and a neutral "See all" to Insights; figures still come from the Insights view model.
+  Category colours now use the spec's 8 muted hues: common built-ins get fixed distinct slots
+  (Food sand, Groceries sage, Transport slate, Bills periwinkle, ...), others a stable slot by
+  name; user-created and user-picked colours are kept. Review caught Groceries and Bills both
+  rendering sage green (hue-preserving muting), fixed by the fixed slots. Render:
+  `home-today-*`. Still open in FOL-46: last 3 transactions and the 28sp titles.

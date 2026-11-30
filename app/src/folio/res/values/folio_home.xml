@@ -26,4 +26,6 @@
     <string name="folio_sprig_tap_4">Hi! Nice to see you.</string>
     <string name="folio_sprig_explain">You\'ve spent %1$s today out of %2$s you can safely spend.</string>
     <string name="folio_sprig_explain_no_daily">You\'ve spent %1$s today. Set up Safe to spend to get a daily amount.</string>
+    <string name="folio_home_this_month">this month</string>
+    <string name="folio_home_see_all">See all</string>
 </resources>
