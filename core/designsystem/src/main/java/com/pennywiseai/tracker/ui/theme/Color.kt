@@ -73,8 +73,9 @@ val success_dark = Color(0xFF81C784)
 val warning_light = Color(0xFFAD3B00)
 val warning_dark = Color(0xFFFFB74D)
 
-val income_light = Color(0xFF006E61)
-val income_dark = Color(0xFF80CBC4)
+// Folio: money in is Folio green (design spec §2), text-safe in light.
+val income_light = Color(0xFF166534)
+val income_dark = Color(0xFF22C55E)
 val expense_light = Color(0xFFBB2525)
 val expense_dark = Color(0xFFF1A19E)
 val credit_light = Color(0xFFA14600)

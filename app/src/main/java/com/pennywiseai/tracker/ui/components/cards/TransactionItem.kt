@@ -303,7 +303,8 @@ fun TransactionEntity.needsCategory(): Boolean = isUnsortedCategory(category) &&
  * until it reads on every neutral surface.
  */
 val ColorScheme.unsorted: Color
-    get() = tertiary.readableOn(neutralSurfaces)
+    // Folio: a quiet grey, not a yellow alarm; Activity's banner does the asking (spec §5).
+    get() = onSurfaceVariant
 
 /**
  * A transaction's leading badge: its category glyph on a wash of the category
@@ -328,13 +329,13 @@ fun TransactionAvatar(
     val base = modifier.size(size).clip(shape)
     when {
         unsorted && icon !is IconResource.DrawableResource -> Box(
-            modifier = base.background(colorScheme.unsorted),
+            modifier = base.background(colorScheme.surfaceContainerHighest),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = Icons.AutoMirrored.Filled.Help,
                 contentDescription = stringResource(R.string.home_section_unsorted),
-                tint = colorScheme.unsorted.bestInk(),
+                tint = colorScheme.unsorted,
                 modifier = Modifier.size(glyphSize)
             )
         }

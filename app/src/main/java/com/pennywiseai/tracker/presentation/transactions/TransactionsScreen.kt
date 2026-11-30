@@ -45,6 +45,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.CategoryEntity
 import com.pennywiseai.tracker.data.database.entity.TransactionType
+import com.pennywiseai.tracker.data.database.entity.nameForBuiltin
 import com.pennywiseai.tracker.domain.model.TransactionTypeFilter
 import com.pennywiseai.tracker.presentation.common.ExportTransactionsDialog
 import com.pennywiseai.tracker.presentation.common.TimePeriod
@@ -57,6 +58,7 @@ import com.pennywiseai.tracker.ui.animations.pwExpand
 import com.pennywiseai.tracker.ui.components.*
 import com.pennywiseai.tracker.ui.components.CustomTitleTopAppBar
 import com.pennywiseai.tracker.ui.components.cards.ListItemPosition
+import com.pennywiseai.tracker.ui.components.cards.needsCategory
 import com.pennywiseai.tracker.ui.components.skeleton.TransactionItemSkeleton
 import com.pennywiseai.tracker.ui.effects.overScrollVertical
 import com.pennywiseai.tracker.ui.effects.rememberOverscrollFlingBehavior
@@ -594,7 +596,9 @@ fun TransactionsScreen(
                 ),
                 flingBehavior = rememberOverscrollFlingBehavior { listState }
             ) {
-                item(key = "quickFilters", contentType = "quickFilters") {
+                // Folio: period and type moved into the filter sheet; the row stays only for
+                // the currency picker people with several currencies need.
+                if (availableCurrencies.size > 1 && !isUnifiedMode) item(key = "quickFilters", contentType = "quickFilters") {
                     ActivityQuickFilters(
                         transactionTypeFilter = transactionTypeFilter,
                         onTransactionTypeSelected = { typeFilter ->
@@ -650,7 +654,37 @@ fun TransactionsScreen(
                 if (selectionMode) {
                     stickyHeader(key = "summary", contentType = "summary") { summary() }
                 } else {
-                    item(key = "summary", contentType = "summary") { summary() }
+                    // Folio: one compact row, "Spent −Rs X · In +Rs Y" (spec §5).
+                    item(key = "summary", contentType = "summary") {
+                        ActivityCompactTotals(
+                            totals = filteredTotals,
+                            currency = selectedCurrency,
+                            modifier = Modifier
+                                .padding(horizontal = Dimensions.Padding.content)
+                                .padding(top = Spacing.xs, bottom = Spacing.sm)
+                        )
+                    }
+                    val othersName = categoriesMap.values.toList().nameForBuiltin("Others")
+                    val unsortedIds = uiState.transactions
+                        .filter { it.category == othersName && it.needsCategory() }
+                        .sortedBy { it.dateTime }
+                        .map { it.id }
+                    if (unsortedIds.isNotEmpty()) item(key = "needCategory", contentType = "needCategory") {
+                        val context = androidx.compose.ui.platform.LocalContext.current
+                        NeedCategoryBanner(
+                            count = unsortedIds.size,
+                            onClick = {
+                                context.startActivity(
+                                    com.pennywiseai.tracker.receiver.QuickCategoryPickerActivity.walk(
+                                        context, unsortedIds.take(com.pennywiseai.tracker.presentation.home.UNSORTED_WALK_SIZE), fromHome = false
+                                    )
+                                )
+                            },
+                            modifier = Modifier
+                                .padding(horizontal = Dimensions.Padding.content)
+                                .padding(bottom = Spacing.sm)
+                        )
+                    }
                 }
 
                 // Show info banner when viewing budget transactions
@@ -810,6 +844,12 @@ fun TransactionsScreen(
             availableCategories = availableCategories,
             selectedCategories = categoriesFilter?.toSet() ?: setOfNotNull(categoryFilter),
             onCategoryToggled = { picked { viewModel.toggleCategory(it) } },
+            selectedPeriod = selectedPeriod,
+            onPeriodSelected = { period ->
+                picked {
+                    if (period == TimePeriod.CUSTOM) showDateRangePicker = true else viewModel.selectPeriod(period)
+                }
+            },
             onAllCategories = {
                 picked {
                     viewModel.clearCategoryFilter()

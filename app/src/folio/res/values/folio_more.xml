@@ -48,4 +48,12 @@
     <string name="folio_privacy_policy">Privacy policy</string>
     <string name="folio_settings_lkr_marker">Show rupees as</string>
     <string name="folio_settings_lkr_marker_sub">Tap to switch between Rs, LKR and රු</string>
+    <string name="folio_activity_period">Date range</string>
+    <string name="folio_activity_spent">Spent</string>
+    <string name="folio_activity_in">In</string>
+    <string name="folio_activity_sort_now">Sort</string>
+    <plurals name="folio_activity_need_category">
+        <item quantity="one">%1$d needs a category</item>
+        <item quantity="other">%1$d need a category</item>
+    </plurals>
 </resources>

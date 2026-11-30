@@ -209,7 +209,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Change:** greeting line; hero card with Sprig in a progress ring; donut with top 4 rows and
   See all; last 3 transactions.
 
-### FOL-47 · Activity: search, filter sheet, sorting banner · `Claude` · P2 · Todo
+### FOL-47 · Activity: search, filter sheet, sorting banner · `Claude` · P2 · Done
 - **Change:** one search field + filter icon; compact Spent/In row; grey "?" for uncategorised;
   "N need a category" banner.
 
@@ -575,3 +575,13 @@ Dashboard → Apply for production after the 14 days, then release.
   Page titles are 28sp (`headlineMediumEmphasized` instead of 32sp) everywhere the shared top
   bar is used. Profile picture: a plain neutral circle (`ProfileAvatar`), no coloured frame;
   the picked colour stays in settings, unused.
+- **FOL-47 · Done.** Activity keeps one search field with its filter icon; the date range
+  joins type, sort, account, tag and categories in the filter sheet, and the chip row above the
+  list now shows only for people with several currencies (their currency picker lives there).
+  Totals are one compact row, "Spent −Rs 12,400 · In +Rs 85,000" (spending in main text colour,
+  money in green with "+"). Uncategorised rows show a quiet grey "?" (was amber, since
+  `ColorScheme.unsorted` followed tertiary), and one gentle banner, "8 need a category", opens
+  the existing quick sorter (`QuickCategoryPickerActivity`), using Home's rule for what needs a
+  category. Income colour is Folio green across the app (`#166534` light, `#22C55E` dark; the
+  light value is the deepest that passes `ColorSchemeIsDarkTest` unmodified). Render:
+  `activity-top-*`.

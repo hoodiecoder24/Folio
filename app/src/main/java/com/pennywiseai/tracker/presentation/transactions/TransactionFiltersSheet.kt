@@ -12,6 +12,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Sell
 import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
@@ -92,7 +93,10 @@ internal fun TransactionFiltersSheet(
     onCategoryToggled: (String) -> Unit,
     onAllCategories: () -> Unit,
     onClearAll: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    // Folio: the date range lives here, not in a chip row above the list (spec §5).
+    selectedPeriod: com.pennywiseai.tracker.presentation.common.TimePeriod? = null,
+    onPeriodSelected: ((com.pennywiseai.tracker.presentation.common.TimePeriod) -> Unit)? = null,
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -120,6 +124,20 @@ internal fun TransactionFiltersSheet(
             contentPadding = PaddingValues(horizontal = Dimensions.Padding.dialog, vertical = Spacing.sm),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg)
         ) {
+            if (onPeriodSelected != null) {
+                item(key = "period") {
+                    FilterSection(stringResource(R.string.folio_activity_period)) {
+                        com.pennywiseai.tracker.presentation.common.TimePeriod.entries.forEach { period ->
+                            SheetChip(
+                                selected = selectedPeriod == period,
+                                text = stringResource(period.labelRes),
+                                icon = Icons.Default.DateRange,
+                                onClick = { onPeriodSelected(period) }
+                            )
+                        }
+                    }
+                }
+            }
             item(key = "sort") {
                 FilterSection(stringResource(R.string.txn_filters_sort_by)) {
                     SortOption.entries.forEach { option ->

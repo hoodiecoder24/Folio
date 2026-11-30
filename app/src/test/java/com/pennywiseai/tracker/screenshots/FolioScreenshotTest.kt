@@ -28,6 +28,10 @@ import com.pennywiseai.tracker.presentation.analytics.CategoryData
 import com.pennywiseai.tracker.presentation.home.MonthCategoryCard
 import com.pennywiseai.tracker.presentation.home.TodayHero
 import com.pennywiseai.tracker.presentation.more.MoreScreen
+import com.pennywiseai.tracker.presentation.transactions.ActivityCompactTotals
+import com.pennywiseai.tracker.presentation.transactions.FilteredTotals
+import com.pennywiseai.tracker.presentation.transactions.NeedCategoryBanner
+import com.pennywiseai.tracker.ui.components.cards.TransactionAvatar
 import com.pennywiseai.tracker.ui.components.sprig.SprigAccessory
 import com.pennywiseai.tracker.ui.components.sprig.SprigMood
 import com.pennywiseai.tracker.ui.components.sprig.drawSprig
@@ -88,6 +92,22 @@ class FolioScreenshotTest(private val dark: Boolean) {
     fun homeOver() = shot("home-over") {
         Column(Modifier.padding(16.dp)) {
             TodayHero(greeting = "Good afternoon, Alex", spent = BigDecimal("3400"), perDay = BigDecimal("3000"), currency = "LKR", now = NOON)
+        }
+    }
+
+    /** Activity's top: compact totals, the sorting banner, and the quiet "?" badge. */
+    @Test
+    fun activityTop() = shot("activity-top") {
+        Column(Modifier.padding(16.dp)) {
+            ActivityCompactTotals(FilteredTotals(income = BigDecimal("85000"), expenses = BigDecimal("12400")), "LKR")
+            Spacer(Modifier.height(12.dp))
+            NeedCategoryBanner(count = 8, onClick = {})
+            Spacer(Modifier.height(12.dp))
+            Row {
+                TransactionAvatar(merchantName = "Unknown shop", category = "Others")
+                Spacer(Modifier.size(12.dp))
+                TransactionAvatar(merchantName = "Cafe", category = "Food & Dining")
+            }
         }
     }
 
