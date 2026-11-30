@@ -95,7 +95,8 @@ internal fun BalancesStep(uiState: OnBoardingUiState, onKey: (Char) -> Unit) {
         )
         Spacer(Modifier.height(Spacing.lg))
         Text(
-            text = "$currency ${groupDigits(uiState.balanceInput.ifEmpty { "0" })}",
+            // The same marker as every other amount (Rs, LKR or රු, from Settings).
+            text = "${CurrencyFormatter.getCurrencySymbol(currency)} ${groupDigits(uiState.balanceInput.ifEmpty { "0" })}",
             style = MaterialTheme.typography.displaySmall,
             fontWeight = FontWeight.Bold,
             color = if (uiState.balanceInput.isEmpty()) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,
@@ -118,6 +119,11 @@ private fun BalanceKeypad(onKey: (Char) -> Unit) {
                 row.forEach { key ->
                     FilledTonalButton(
                         onClick = { onKey(key) },
+                        // Neutral keys: green is for the one main button (design spec §2).
+                        colors = androidx.compose.material3.ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
                         modifier = Modifier
                             .weight(1f)
                             .height(64.dp)

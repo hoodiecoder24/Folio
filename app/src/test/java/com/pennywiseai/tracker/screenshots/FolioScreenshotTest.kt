@@ -29,6 +29,11 @@ import com.pennywiseai.tracker.presentation.home.CashWallet
 import com.pennywiseai.tracker.presentation.home.MonthCategoryCard
 import com.pennywiseai.tracker.presentation.home.TodayHero
 import com.pennywiseai.tracker.presentation.more.MoreScreen
+import com.pennywiseai.tracker.presentation.onboarding.BalancesStep
+import com.pennywiseai.tracker.presentation.onboarding.OnBoardingStep
+import com.pennywiseai.tracker.presentation.onboarding.OnBoardingUiState
+import com.pennywiseai.tracker.presentation.onboarding.PaydayStep
+import com.pennywiseai.tracker.presentation.onboarding.SprigHeader
 import com.pennywiseai.tracker.presentation.transactions.ActivityCompactTotals
 import com.pennywiseai.tracker.presentation.transactions.FilteredTotals
 import com.pennywiseai.tracker.presentation.transactions.NeedCategoryBanner
@@ -65,7 +70,8 @@ class FolioScreenshotTest(private val dark: Boolean) {
         compose.mainClock.autoAdvance = false
         compose.setContent {
             PennyWiseTheme(darkTheme = dark, themeStyle = ThemeStyle.DYNAMIC) {
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() }
+                // A Surface, like the app's screens, so text gets the theme's content colour.
+                androidx.compose.material3.Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { content() }
             }
         }
         compose.mainClock.advanceTimeBy(atMs)
@@ -122,6 +128,31 @@ class FolioScreenshotTest(private val dark: Boolean) {
                 CashWallet(trigger = 1, income = true, modifier = Modifier.size(96.dp))
             }
             com.pennywiseai.tracker.ui.components.celebration.Celebration(play = true, onFinished = {}, modifier = Modifier.fillMaxSize())
+        }
+    }
+
+    /** Onboarding's new steps with a made-up account. */
+    @Test
+    fun onboardingBalance() = shot("onboarding-balance") {
+        val account = com.pennywiseai.tracker.data.database.entity.AccountBalanceEntity(
+            bankName = "Demo Bank", accountLast4 = "1234", balance = BigDecimal.ZERO,
+            timestamp = java.time.LocalDateTime.of(2026, 1, 1, 9, 0), currency = "LKR",
+        )
+        val state = OnBoardingUiState(
+            currentStep = OnBoardingStep.BALANCES, balanceAccounts = listOf(account), balanceInput = "48750",
+        )
+        Column {
+            SprigHeader(state)
+            BalancesStep(state, onKey = {})
+        }
+    }
+
+    @Test
+    fun onboardingPayday() = shot("onboarding-payday") {
+        val state = OnBoardingUiState(currentStep = OnBoardingStep.PAYDAY, paydayDay = 25)
+        Column {
+            SprigHeader(state)
+            PaydayStep(state, onSelect = {})
         }
     }
 

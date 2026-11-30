@@ -219,7 +219,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 
 ### FOL-49 · Plain circle profile picture · `Claude` · P3 · Done
 
-### FOL-50 · Review renders and M3.5 APK · `Claude` · P2 · Todo
+### FOL-50 · Review renders and M3.5 APK · `Claude` · P2 · Done
 - **Change:** final pass on all renders; `Folio-M3.5.apk` to the Desktop.
 
 ---
@@ -595,3 +595,10 @@ Dashboard → Apply for production after the 14 days, then release.
   `cash-moments-*`. Not done: a coin rain specifically behind Sprig (the burst plays over the
   hero instead), and on-device profiling for jank (no phone here; the animations use plain
   Compose `Animatable`/Canvas with no allocation per frame beyond small paths).
+- **FOL-50 · Done.** Screenshot set (light and dark): `home-today`, `home-over`, `activity-top`,
+  `more`, `onboarding-balance`, `onboarding-payday`, `sprig-moods`, `cash-moments`. Final review
+  fixed: onboarding balance showed "LKR" instead of the Rs setting, keypad digits were green
+  (tonal buttons took the nav's green icon colour; now neutral), and the test wrapper now uses a
+  Surface so text gets the theme colour like the app. Not rendered: Budgets (its card needs a
+  full `BudgetGroupSpending` from the database; Sprig and the amber/neutral colours there are
+  covered by the shared components). `Folio-M3.5.apk` is on the Desktop. **M3.5 complete.**
