@@ -239,7 +239,7 @@ Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
 Steps in `docs/play-store/screenshots.md` (needs the phone; demo data is loaded with
 `scripts/seed-debug.sh`, never real accounts).
 
-### FOL-29b · Turn on GitHub Pages for the privacy policy · `Bilal` · P1 · Todo
+### FOL-29b · Turn on GitHub Pages for the privacy policy · `Bilal` · P1 · Done
 github.com/hoodiecoder24/Folio → Settings → Pages → Source "Deploy from a branch" → Branch
 `folio`, folder `/docs` → Save. Check https://hoodiecoder24.github.io/Folio/privacy/ loads.
 
@@ -466,3 +466,4 @@ Dashboard → Apply for production after the 14 days, then release.
   balance shrink to fit at large font sizes instead of being cut off. Contrast: every Folio
   palette colour passes `PaletteContrastTest` (4.5:1); over-budget amber goes through
   `readableOn`. `Folio-M5.apk` is on the Desktop. **M5 complete.**
+- **FOL-29b · Done** (Bilal, 2026-11-30). Pages builds from `folio` `/docs`; https://hoodiecoder24.github.io/Folio/privacy/ returns the policy (checked).
