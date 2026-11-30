@@ -19,6 +19,18 @@ import androidx.compose.ui.platform.LocalContext
 object FolioSettings {
     private const val FILE = "folio_settings"
     private const val SHOW_ADVANCED = "show_advanced_features"
+    private const val LKR_MARKER = "lkr_marker"
+
+    /** How Sri Lankan rupees are written: "Rs" (default), "LKR" or "රු". */
+    val lkrMarkers = listOf("Rs", "LKR", "රු")
+
+    fun lkrMarker(context: Context): String = prefs(context).getString(LKR_MARKER, null) ?: "Rs"
+
+    /** Saves the choice and applies it to every amount formatted from now on. */
+    fun setLkrMarker(context: Context, marker: String) {
+        prefs(context).edit().putString(LKR_MARKER, marker).apply()
+        com.pennywiseai.tracker.utils.CurrencyFormatter.lkrMarker = marker
+    }
 
     private fun prefs(context: Context): SharedPreferences =
         context.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)

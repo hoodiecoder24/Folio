@@ -175,6 +175,20 @@ object CurrencyFormatter {
     private val EXPLICIT_SYMBOL_CURRENCIES = setOf("PKR", "LKR")
 
     /**
+     * Folio: how LKR is written, chosen in Settings: "Rs" (default), "LKR", or the local
+     * symbol "රු" (FolioSettings.lkrMarker). "Rs" and "LKR" are followed by a space.
+     */
+    @Volatile
+    var lkrMarker: String = "Rs"
+
+    private fun symbolOf(currencyCode: String): String? =
+        if (currencyCode == "LKR") lkrMarker else CURRENCY_SYMBOLS[currencyCode]
+
+    /** The marker as printed before an amount: "Rs 1,250", "LKR 1,250", "රු1,250". */
+    private fun prefixOf(currencyCode: String): String? =
+        symbolOf(currencyCode)?.let { if (currencyCode == "LKR" && it.all { c -> c.isLetter() && c.code < 128 }) "$it " else it }
+
+    /**
      * Formats a BigDecimal amount as currency with the specified currency code.
      *
      * Returns [AmountPrivacy.MASK] while the user has amounts hidden. That's right
@@ -213,19 +227,19 @@ object CurrencyFormatter {
 
     private fun formatCurrencyRaw(amount: BigDecimal, currencyCode: String): String {
         if (currencyCode in EXPLICIT_SYMBOL_CURRENCIES) {
-            return "${CURRENCY_SYMBOLS[currencyCode]}${formatAmount(amount, currencyCode)}"
+            return "${prefixOf(currencyCode)}${formatAmount(amount, currencyCode)}"
         }
         return try {
             val key = groupingLocale(currencyCode) to currencyCode
             val prototype = currencyFormats[key]
                 ?: buildCurrencyFormat(key.first, currencyCode)?.also { currencyFormats[key] = it }
                 // If currency not supported, use symbol mapping
-                ?: return "${CURRENCY_SYMBOLS[currencyCode] ?: currencyCode}${formatAmount(amount, currencyCode)}"
+                ?: return "${prefixOf(currencyCode) ?: currencyCode}${formatAmount(amount, currencyCode)}"
             // NumberFormat isn't thread-safe: format with a copy, never the cached one.
             copyFor(prototype, amount, fractionDigits(currencyCode)).format(amount)
         } catch (e: Exception) {
             // Fallback to symbol + amount
-            val symbol = CURRENCY_SYMBOLS[currencyCode] ?: currencyCode
+            val symbol = prefixOf(currencyCode) ?: currencyCode
             "$symbol${formatAmount(amount, currencyCode)}"
         }
     }
@@ -250,7 +264,7 @@ object CurrencyFormatter {
         // SGD as "S$" instead of a bare "$"), while keeping the platform's
         // locale-driven grouping and decimals.
         (formatter as? java.text.DecimalFormat)?.let { df ->
-            CURRENCY_SYMBOLS[currencyCode]?.let { customSymbol ->
+            symbolOf(currencyCode)?.let { customSymbol ->
                 val dfs = df.decimalFormatSymbols
                 dfs.currencySymbol = customSymbol
                 df.decimalFormatSymbols = dfs
@@ -375,7 +389,7 @@ object CurrencyFormatter {
      * Gets the currency symbol for a given currency code
      */
     fun getCurrencySymbol(currencyCode: String): String {
-        return CURRENCY_SYMBOLS[currencyCode] ?: currencyCode
+        return symbolOf(currencyCode) ?: currencyCode
     }
 
     /**

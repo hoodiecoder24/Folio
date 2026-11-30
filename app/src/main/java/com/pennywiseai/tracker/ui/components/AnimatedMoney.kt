@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import com.pennywiseai.tracker.ui.animations.rememberAnimationsEnabled
 import com.pennywiseai.tracker.ui.theme.PennyWiseText
+import com.pennywiseai.tracker.ui.theme.money
 import com.pennywiseai.tracker.utils.CurrencyFormatter
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -51,7 +52,8 @@ fun AnimatedMoney(
     Text(
         text = CurrencyFormatter.formatCurrency(shown, currency),
         modifier = modifier,
-        style = style,
+        // Tabular figures, so a counting number doesn't wobble (design spec §3).
+        style = style.money(),
         color = color,
         maxLines = 1,
         // Large font sizes (up to 200%) shrink the figure to fit instead of cutting it off.

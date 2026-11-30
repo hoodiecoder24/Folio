@@ -166,7 +166,8 @@ class CurrencyFormatterTest {
         val pkr = CurrencyFormatter.formatCurrency(BigDecimal(500), "PKR")
         val lkr = CurrencyFormatter.formatCurrency(BigDecimal(500), "LKR")
         assertTrue("PKR should use its explicit symbol, got: $pkr", pkr.startsWith("Rs"))
-        assertTrue("LKR should use its explicit symbol, got: $lkr", lkr.startsWith("රු"))
+        // Folio: LKR defaults to "Rs " (with a space), still distinct from PKR's "Rs".
+        assertTrue("LKR should use its explicit symbol, got: $lkr", lkr.startsWith("Rs "))
         assertFalse("PKR and LKR must not render identically", pkr == lkr)
     }
 
@@ -204,7 +205,19 @@ class CurrencyFormatterTest {
             mapOf("PKR" to Money(BigDecimal(500), "PKR"), "LKR" to Money(BigDecimal(500), "LKR"))
         )
         assertTrue("expected the PKR symbol, got: $out", out.contains("Rs"))
-        assertTrue("expected the LKR symbol, got: $out", out.contains("රු"))
+        assertTrue("expected the LKR symbol, got: $out", out.contains("Rs 500"))
+    }
+
+    @Test
+    fun `Folio LKR marker follows the setting`() {
+        try {
+            CurrencyFormatter.lkrMarker = "LKR"
+            assertTrue(CurrencyFormatter.formatCurrency(BigDecimal(1250), "LKR").startsWith("LKR 1,250"))
+            CurrencyFormatter.lkrMarker = "රු"
+            assertTrue(CurrencyFormatter.formatCurrency(BigDecimal(1250), "LKR").startsWith("රු1,250"))
+        } finally {
+            CurrencyFormatter.lkrMarker = "Rs"
+        }
     }
 
     @Test

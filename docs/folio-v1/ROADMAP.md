@@ -192,7 +192,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
   income, Sprig, coins; muted category palette; Light/Dark/System in Appearance.
 - **Check:** `PaletteContrastTest` passes; renders show no green surfaces.
 
-### FOL-43 · Type, Rs setting and tabular numbers · `Claude` · P2 · Todo
+### FOL-43 · Type, Rs setting and tabular numbers · `Claude` · P2 · Done
 - **Change:** 28sp one-line titles, tabular figures for amounts, LKR shown as "Rs" with a
   setting for Rs / LKR / local symbol.
 
@@ -535,3 +535,9 @@ Dashboard → Apply for production after the 14 days, then release.
   at their single lookup (`CategoryMapping.colorFor`: saturation ≤ 0.34, even lightness), user-
   picked colours untouched; uncategorised is quiet grey. Appearance already offers System,
   Light and Dark. Renders: `home-today-*`, `more-*` (neutral, no green surfaces).
+- **FOL-43 · Done.** LKR shows as "Rs 1,250" by default; Settings → "Show rupees as" cycles
+  Rs / LKR / රු (`FolioSettings.lkrMarker`, applied at app start and on change through one
+  `CurrencyFormatter.lkrMarker` hook). PKR stays "Rs500" (no space), so mixed totals remain
+  distinguishable; tests updated plus a new marker test. Tabular figures: upstream's money
+  styles already use `tnum`; Folio's `AnimatedMoney` now goes through `.money()` too. 28sp
+  page titles move to FOL-46 with the Home layout.

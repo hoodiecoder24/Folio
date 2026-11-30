@@ -233,6 +233,7 @@ class SettingsSearchTest {
             "ai_access_settings_title",
             // Folio: the advanced-features switch sits on the Settings hub itself, above Help.
             "folio_settings_show_advanced",
+            "folio_settings_lkr_marker",
             // Group headers inside a page, not rows.
             "settings_group_sms", "settings_group_app_notifications", "settings_contacts_section",
             "settings_group_backup", "settings_group_auto_backup", "settings_group_import", "settings_group_danger",

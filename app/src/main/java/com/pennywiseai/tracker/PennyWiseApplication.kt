@@ -87,6 +87,9 @@ class PennyWiseApplication : Application(), Configuration.Provider {
 
     @OptIn(ExperimentalMaterial3Api::class)
     override fun onCreate() {
+        // Folio: how LKR is written (Settings), before anything formats an amount.
+        com.pennywiseai.tracker.utils.CurrencyFormatter.lkrMarker =
+            com.pennywiseai.tracker.data.preferences.FolioSettings.lkrMarker(this)
         // Log-only, so main-thread I/O and leaks show in logcat without crashing a debug build.
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(

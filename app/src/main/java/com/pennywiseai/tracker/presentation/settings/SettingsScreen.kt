@@ -365,6 +365,9 @@ fun SettingsScreen(
 
             // Folio: advanced tools (assistant, rules, loans, imports...) stay in More, hidden until asked for.
             var showAdvanced by com.pennywiseai.tracker.data.preferences.FolioSettings.rememberShowAdvanced()
+            var lkrMarker by remember {
+                mutableStateOf(com.pennywiseai.tracker.data.preferences.FolioSettings.lkrMarker(context))
+            }
             SettingsGroup {
                 SettingsSwitchRow(
                     icon = Icons.Default.Tune,
@@ -375,7 +378,21 @@ fun SettingsScreen(
                         showAdvanced = it
                         com.pennywiseai.tracker.data.preferences.FolioSettings.setShowAdvanced(context, it)
                     },
-                    position = ListItemPosition.Single,
+                    position = ListItemPosition.Top,
+                )
+                // Folio: tap to cycle how rupees are written: Rs, LKR, රු.
+                SettingsNavItem(
+                    icon = Icons.Default.Payments,
+                    title = stringResource(R.string.folio_settings_lkr_marker),
+                    subtitle = stringResource(R.string.folio_settings_lkr_marker_sub),
+                    trailingText = lkrMarker,
+                    onClick = {
+                        val markers = com.pennywiseai.tracker.data.preferences.FolioSettings.lkrMarkers
+                        val next = markers[(markers.indexOf(lkrMarker) + 1) % markers.size]
+                        lkrMarker = next
+                        com.pennywiseai.tracker.data.preferences.FolioSettings.setLkrMarker(context, next)
+                    },
+                    position = ListItemPosition.Bottom,
                 )
             }
 
