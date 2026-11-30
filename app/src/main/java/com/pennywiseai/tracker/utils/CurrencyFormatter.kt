@@ -404,7 +404,8 @@ object CurrencyFormatter {
      */
     fun formatAbbreviated(value: Double, currencyCode: String): String {
         if (AmountPrivacy.hidden) return AmountPrivacy.MASK
-        val symbol = getCurrencySymbol(currencyCode)
+        // Folio: same marker and spacing as full amounts ("Rs 18.4K").
+        val symbol = prefixOf(currencyCode) ?: currencyCode
         val absValue = kotlin.math.abs(value)
         val useIndianNotation = useIndianAbbreviation(currencyCode)
         return when {

@@ -24,7 +24,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.pennywiseai.tracker.data.preferences.ThemeStyle
 import com.pennywiseai.tracker.presentation.analytics.CategoryData
 import com.pennywiseai.tracker.presentation.analytics.CategoryPieChart
-import com.pennywiseai.tracker.presentation.home.TodayHeader
+import com.pennywiseai.tracker.presentation.home.TodayHero
 import com.pennywiseai.tracker.presentation.more.MoreScreen
 import com.pennywiseai.tracker.ui.components.sprig.SprigAccessory
 import com.pennywiseai.tracker.ui.components.sprig.SprigMood
@@ -69,8 +69,16 @@ class FolioScreenshotTest(private val dark: Boolean) {
     @Test
     fun homeToday() = shot("home-today") {
         Column(Modifier.padding(16.dp)) {
-            TodayHeader(spent = BigDecimal("1850"), perDay = BigDecimal("3000"), currency = "LKR")
+            TodayHero(greeting = "Good afternoon, Alex", spent = BigDecimal("1250"), perDay = BigDecimal("3000"), currency = "LKR", now = NOON)
             CategoryPieChart(categories = DEMO_CATEGORIES, currency = "LKR")
+        }
+    }
+
+    /** The hero when today has gone over its amount: calm amber, Sprig sad but kind. */
+    @Test
+    fun homeOver() = shot("home-over") {
+        Column(Modifier.padding(16.dp)) {
+            TodayHero(greeting = "Good afternoon, Alex", spent = BigDecimal("3400"), perDay = BigDecimal("3000"), currency = "LKR", now = NOON)
         }
     }
 
@@ -98,6 +106,8 @@ class FolioScreenshotTest(private val dark: Boolean) {
     }
 
     companion object {
+        private val NOON = java.time.LocalTime.NOON
+
         private fun cat(name: String, amount: String, pct: Float, count: Int) =
             CategoryData(name = name, amount = BigDecimal(amount), percentage = pct, transactionCount = count)
 

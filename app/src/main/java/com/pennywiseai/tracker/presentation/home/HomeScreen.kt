@@ -442,7 +442,8 @@ fun HomeScreen(
                         }
                     }
                     Box {
-                        TodayHeader(
+                        TodayHero(
+                            greeting = greetingFor(java.time.LocalTime.now().hour, uiState.userName),
                             spent = spent,
                             perDay = perDay,
                             currency = currency,

@@ -8,4 +8,22 @@
     <string name="folio_home_today_over">%1$s over today\'s amount. Tomorrow\'s a fresh start.</string>
     <string name="folio_home_today_nothing_yet">Nothing spent yet today</string>
     <string name="folio_home_month_by_category">This month by category</string>
+    <string name="folio_home_left_for_today">%1$s left for today</string>
+    <string name="folio_greeting_morning">Good morning</string>
+    <string name="folio_greeting_afternoon">Good afternoon</string>
+    <string name="folio_greeting_evening">Good evening</string>
+    <string name="folio_greeting_named">%1$s, %2$s</string>
+    <string name="folio_sprig_line_nothing_yet">Nothing spent yet today.</string>
+    <string name="folio_sprig_line_happy">Looking good!</string>
+    <string name="folio_sprig_line_relaxed">You\'re doing fine.</string>
+    <string name="folio_sprig_line_nervous">Careful, almost at today\'s amount.</string>
+    <string name="folio_sprig_line_sad">A bit over today. Tomorrow\'s a fresh start.</string>
+    <string name="folio_sprig_line_very_sad">Oops! We\'ll get it back tomorrow.</string>
+    <string name="folio_sprig_line_sleepy">Time to rest. See you tomorrow.</string>
+    <string name="folio_sprig_tap_1">Hehe, that tickles!</string>
+    <string name="folio_sprig_tap_2">Every rupee counts. You\'ve got this.</string>
+    <string name="folio_sprig_tap_3">I\'m growing, and so are your savings.</string>
+    <string name="folio_sprig_tap_4">Hi! Nice to see you.</string>
+    <string name="folio_sprig_explain">You\'ve spent %1$s today out of %2$s you can safely spend.</string>
+    <string name="folio_sprig_explain_no_daily">You\'ve spent %1$s today. Set up Safe to spend to get a daily amount.</string>
 </resources>

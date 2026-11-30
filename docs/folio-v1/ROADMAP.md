@@ -201,11 +201,11 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
   crown, nightcap); every old mascot shape (including Budgets' blob) draws Sprig.
 - **Check:** `sprig-moods` render shows all moods.
 
-### FOL-45 · Sprig follows today's spending · `Claude` · P1 · Todo
+### FOL-45 · Sprig follows today's spending · `Claude` · P1 · Done
 - **Change:** mood from today vs safe-to-spend (spec §6), lines, tap and long press, crown
   after 3 days under, nightcap after 10 PM.
 
-### FOL-46 · Home layout · `Claude` · P1 · Todo
+### FOL-46 · Home layout · `Claude` · P1 · In Progress
 - **Change:** greeting line; hero card with Sprig in a progress ring; donut with top 4 rows and
   See all; last 3 transactions.
 
@@ -552,3 +552,13 @@ Dashboard → Apply for production after the 14 days, then release.
   muzzle-like belly patch, muddy cheeks, invisible arms and a broken nightcap; all fixed and
   re-rendered. Choice: the home-screen widget keeps its single-colour seedling silhouette
   (widgets draw a tinted glyph).
+- **FOL-45 · Done; FOL-46 hero done.** Home opens on a hero card (`HomeHero.kt`): "Good
+  afternoon, Alex", Sprig inside a 4 dp ring that fills with today's spending (neutral grey,
+  amber from 90%), "Spent today" counting up, then "Rs 1,750 left for today" or Sprig's line.
+  Mood rule `sprigMoodFor` (tested, `SprigMoodTest` 10): nothing → Calm, < 50% Happy, < 90%
+  Relaxed, ≤ 100% Nervous, ≤ 150% Sad, above VerySad; after 10 PM Sleepy with a nightcap unless
+  over. Tap Sprig: a hop and a random friendly line; long press (and TalkBack): one sentence on
+  today's number. Also fixed compact amounts ("Rs 18.4K"). Review caught the screenshot depending
+  on the real clock (Sprig was asleep at 10 PM), so the hero takes a `now` the test pins.
+  Not yet: the 3-days-under crown needs a streak count (the parameter exists), and the morning
+  stretch. Renders: `home-today-*`, `home-over-*`.
