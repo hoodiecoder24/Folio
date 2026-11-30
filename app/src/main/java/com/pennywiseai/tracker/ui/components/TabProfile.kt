@@ -85,9 +85,12 @@ fun ProfileAvatar(
     /** The initials' style when there is no picture; a big avatar passes a bigger one. */
     initialsStyle: TextStyle = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
 ) {
-    val fill = if (backgroundColor != 0) Color(backgroundColor) else MaterialTheme.colorScheme.primaryContainer
-    // A picked colour has no on* role of its own.
-    val ink = if (backgroundColor != 0) fill.bestInk() else MaterialTheme.colorScheme.onPrimaryContainer
+    // Folio: a plain neutral circle, no coloured frame (design spec §4). The picked colour is
+    // kept in settings but not drawn.
+    val fill = MaterialTheme.colorScheme.surfaceContainerHigh
+    val ink = MaterialTheme.colorScheme.onSurface
+    @Suppress("UNUSED_VARIABLE") val pickedColour = backgroundColor
+    val shape = androidx.compose.foundation.shape.CircleShape
     val target = if (onClick != null) {
         val label = stringResource(R.string.settings_title)
         Modifier

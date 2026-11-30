@@ -205,7 +205,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Change:** mood from today vs safe-to-spend (spec §6), lines, tap and long press, crown
   after 3 days under, nightcap after 10 PM.
 
-### FOL-46 · Home layout · `Claude` · P1 · In Progress
+### FOL-46 · Home layout · `Claude` · P1 · Done
 - **Change:** greeting line; hero card with Sprig in a progress ring; donut with top 4 rows and
   See all; last 3 transactions.
 
@@ -217,7 +217,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Change:** wallet coin flip (expense), notes into wallet (income), coin rain (day under),
   burst (goal/budget reached), haptic tick; once per event; static with animations off.
 
-### FOL-49 · Plain circle profile picture · `Claude` · P3 · Todo
+### FOL-49 · Plain circle profile picture · `Claude` · P3 · Done
 
 ### FOL-50 · Review renders and M3.5 APK · `Claude` · P2 · Todo
 - **Change:** final pass on all renders; `Folio-M3.5.apk` to the Desktop.
@@ -571,3 +571,7 @@ Dashboard → Apply for production after the 14 days, then release.
   name; user-created and user-picked colours are kept. Review caught Groceries and Bills both
   rendering sage green (hue-preserving muting), fixed by the fixed slots. Render:
   `home-today-*`. Still open in FOL-46: last 3 transactions and the 28sp titles.
+- **FOL-46 · Done, FOL-49 · Done.** Home shows the last 3 transactions (See all → Activity).
+  Page titles are 28sp (`headlineMediumEmphasized` instead of 32sp) everywhere the shared top
+  bar is used. Profile picture: a plain neutral circle (`ProfileAvatar`), no coloured frame;
+  the picked colour stays in settings, unused.

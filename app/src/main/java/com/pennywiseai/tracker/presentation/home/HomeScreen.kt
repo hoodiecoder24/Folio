@@ -806,7 +806,8 @@ fun HomeScreen(
                                                 onScanSms = { viewModel.scanSmsMessages() }
                                             )
                                             else -> HomeRecentTransactionsList(
-                                                recentItems = uiState.recentItems,
+                                                // Folio: the last 3; "See all" opens Activity (design spec §5).
+                                                recentItems = uiState.recentItems.take(3),
                                                 accountBalances = uiState.accountBalances,
                                                 isUnifiedMode = uiState.isUnifiedMode,
                                                 selectedCurrency = uiState.selectedCurrency,

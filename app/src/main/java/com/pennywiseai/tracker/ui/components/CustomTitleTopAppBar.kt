@@ -352,7 +352,7 @@ private fun TitleForLargeTopAppBar(
                     }
                     Text(
                         text = title,
-                        style = collapsingTitleStyle(MaterialTheme.typography.headlineLargeEmphasized, morphState, restStep = 0),
+                        style = collapsingTitleStyle(MaterialTheme.typography.headlineMediumEmphasized, morphState, restStep = 0), // Folio: 28sp titles
                         textAlign = TextAlign.Start,
                         maxLines = titleMaxLines,
                         overflow = TextOverflow.Ellipsis,
@@ -555,7 +555,7 @@ private fun collapsingTitleStyle(base: TextStyle, state: TopAppBarState?, restSt
         derivedStateOf { if (state != null && animate) TitleMorph.step(state.collapsedFraction) else restStep }
     }
     val typography = MaterialTheme.typography
-    return base.morphedTitle(step, typography.headlineLargeEmphasized.fontSize, typography.titleLarge.fontSize)
+    return base.morphedTitle(step, typography.headlineMediumEmphasized.fontSize, typography.titleLarge.fontSize)
 }
 
 /**
