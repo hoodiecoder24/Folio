@@ -28,6 +28,8 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.pennywiseai.tracker.data.preferences.CelebrationSeeds
 import com.pennywiseai.tracker.ui.animations.rememberAnimationsEnabled
+import com.pennywiseai.tracker.ui.theme.colorscheme.FolioColors
+import com.pennywiseai.tracker.ui.theme.isDark
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.random.Random
@@ -71,9 +73,10 @@ fun Celebration(play: Boolean, onFinished: () -> Unit, modifier: Modifier = Modi
     }
     if (!playing || !animate) return
 
-    val scheme = MaterialTheme.colorScheme
-    val colors = listOf(scheme.primary, scheme.secondary, scheme.tertiary, scheme.primaryContainer, scheme.tertiaryContainer)
-    val shapes = confettiShapes()
+    // Folio: a shower of gold coins and green notes (design spec §6, cash animations).
+    val green = if (MaterialTheme.colorScheme.isDark) FolioColors.GreenDark else FolioColors.GreenLight
+    val colors = listOf(FolioColors.Gold, green)
+    val shapes = cashShapes()
     val pieces = remember { List(PIECES) { Piece.random(Random) } }
     Canvas(modifier.fillMaxSize()) {
         val t = time.value
@@ -89,7 +92,8 @@ fun Celebration(play: Boolean, onFinished: () -> Unit, modifier: Modifier = Modi
             translate(x - side / 2f, y - side / 2f) {
                 rotate(p.spin * t, pivot = Offset(side / 2f, side / 2f)) {
                     scale(side, side, pivot = Offset.Zero) {
-                        drawPath(shapes[p.shape % shapes.size], colors[p.color % colors.size].copy(alpha = alpha))
+                        val kind = p.shape % shapes.size
+                        drawPath(shapes[kind], colors[kind].copy(alpha = alpha))
                     }
                 }
             }
@@ -99,6 +103,14 @@ fun Celebration(play: Boolean, onFinished: () -> Unit, modifier: Modifier = Modi
 
 /** Fractions of the screen width per second², so a tablet's burst looks like a phone's. */
 private const val GRAVITY = 1.6f
+
+/** Folio: a coin and a note, each in the unit square. */
+private fun cashShapes(): List<Path> = listOf(
+    Path().apply { addOval(androidx.compose.ui.geometry.Rect(0.1f, 0.1f, 0.9f, 0.9f)) },
+    Path().apply {
+        addRoundRect(androidx.compose.ui.geometry.RoundRect(0f, 0.22f, 1f, 0.78f, androidx.compose.ui.geometry.CornerRadius(0.12f, 0.12f)))
+    },
+)
 
 /** Expressive cookies and sparkles, each a path in the unit square (toPath remembers its own). */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

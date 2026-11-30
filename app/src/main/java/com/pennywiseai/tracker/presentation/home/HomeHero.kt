@@ -107,6 +107,9 @@ internal fun TodayHero(
     crown: Boolean = false,
     /** The clock Sprig's sleepy hour reads; tests pin it. */
     now: LocalTime = LocalTime.now(),
+    /** Bumped on each live save; [cashIncome] says which way the money went. */
+    cashTrigger: Int = 0,
+    cashIncome: Boolean = false,
 ) {
     val mood = sprigMoodFor(spent, perDay, now)
     val progress = perDay?.takeIf { it.signum() > 0 }
@@ -135,12 +138,18 @@ internal fun TodayHero(
         color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Column(Modifier.padding(Spacing.lg), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text = greeting,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            androidx.compose.foundation.layout.Row(
                 modifier = Modifier.fillMaxWidth(),
-            )
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = greeting,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
+                )
+                CashWallet(trigger = cashTrigger, income = cashIncome)
+            }
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier

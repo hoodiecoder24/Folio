@@ -428,6 +428,16 @@ fun HomeScreen(
                 // Folio: Home starts with today. Same currency as the hero; the daily figure
                 // is Safe to spend's per-day share when it is in that currency.
                 item(key = "today") {
+                    // Folio: the wallet answers live saves only (design spec §7).
+                    val cash: CashEventsViewModel = hiltViewModel()
+                    var cashTrigger by remember { mutableStateOf(0) }
+                    var cashIncome by remember { mutableStateOf(false) }
+                    LaunchedEffect(cash) {
+                        cash.saved.collect {
+                            cashIncome = it.type == com.pennywiseai.tracker.data.database.entity.TransactionType.INCOME
+                            cashTrigger++
+                        }
+                    }
                     val currency = uiState.selectedCurrency
                     val spent = spentToday[currency] ?: java.math.BigDecimal.ZERO
                     val perDay = safeToSpend?.primary?.takeIf { showSafeToSpend && it.currency == currency }?.perDay
@@ -448,6 +458,8 @@ fun HomeScreen(
                             perDay = perDay,
                             currency = currency,
                             modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
+                            cashTrigger = cashTrigger,
+                            cashIncome = cashIncome,
                         )
                         com.pennywiseai.tracker.ui.components.celebration.Celebration(
                             play = cheer,

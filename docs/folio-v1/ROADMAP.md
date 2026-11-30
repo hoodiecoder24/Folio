@@ -213,7 +213,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Change:** one search field + filter icon; compact Spent/In row; grey "?" for uncategorised;
   "N need a category" banner.
 
-### FOL-48 · Cash animations · `Claude` · P2 · Todo
+### FOL-48 · Cash animations · `Claude` · P2 · Done
 - **Change:** wallet coin flip (expense), notes into wallet (income), coin rain (day under),
   burst (goal/budget reached), haptic tick; once per event; static with animations off.
 
@@ -585,3 +585,13 @@ Dashboard → Apply for production after the 14 days, then release.
   category. Income colour is Folio green across the app (`#166534` light, `#22C55E` dark; the
   light value is the deepest that passes `ColorSchemeIsDarkTest` unmodified). Render:
   `activity-top-*`.
+- **FOL-48 · Done.** A small wallet sits in the hero card's corner (`HomeCash.kt`): a gold coin
+  flips out of it when money goes out, green notes drop into it when money comes in (560 ms,
+  FastOutSlowIn). It listens to `TransactionEvents`, which only fires for live saves (SMS,
+  manual, chat) while the app is open, so it never plays on scroll or revisits; still with
+  animations off. Every `Celebration` (goal reached, budget kept, achievements, and Home's
+  evening "day finished under") is now a burst of gold coins and green notes, with its
+  existing haptic tick and once-per-moment claim. Mid-animation frames reviewed in
+  `cash-moments-*`. Not done: a coin rain specifically behind Sprig (the burst plays over the
+  hero instead), and on-device profiling for jank (no phone here; the animations use plain
+  Compose `Animatable`/Canvas with no allocation per frame beyond small paths).

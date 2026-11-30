@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.pennywiseai.tracker.data.preferences.ThemeStyle
 import com.pennywiseai.tracker.presentation.analytics.CategoryData
+import com.pennywiseai.tracker.presentation.home.CashWallet
 import com.pennywiseai.tracker.presentation.home.MonthCategoryCard
 import com.pennywiseai.tracker.presentation.home.TodayHero
 import com.pennywiseai.tracker.presentation.more.MoreScreen
@@ -59,7 +60,7 @@ class FolioScreenshotTest(private val dark: Boolean) {
     @get:Rule
     val compose = createComposeRule()
 
-    private fun shot(name: String, content: @Composable () -> Unit) {
+    private fun shot(name: String, atMs: Long = 1_000, content: @Composable () -> Unit) {
         // Sprig and the counters animate; a frozen clock captures a still frame without waiting forever.
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -67,7 +68,7 @@ class FolioScreenshotTest(private val dark: Boolean) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() }
             }
         }
-        compose.mainClock.advanceTimeBy(1_000)
+        compose.mainClock.advanceTimeBy(atMs)
         compose.onRoot().captureRoboImage("../docs/design/screens/$name-${if (dark) "dark" else "light"}.png")
     }
 
@@ -108,6 +109,19 @@ class FolioScreenshotTest(private val dark: Boolean) {
                 Spacer(Modifier.size(12.dp))
                 TransactionAvatar(merchantName = "Cafe", category = "Food & Dining")
             }
+        }
+    }
+
+    /** Cash moments caught mid-flight: a coin out, notes in, and a celebration burst. */
+    @Test
+    fun cashMoments() = shot("cash-moments", atMs = 280) {
+        Box(Modifier.fillMaxSize()) {
+            Row(Modifier.padding(24.dp)) {
+                CashWallet(trigger = 1, income = false, modifier = Modifier.size(96.dp))
+                Spacer(Modifier.size(24.dp))
+                CashWallet(trigger = 1, income = true, modifier = Modifier.size(96.dp))
+            }
+            com.pennywiseai.tracker.ui.components.celebration.Celebration(play = true, onFinished = {}, modifier = Modifier.fillMaxSize())
         }
     }
 
