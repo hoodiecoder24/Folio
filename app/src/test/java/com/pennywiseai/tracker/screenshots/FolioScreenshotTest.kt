@@ -15,6 +15,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.pennywiseai.tracker.data.preferences.ThemeStyle
+import com.pennywiseai.tracker.presentation.analytics.CategoryData
+import com.pennywiseai.tracker.presentation.analytics.CategoryPieChart
+import com.pennywiseai.tracker.presentation.home.TodayHeader
 import com.pennywiseai.tracker.presentation.more.MoreScreen
 import com.pennywiseai.tracker.ui.components.mascot.Mascot
 import com.pennywiseai.tracker.ui.components.mascot.MascotMood
@@ -25,6 +28,7 @@ import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.math.BigDecimal
 
 /**
  * Renders Folio's screens and Sprig in light and dark with fake data into
@@ -51,6 +55,15 @@ class FolioScreenshotTest(private val dark: Boolean) {
         compose.onRoot().captureRoboImage("../docs/design/screens/$name-${if (dark) "dark" else "light"}.png")
     }
 
+    /** Home's top: Today and the category donut, with made-up figures. */
+    @Test
+    fun homeToday() = shot("home-today") {
+        Column(Modifier.padding(16.dp)) {
+            TodayHeader(spent = BigDecimal("1850"), perDay = BigDecimal("3000"), currency = "LKR")
+            CategoryPieChart(categories = DEMO_CATEGORIES, currency = "LKR")
+        }
+    }
+
     @Test
     fun more() = shot("more") { MoreScreen(onNavigate = {}, onOpenInsights = {}, onOpenAssistant = {}) }
 
@@ -62,6 +75,18 @@ class FolioScreenshotTest(private val dark: Boolean) {
     }
 
     companion object {
+        private fun cat(name: String, amount: String, pct: Float, count: Int) =
+            CategoryData(name = name, amount = BigDecimal(amount), percentage = pct, transactionCount = count)
+
+        private val DEMO_CATEGORIES = listOf(
+            cat("Food & Dining", "18400", 34f, 22),
+            cat("Groceries", "12650", 23f, 9),
+            cat("Transportation", "8200", 15f, 14),
+            cat("Bills & Utilities", "7600", 14f, 4),
+            cat("Shopping", "4300", 8f, 3),
+            cat("Others", "3200", 6f, 5),
+        )
+
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "dark={0}")
         fun themes() = listOf(arrayOf<Any>(false), arrayOf<Any>(true))

@@ -122,7 +122,7 @@ fun MoreScreen(onNavigate: (NavKey) -> Unit, onOpenInsights: () -> Unit, onOpenA
                 Text(
                     text = stringResource(title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.primary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .padding(start = Spacing.sm, top = Spacing.md, bottom = Spacing.xs)
                         .semantics { heading() },

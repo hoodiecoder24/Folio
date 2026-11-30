@@ -43,9 +43,10 @@ import androidx.compose.material.icons.filled.SportsMartialArts
 import androidx.compose.material.icons.filled.Store
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import com.pennywiseai.shared.domain.mapping.SharedCategoryMapping
 import com.pennywiseai.tracker.R
 import com.pennywiseai.tracker.data.database.entity.CategoryEntity
@@ -127,11 +128,27 @@ object CategoryMapping {
     fun colorFor(name: String, overrideHex: String? = null): Color {
         if (!overrideHex.isNullOrBlank()) {
             runCatching { Color(android.graphics.Color.parseColor(overrideHex)) }
-                .getOrNull()?.let { return it }
+                .getOrNull()?.let { return folioMuted(it) }
         }
         val userColor = userStyles[name]?.colorHex?.let { hex -> runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull() }
         if (userColor != null && userStyles[name]?.customColor == true) return userColor
-        return categories[name]?.color ?: userColor ?: Color.Gray
+        return (categories[name]?.color ?: userColor)?.let(::folioMuted) ?: FOLIO_UNCATEGORISED
+    }
+
+    /** Folio: uncategorised is a quiet grey (docs/design/folio-design.md §2). */
+    private val FOLIO_UNCATEGORISED = Color(0xFF8A8A93)
+
+    /**
+     * Folio: built-in and default category colours are muted to one balanced palette, so no
+     * slice or icon shouts: saturation capped, lightness evened out, hue kept. A colour the
+     * user picked themselves is returned as picked.
+     */
+    private fun folioMuted(color: Color): Color {
+        val hsl = FloatArray(3)
+        androidx.core.graphics.ColorUtils.colorToHSL(color.toArgb(), hsl)
+        hsl[1] = hsl[1].coerceAtMost(0.34f)
+        hsl[2] = 0.6f
+        return Color(androidx.core.graphics.ColorUtils.HSLToColor(hsl))
     }
 
     /**
@@ -346,7 +363,7 @@ object IconProvider {
         }
 
         val effectiveCategory = if (category.isValidCategoryOverride()) category!!
-            else CategoryMapping.getCategory(merchantName)
+        else CategoryMapping.getCategory(merchantName)
 
         CategoryMapping.emojiFor(effectiveCategory)?.let {
             return IconResource.Emoji(it, CategoryMapping.colorFor(effectiveCategory))
@@ -358,7 +375,7 @@ object IconProvider {
             icon = categoryInfo.icon,
             // A user category keeps its own color; unknown names fall back to Others'.
             tint = if (effectiveCategory in CategoryMapping.userStyles) CategoryMapping.colorFor(effectiveCategory)
-                else categoryInfo.color
+            else categoryInfo.color
         )
     }
 }

@@ -187,7 +187,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
 - **Check:** `gradlew :app:testFdroidDebugUnitTest --tests "*FolioScreenshotTest*"
   -Proborazzi.test.record=true` writes the PNGs.
 
-### FOL-42 · Neutral palette, green as a spice · `Claude` · P1 · Todo
+### FOL-42 · Neutral palette, green as a spice · `Claude` · P1 · Done
 - **Change:** `FolioColorScheme` neutral (spec §2); green only on primary actions, selected tab,
   income, Sprig, coins; muted category palette; Light/Dark/System in Appearance.
 - **Check:** `PaletteContrastTest` passes; renders show no green surfaces.
@@ -526,3 +526,12 @@ Dashboard → Apply for production after the 14 days, then release.
   arms or distinct moods. Record: `gradlew :app:testFdroidDebugUnitTest --tests
   "*FolioScreenshotTest*" -Proborazzi.test.record=true` (about 2 minutes once Robolectric's
   Android jar is cached). Gate unchanged: no new failures.
+- **FOL-42 · Done.** `FolioColorScheme` is the spec's zinc canvas (dark `#0E0F11`/`#17181B`/
+  `#1F2024`/`#2A2B30`, light `#FAFAF9`/`#FFFFFF`/`#F4F4F5`/`#E4E4E7`); every container role is
+  neutral, so the nav pill is grey with a green selected icon. Primary stays green for the main
+  action and the add button. Choices: light primary is `#166534` and light secondary text
+  `#66666E` (not `#71717A`), the closest values that pass `PaletteContrastTest`'s 4.5:1 on
+  every light surface; `#16A34A` is used for fills via `FolioColors`. Category colours are muted
+  at their single lookup (`CategoryMapping.colorFor`: saturation ≤ 0.34, even lightness), user-
+  picked colours untouched; uncategorised is quiet grey. Appearance already offers System,
+  Light and Dark. Renders: `home-today-*`, `more-*` (neutral, no green surfaces).
