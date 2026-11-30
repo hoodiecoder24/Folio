@@ -9,6 +9,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.androidx.baselineprofile)
     alias(libs.plugins.dependency.analysis)
+    alias(libs.plugins.roborazzi)
 }
 
 android {
@@ -176,6 +177,8 @@ android {
             // Allow JVM unit tests to exercise code that touches android.util.Log
             // and other Android framework stubs without Robolectric.
             isReturnDefaultValues = true
+            // Folio: Robolectric screenshot tests (FolioScreenshotTest) need the app's resources.
+            isIncludeAndroidResources = true
         }
     }
     lint {
@@ -369,6 +372,14 @@ dependencies {
     testImplementation(libs.androidx.sqlite.bundled.jvm)
     // Architecture guardrails (ArchitectureTest): parses app sources, test-only.
     testImplementation(libs.konsist)
+    // Folio: screenshot tests render Compose on the JVM (docs/design/screens).
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.ui.test.junit4)
+    testImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.work.testing)
     androidTestImplementation(libs.androidx.junit)

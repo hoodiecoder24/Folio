@@ -172,6 +172,58 @@ later for GitHub Pages settings and releases.
 
 ---
 
+## M3.5 · Design polish
+
+Spec: `docs/design/folio-design.md` (single source of truth). Every issue is checked against the
+Roborazzi renders in `docs/design/screens/` before it is marked Done.
+
+### FOL-40 · Design spec · `Claude` · P1 · Done
+- **Change:** `docs/design/folio-design.md`: colour, type, spacing, components, Sprig moods,
+  motion and words.
+
+### FOL-41 · Screenshot tests (Roborazzi) · `Claude` · P1 · Done
+- **Change:** Robolectric + Roborazzi in `app`; `FolioScreenshotTest` renders screens and every
+  Sprig mood, light and dark, into `docs/design/screens/`.
+- **Check:** `gradlew :app:testFdroidDebugUnitTest --tests "*FolioScreenshotTest*"
+  -Proborazzi.test.record=true` writes the PNGs.
+
+### FOL-42 · Neutral palette, green as a spice · `Claude` · P1 · Todo
+- **Change:** `FolioColorScheme` neutral (spec §2); green only on primary actions, selected tab,
+  income, Sprig, coins; muted category palette; Light/Dark/System in Appearance.
+- **Check:** `PaletteContrastTest` passes; renders show no green surfaces.
+
+### FOL-43 · Type, Rs setting and tabular numbers · `Claude` · P2 · Todo
+- **Change:** 28sp one-line titles, tabular figures for amounts, LKR shown as "Rs" with a
+  setting for Rs / LKR / local symbol.
+
+### FOL-44 · Sprig redrawn as a character with parts · `Claude` · P1 · Todo
+- **Change:** new `ui/components/sprig/` (body, eyes, lids, mouth, leaves, arms, tears, sweat,
+  crown, nightcap); every old mascot shape (including Budgets' blob) draws Sprig.
+- **Check:** `sprig-moods` render shows all moods.
+
+### FOL-45 · Sprig follows today's spending · `Claude` · P1 · Todo
+- **Change:** mood from today vs safe-to-spend (spec §6), lines, tap and long press, crown
+  after 3 days under, nightcap after 10 PM.
+
+### FOL-46 · Home layout · `Claude` · P1 · Todo
+- **Change:** greeting line; hero card with Sprig in a progress ring; donut with top 4 rows and
+  See all; last 3 transactions.
+
+### FOL-47 · Activity: search, filter sheet, sorting banner · `Claude` · P2 · Todo
+- **Change:** one search field + filter icon; compact Spent/In row; grey "?" for uncategorised;
+  "N need a category" banner.
+
+### FOL-48 · Cash animations · `Claude` · P2 · Todo
+- **Change:** wallet coin flip (expense), notes into wallet (income), coin rain (day under),
+  burst (goal/budget reached), haptic tick; once per event; static with animations off.
+
+### FOL-49 · Plain circle profile picture · `Claude` · P3 · Todo
+
+### FOL-50 · Review renders and M3.5 APK · `Claude` · P2 · Todo
+- **Change:** final pass on all renders; `Folio-M3.5.apk` to the Desktop.
+
+---
+
 ## M4 · Simpler app
 
 ### FOL-20 · Four tabs and one add button · `Claude` · P1 · Done
@@ -467,3 +519,10 @@ Dashboard → Apply for production after the 14 days, then release.
   palette colour passes `PaletteContrastTest` (4.5:1); over-budget amber goes through
   `readableOn`. `Folio-M5.apk` is on the Desktop. **M5 complete.**
 - **FOL-29b · Done** (Bilal, 2026-11-30). Pages builds from `folio` `/docs`; https://hoodiecoder24.github.io/Folio/privacy/ returns the policy (checked).
+- **FOL-40, FOL-41 · Done.** Design spec at `docs/design/folio-design.md`. Screenshot tests:
+  Robolectric 4.18.1 + Roborazzi 1.80.0; `FolioScreenshotTest` renders More and Sprig's moods in
+  light and dark (frozen clock, 411×891 dp xxhdpi) into `docs/design/screens/`. First renders
+  confirm the brief: green-tinted backgrounds and green headers, and a Sprig with no mouth,
+  arms or distinct moods. Record: `gradlew :app:testFdroidDebugUnitTest --tests
+  "*FolioScreenshotTest*" -Proborazzi.test.record=true` (about 2 minutes once Robolectric's
+  Android jar is cached). Gate unchanged: no new failures.
