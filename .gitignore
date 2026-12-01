@@ -118,3 +118,6 @@ iosApp/fastlane/report.xml
 
 # git worktrees (superpowers SDD)
 .worktrees/
+
+# Cloudflare Wrangler local state
+.wrangler/
