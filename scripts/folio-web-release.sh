@@ -16,7 +16,8 @@ command -v gh >/dev/null || { echo "Install the GitHub CLI: winget install GitHu
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first." >&2; exit 1; }
 
 version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts | head -1)
-tag="v$version"
+# folio- prefix: upstream PennyWise already has v<version> tags.
+tag="folio-v$version"
 gh release view "$tag" -R hoodiecoder24/Folio >/dev/null 2>&1 && { echo "$tag already exists." >&2; exit 1; }
 
 ./gradlew :app:assembleStandardRelease --no-parallel --max-workers=2 "-Dorg.gradle.jvmargs=-Xmx3g"
