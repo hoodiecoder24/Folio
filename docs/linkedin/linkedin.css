@@ -1,0 +1,93 @@
+/* LinkedIn slides on top of the website's site.css: dark theme, 1080 x 1350 each. */
+* { animation: none !important; transition: none !important; }
+html, body { margin: 0; background: var(--bg); }
+body { width: 1080px; overflow: hidden; }
+.slide {
+  position: relative; width: 1080px; height: 1350px; padding: 64px 80px 80px; overflow: hidden;
+  display: flex; flex-direction: column; background: var(--bg);
+  background-image: radial-gradient(900px 600px at 85% 105%, rgba(34, 197, 94, .07), transparent 70%);
+}
+.sprig { cursor: default; flex: none; }
+
+/* Same corner on every slide: logo left, count right */
+.li-top { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+.li-top .brand { font-size: 36px; gap: 14px; }
+.li-top .brand img { width: 50px; height: 50px; border-radius: 13px; }
+.li-n { font-size: 30px; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* One headline, one line */
+.li-h { font-size: 96px; font-weight: 780; letter-spacing: -.035em; line-height: 1.02; margin-top: 64px; }
+.li-xl { font-size: 118px; }
+.li-sub { font-size: 40px; color: var(--muted); margin-top: 24px; line-height: 1.3; }
+
+/* 1. Cover */
+.li-cover { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.li-cal { width: 560px; padding: 32px 34px 36px !important; border-radius: 34px !important; }
+.li-cal-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.li-cal-head b { font-size: 40px; }
+.li-cal-head span { font-size: 32px; }
+.li-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.li-cal-grid span { font-size: 30px; line-height: 60px; height: 60px; font-variant-numeric: tabular-nums; color: var(--muted); border-radius: 99px; }
+.li-cal-grid .dow { font-size: 26px; font-weight: 700; line-height: 40px; height: 40px; }
+.li-cal-grid .pay { background: var(--accent); color: var(--on-accent); font-weight: 800; }
+.li-cal-grid .gone { box-shadow: inset 0 0 0 4px var(--amber); color: var(--amber); font-weight: 800; }
+.li-confused { position: relative; padding-top: 120px; margin-right: -10px; }
+.li-q { position: absolute; font-weight: 800; color: var(--muted); }
+.li-q.q1 { font-size: 90px; left: 10px; top: 0; transform: rotate(-14deg); }
+.li-q.q2 { font-size: 120px; left: 110px; top: -36px; color: var(--accent); }
+.li-q.q3 { font-size: 76px; left: 200px; top: 30px; transform: rotate(16deg); }
+
+/* 2. Pile of texts */
+.li-pile { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0; margin-top: 30px; }
+.li-pile .sms-b { width: 720px; max-width: none; font-size: 32px; line-height: 1.35; padding: 22px 28px; border-radius: 30px 30px 30px 10px; margin: 20px 0 0; transform: translateX(var(--x)) rotate(var(--r)); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .7); }
+.li-pile .sms-b small { font-size: 28px; margin-bottom: 4px; }
+.li-peek { position: absolute; right: -10px; bottom: 10px; }
+
+/* 3. Built */
+.li-built { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; }
+.li-built-left { display: flex; flex-direction: column; align-items: flex-start; gap: 48px; padding-bottom: 20px; }
+.li-logo-big { width: 200px; height: 200px; border-radius: 48px; box-shadow: 0 30px 60px -30px rgba(34, 197, 94, .6); }
+.li-phone { width: 420px; border-radius: 60px; padding: 14px; margin-bottom: -170px; }
+.li-phone .screen { border-radius: 48px; }
+.li-phone::before { top: 26px; height: 24px; }
+
+/* 4. SMS to card */
+.li-flow { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 22px; }
+.li-zoom { zoom: 2.15; }
+.li-flow .sms-b { max-width: 400px; margin: 0; }
+.li-down { width: 54px; height: 108px; margin-left: 120px; }
+.li-card-row { display: flex; align-items: center; gap: 24px; }
+.li-card-row .rows { width: 330px; padding: 2px 0; }
+.li-card-row .sprig { width: 170px !important; height: 170px !important; }
+
+/* 5. Today */
+.li-today { flex: 1; position: relative; display: flex; justify-content: center; }
+.li-phone-lg { width: 500px; margin: 56px 0 0; }
+.li-side { position: absolute; right: -14px; top: 300px; }
+
+/* 6. Month: the donut card from the real Home screen */
+.li-month { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; margin-top: 40px; }
+.li-donut-crop { width: 700px; aspect-ratio: 1233 / 1430; overflow: hidden; border-radius: 40px; box-shadow: 0 0 0 2px var(--line); }
+.li-donut-crop img { width: 100%; display: block; margin-top: -95.3%; }
+.li-side2 { position: absolute; right: -40px; bottom: -20px; }
+
+/* 7. Moods */
+.li-moods { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); align-content: center; gap: 30px 0; }
+.li-moods figure { margin: 0; text-align: center; grid-column: span 2; }
+.li-moods figure:nth-child(4) { grid-column: 2 / span 2; }
+.li-moods .sprig { width: 250px; height: 250px; }
+.li-moods figcaption { font-size: 40px; font-weight: 700; margin-top: 4px; }
+
+/* 8. Close */
+.li-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 70px; }
+.li-three .card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 40px 18px !important; border-radius: 34px !important; }
+.li-three svg { width: 96px; height: 96px; color: var(--accent); }
+.li-three b { font-size: 40px; margin-top: 22px; }
+.li-three span { font-size: 30px; color: var(--muted); margin-top: 8px; line-height: 1.25; }
+.li-end { flex: 1; display: flex; align-items: center; gap: 70px; padding-left: 30px; }
+.li-coins { position: relative; display: block; }
+.li-coins i { position: absolute; display: block; }
+.li-coins .c { width: 50px; height: 50px; border-radius: 99px; background: #22C55E; box-shadow: inset 0 0 0 5px #15803D, inset 0 0 0 12px #22C55E, inset 0 0 0 16px #15803D; }
+.li-coins .n { width: 70px; height: 38px; border-radius: 6px; background: #4ADE80; box-shadow: inset 0 0 0 4px #15803D; transform: rotate(-18deg); }
+.li-chip { font-size: 32px !important; padding: 10px 24px !important; display: inline-block; margin: 0; }
+.li-link { font-size: 58px; font-weight: 780; letter-spacing: -.02em; margin-top: 22px; color: var(--pos); }

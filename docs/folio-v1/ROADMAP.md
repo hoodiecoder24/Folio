@@ -732,3 +732,13 @@ links are updated.
   in the PDF, and the build fails if any page's content is cut off. Choices: the photo is
   `site/bilal.webp` (there is no `bilal.jpg`); the phone status bar was dropped from the
   datasheet's hero because its clock was 6pt.
+- **FOL-62 · Done.** LinkedIn carousel: 8 PNGs at 1080 × 1350 in `docs/linkedin/` (01–08) and in
+  `Desktop/Folio LinkedIn`. Built from `docs/linkedin/slides.html` on the website's CSS, dark theme
+  and shared Sprig (`site/sprig.js`); rebuild with `node scripts/build-linkedin.mjs [copy-folder]`.
+  Logo top-left and "n / 8" top-right on every slide. Sprig per slide: thinking with question
+  marks (cover, beside a November calendar with payday on the 25th and a "?" on the 30th),
+  nervous (pile of bank texts), waving (So I built Folio), happy (SMS → card, and Today),
+  relaxed with a coin (the month's donut, cropped from the real Home render), five moods (Meet
+  Sprig), cheering with coins (Private. Free. Open source.). Demo data only: "Alex", made-up
+  shops and amounts, no account numbers. Reviewed as a set at phone size; fixed clipped text
+  in the SMS pile, Sprig cut off at the edge on slide 4 and hidden behind the phone on slide 5.

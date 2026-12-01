@@ -1,0 +1,145 @@
+<!doctype html>
+<!-- Folio LinkedIn carousel: 8 slides, 1080 x 1350, the website's dark theme.
+     Rendered one slide at a time (?n=1..8) by scripts/build-linkedin.mjs into 01.png .. 08.png.
+     Demo data only. Folio is a modified version of PennyWise AI by Sarim Ahmed, licensed under
+     AGPL v3. Modified by Bilal Maisoor, 2026. -->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>Folio LinkedIn slides</title>
+<link rel="stylesheet" href="../site/site.css">
+<link rel="stylesheet" href="linkedin.css">
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="slide" data-n="1">
+  <h1 class="li-h li-xl">Where did my salary go?</h1>
+  <p class="li-sub">Payday on the 25th. Gone by the 30th.</p>
+  <div class="li-cover">
+    <div class="card li-cal">
+      <div class="li-cal-head"><b>November</b><span class="muted">2026</span></div>
+      <div class="li-cal-grid" id="cal"></div>
+    </div>
+    <div class="li-confused">
+      <span class="li-q q1">?</span><span class="li-q q2">?</span><span class="li-q q3">?</span>
+      <span class="sprig" data-mood="thinking" style="width:250px;height:250px"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. The problem -->
+<section class="slide" data-n="2">
+  <h1 class="li-h">Bank statements are too late.</h1>
+  <p class="li-sub">A month of bank texts. No picture of your money.</p>
+  <div class="li-pile">
+    <p class="sms-b" style="--r:-4deg;--x:0px"><small>Your bank</small>LKR 1,250.00 debited at CAFE MOCHA.</p>
+    <p class="sms-b" style="--r:3deg;--x:70px"><small>Your bank</small>LKR 4,300.00 spent at SUPERMART.</p>
+    <p class="sms-b" style="--r:-2deg;--x:20px"><small>Your bank</small>LKR 2,990.00 to STREAMFLIX due 05-DEC.</p>
+    <p class="sms-b" style="--r:4deg;--x:90px"><small>Your bank</small>LKR 680.00 debited at CITY TAXI.</p>
+    <p class="sms-b" style="--r:-3deg;--x:30px"><small>Your bank</small>LKR 3,450.00 debited at PHARMACY.</p>
+    <span class="sprig li-peek" data-mood="nervous" style="width:210px;height:210px"></span>
+  </div>
+</section>
+
+<!-- 3. So I built Folio -->
+<section class="slide" data-n="3">
+  <h1 class="li-h li-xl">So I built Folio.</h1>
+  <p class="li-sub">A calm spending tracker that reads your bank SMS.</p>
+  <div class="li-built">
+    <div class="li-built-left">
+      <img class="li-logo-big" src="../site/favicon.svg" alt="">
+      <span class="sprig" data-mood="waving" style="width:230px;height:230px"></span>
+    </div>
+    <div class="phone li-phone"><div class="screen"><img src="../site/screens/home-today-dark.webp" alt=""></div></div>
+  </div>
+</section>
+
+<!-- 4. SMS to card -->
+<section class="slide" data-n="4">
+  <h1 class="li-h">Your bank SMS, sorted automatically.</h1>
+  <p class="li-sub">Shop, category and amount, the moment it arrives.</p>
+  <div class="li-flow">
+    <p class="sms-b li-zoom"><small>Your bank</small>LKR 1,250.00 debited at CAFE MOCHA on 01-DEC 12:41.</p>
+    <svg class="li-down" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 6V104M10 84l20 22 20-22" fill="none" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="li-card-row">
+      <div class="card rows li-zoom"><div class="rowx"><span class="av" style="color:var(--c2)">C</span><span class="t"><b>Cafe Mocha</b><span>Food &amp; Dining · 12:41</span></span><span class="a">−Rs 1,250</span></div></div>
+      <span class="sprig" data-mood="happy" style="width:200px;height:200px"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Today -->
+<section class="slide" data-n="5">
+  <h1 class="li-h">See what you spent today.</h1>
+  <p class="li-sub">And what's still safe to spend.</p>
+  <div class="li-today">
+    <div class="phone li-phone li-phone-lg"><div class="screen"><img src="../site/screens/home-today-dark.webp" alt=""></div></div>
+    <span class="sprig li-side" data-mood="happy" style="width:190px;height:190px"></span>
+  </div>
+</section>
+
+<!-- 6. The month -->
+<section class="slide" data-n="6">
+  <h1 class="li-h">Know where your month went.</h1>
+  <p class="li-sub">Every category, sorted for you.</p>
+  <div class="li-month">
+    <div class="li-donut-crop"><img src="../site/screens/home-today-dark.webp" alt=""></div>
+    <span class="sprig li-side2" data-mood="relaxed" style="width:190px;height:190px"></span>
+  </div>
+</section>
+
+<!-- 7. Meet Sprig -->
+<section class="slide" data-n="7">
+  <h1 class="li-h li-xl">Meet Sprig.</h1>
+  <p class="li-sub">It reacts to your day. Kindly, never in red.</p>
+  <div class="li-moods">
+    <figure><span class="sprig" data-mood="calm"></span><figcaption>Calm</figcaption></figure>
+    <figure><span class="sprig" data-mood="happy"></span><figcaption>Happy</figcaption></figure>
+    <figure><span class="sprig" data-mood="nervous"></span><figcaption>Nervous</figcaption></figure>
+    <figure><span class="sprig" data-mood="sad"></span><figcaption>Sad</figcaption></figure>
+    <figure><span class="sprig" data-mood="celebrating"></span><figcaption>Cheering</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8. Close -->
+<section class="slide" data-n="8">
+  <h1 class="li-h">Private. Free. Open source.</h1>
+  <div class="li-three">
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg><b>Private</b><span>Stays on your phone</span></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v8.5H4V12M2.5 7.5h19V12h-19zM12 20.5v-13M12 7.5S10.5 3 8 3.5 6.5 7.5 12 7.5zm0 0s1.5-4.5 4-4 1.5 4-4 4z"/></svg><b>Free</b><span>Every feature, no ads</span></div>
+    <div class="card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></svg><b>Open source</b><span>Anyone can check it</span></div>
+  </div>
+  <div class="li-end">
+    <span class="li-coins"><span class="sprig" data-mood="celebrating" style="width:230px;height:230px"></span><i class="c" style="left:-20px;top:40px"></i><i class="c" style="left:220px;top:10px"></i><i class="n" style="left:236px;top:120px"></i><i class="n" style="left:50px;top:-24px"></i><i class="c" style="left:-34px;top:150px"></i></span>
+    <div>
+      <p class="chip li-chip">Android only for now</p>
+      <p class="li-link">Link in the comments</p>
+    </div>
+  </div>
+</section>
+
+<script src="../site/sprig.js"></script>
+<script>
+  // One slide per render (?n=1..8); every slide gets the logo and "n/8".
+  var n = +new URLSearchParams(location.search).get("n") || 0;
+  var slides = document.querySelectorAll(".slide");
+  slides.forEach(function (s) {
+    s.insertAdjacentHTML("afterbegin", '<header class="li-top"><span class="brand"><img src="../site/favicon.svg" alt="">Folio</span><span class="li-n">' + s.dataset.n + " / " + slides.length + "</span></header>");
+    if (n && +s.dataset.n !== n) s.remove();
+  });
+  // November 2026 starts on a Sunday; payday the 25th, the question mark on the 30th.
+  var cal = document.getElementById("cal");
+  if (cal) {
+    var h = ["M", "T", "W", "T", "F", "S", "S"].map(function (d) { return '<span class="dow">' + d + "</span>"; }).join("");
+    for (var i = 0; i < 6; i++) h += "<span></span>";
+    for (var d = 1; d <= 30; d++) h += '<span class="' + (d === 25 ? "pay" : d === 30 ? "gone" : "") + '">' + (d === 30 ? "?" : d) + "</span>";
+    cal.innerHTML = h;
+  }
+  document.querySelectorAll(".sprig").forEach(function (el) {
+    el.innerHTML = FolioSprig.svg();
+    FolioSprig.setMood(el, el.dataset.mood || "calm");
+  });
+</script>
+</body>
+</html>
