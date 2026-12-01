@@ -262,7 +262,7 @@ Roborazzi renders in `docs/design/screens/` before it is marked Done.
   `local.properties` or env (`FOLIO_KEYSTORE`, …); nothing in git; `.gitignore` covers
   `*.jks`, `*.keystore`.
 
-### FOL-27 · Generate and back up the upload keystore · `Bilal` · P1 · Todo
+### FOL-27 · Generate and back up the upload keystore · `Bilal` · P1 · Done
 Steps are written in `docs/play-store/keystore.md` (created with FOL-26).
 
 ### FOL-28 · Release AAB builds and installs · `Claude` · P2 · Done
@@ -362,7 +362,7 @@ live here.
 - **Change:** WebP screens, lazy images, no web fonts, reduced-motion respected.
 - **Check:** Lighthouse mobile 90+ (performance, accessibility, best practices, SEO).
 
-### FOL-57 · Make the upload key and publish the first APK · `Bilal` · P1 · Todo
+### FOL-57 · Make the upload key and publish the first APK · `Bilal` · P1 · Done
 Blocked on FOL-27 (the upload keystore does not exist yet), so there is no public download yet
 and no debug build was published in its place.
 
@@ -742,3 +742,11 @@ links are updated.
   Sprig), cheering with coins (Private. Free. Open source.). Demo data only: "Alex", made-up
   shops and amounts, no account numbers. Reviewed as a set at phone size; fixed clipped text
   in the SMS pile, Sprig cut off at the edge on slide 4 and hidden behind the phone on slide 5.
+- **FOL-27, FOL-57 · Done** (Claude, at Bilal's request so the download works now). Upload keystore
+  `E:\dev\keysolio-upload.jks` (RSA 4096, alias `folio-upload`, random 32-character password in
+  `E:\dev\keysolio-upload-PASSWORD.txt` and `local.properties`; none of it in git). **Bilal:** move
+  the password into a password manager, back up the .jks, delete the text file. Signed universal
+  release APK (64.2 MB, apksigner verified) published as GitHub release `folio-v2.27.0` (upstream
+  already owns `v2.27.0`, so public builds use a `folio-` prefix; the script and site handle it).
+  Checked: `releases/latest/download/Folio.apk` returns the APK as an attachment with the right
+  content type and the same SHA-256; the live site shows "Version 2.27.0 · 64.2 MB" and the checksum.
