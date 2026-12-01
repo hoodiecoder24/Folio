@@ -239,13 +239,21 @@ input[type="range"] { width: 100%; margin-top: 24px; accent-color: var(--accent)
 .privacy-list li::before { content: ""; width: 22px; height: 22px; flex: none; margin-top: 2px; border-radius: 99px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat; }
 :root[data-theme="dark"] .privacy-list li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052E16' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E"); }
 
-/* Story */
-.story { max-width: 760px; }
-.story > p { font-size: 1.125rem; color: var(--muted); margin-top: 16px; }
-.story > p a { color: var(--text); }
-.maker { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+/* Story: Bilal's photo with Sprig in matching glasses */
+.story p.reveal { font-size: 1.125rem; color: var(--muted); margin-top: 16px; }
+.story p.credit { font-size: .9rem; }
+.story p a { color: var(--text); }
+.story h2 { margin-top: 8px; }
+.maker { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
 .maker b { display: block; }
-.maker .av { background: var(--card); }
+.maker-stage { position: relative; width: 100%; max-width: 420px; aspect-ratio: 720 / 814; margin: 16px auto 0; }
+.maker-card { position: absolute; inset: auto 0 0; height: 70%; border-radius: 32px; background: var(--raised); }
+:root[data-theme="dark"] .maker-card { background: #1F2024; }
+.maker-photo { position: absolute; left: 4%; bottom: 0; width: 92%; height: auto; border-radius: 0 0 28px 28px; cursor: pointer; }
+.maker-sprig { position: absolute; right: 0; bottom: -3%; width: 27%; aspect-ratio: 1; z-index: 2; }
+.maker-sprig svg { transform: rotate(-9deg); }
+.maker-say { position: absolute; right: 2%; bottom: 27%; margin: 0; z-index: 3; white-space: nowrap; border-radius: 16px 16px 4px 16px; transform-origin: 100% 100%; }
+@media (min-width: 880px) { .maker-sprig { right: -8%; } .maker-say { right: -6%; } }
 
 /* Download section and install guide */
 .get { text-align: center; }
@@ -298,12 +306,12 @@ footer { padding: 56px 0 40px; border-top: 1px solid var(--line); }
 .s-cheek { opacity: var(--cheeks); transition: opacity .4s; }
 .s-squash { transform-origin: 50px 92px; }
 .s-lift { transition: transform .4s var(--spring); }
-.sprig .m, .sprig .s-tears, .sprig .s-tears2, .sprig .s-sweat, .sprig .s-coin, .sprig .s-crown, .sprig .s-cap { display: none; }
+.sprig .m, .sprig .s-tears, .sprig .s-tears2, .sprig .s-sweat, .sprig .s-coin, .sprig .s-crown, .sprig .s-cap, .sprig .s-glasses { display: none; }
 .sprig[data-mouth="smile"] .m-smile, .sprig[data-mouth="big"] .m-big, .sprig[data-mouth="flat"] .m-flat,
 .sprig[data-mouth="wobbly"] .m-wobbly, .sprig[data-mouth="frown"] .m-frown, .sprig[data-mouth="open"] .m-open,
 .sprig[data-mouth="sleepy"] .m-sleepy { display: inline; }
 .sprig[data-tears="1"] .s-tears, .sprig[data-tears="2"] .s-tears, .sprig[data-tears="2"] .s-tears2,
-.sprig[data-sweat] .s-sweat, .sprig[data-coin] .s-coin, .sprig[data-acc="crown"] .s-crown, .sprig[data-acc="cap"] .s-cap { display: inline; }
+.sprig[data-sweat] .s-sweat, .sprig[data-coin] .s-coin, .sprig[data-acc="crown"] .s-crown, .sprig[data-acc="cap"] .s-cap, .sprig[data-acc="glasses"] .s-glasses { display: inline; }
 .sprig.blink { --lid: 1 !important; }
 .sprig[data-mood="sleepy"] .s-lash { opacity: 1; }
 
@@ -324,6 +332,7 @@ footer { padding: 56px 0 40px; border-top: 1px solid var(--line); }
   .sprig[data-mood="thinking"] .s-lift { animation: bob 3s ease-in-out infinite; }
   .sprig.giggle .s-squash { animation: giggle .5s var(--spring); }
   .sprig.stretch .s-squash { animation: stretch .9s ease-in-out; }
+  .sprig.push .s-glasses { animation: push .6s var(--spring); }
 }
 .s-wave { transform-origin: 50px 68px; }
 @keyframes bob { 50% { transform: translateY(-.6px); } }
@@ -336,6 +345,7 @@ footer { padding: 56px 0 40px; border-top: 1px solid var(--line); }
 @keyframes tear { from { transform: translateY(0); opacity: 1; } 85% { opacity: 1; } to { transform: translateY(14px); opacity: 0; } }
 @keyframes breathe { 50% { transform: scale(1.02, .98); } }
 @keyframes giggle { 30% { transform: translateY(-8px) scale(.94, 1.06); } 60% { transform: scale(1.06, .94); } }
+@keyframes push { 35% { transform: translateY(-3px); } 60% { transform: translateY(.5px); } }
 @keyframes stretch { 45% { transform: scale(.94, 1.08); } }
 
 /* Reveal on scroll */

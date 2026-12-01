@@ -695,3 +695,10 @@ and no debug build was published in its place.
   problem (bank texts never answer "how am I doing today?"), the approach (no typing, no account,
   on the phone, kind), and the PennyWise AI credit. Written from what's in the repo; Bilal to
   replace it with their own words if the real reason differs.
+- **FOL-58 · Revised.** The story is now Bilal's own, in first person, right under the hero (and a
+  "Made by Bilal" chip in the hero): couldn't track expenses, didn't know where the salary went,
+  had to request bank statements; built Folio for himself, free for everyone. Bilal's photo
+  (`docs/site/bilal.webp`, 56 KB) had its background removed (rembg isnet), JPEG noise cleaned,
+  sharpened and edge-defringed for dark pages; metadata stripped. Sprig sits on the desk beside
+  it in matching glasses, tilted to look up at Bilal, pushes its glasses up now and then, and
+  has lines on tap ("Bilal made me!", "We match. Same glasses.").

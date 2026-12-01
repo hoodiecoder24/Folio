@@ -65,6 +65,10 @@
         '<g class="s-tears2" stroke="var(--water)" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round"><path d="M37 64V78"/><path d="M63 64V78"/></g>' +
         '<path class="s-tears" d="' + drop(34, 66, 2.6) + '" fill="var(--water)"/>' +
         '<path class="s-sweat" d="' + drop(80, 44, 3.2) + '" fill="var(--water)"/>' +
+        '<g class="s-glasses" fill="none" stroke="var(--ink)" stroke-linecap="round">' +
+          '<rect x="31" y="50" width="16" height="14" rx="3.5" fill="#fff" fill-opacity=".12" stroke-width="2.2"/>' +
+          '<rect x="53" y="50" width="16" height="14" rx="3.5" fill="#fff" fill-opacity=".12" stroke-width="2.2"/>' +
+          '<path d="M47 55.5Q50 53.5 53 55.5M31 55L22.5 52.5M69 55L77.5 52.5" stroke-width="2"/></g>' +
       '</g>' +
       '<g class="s-crown"><path d="M40 36L42 26 46 31 50 23 54 31 58 26 60 36Z" fill="var(--gold)"/><circle cx="50" cy="31" r="1.3" fill="var(--gold-edge)"/></g>' +
       '<g class="s-cap"><path d="M23 46C24 24 46 14 66 20C80 24 90 34 92 46Q86 40 78 40L77 46Z" fill="#7C9CBF"/><rect x="21" y="42" width="58" height="7" rx="3.5" fill="#E4E4E7"/><circle cx="92" cy="47" r="4.5" fill="#E4E4E7"/></g>' +
@@ -92,7 +96,7 @@
     s.setProperty("--ll", (p.ll || 0) + "deg"); s.setProperty("--lr", (p.lr || 0) + "deg");
     s.setProperty("--al", (p.al == null ? 15 : p.al) + "deg"); s.setProperty("--ar", (p.ar == null ? 15 : p.ar) + "deg");
     s.setProperty("--lid", p.lid || 0); s.setProperty("--cheeks", p.ch || 0.85);
-    el._look = [p.lx || 0, p.ly || 0];
+    el._look = el.dataset.look ? el.dataset.look.split(",").map(Number) : [p.lx || 0, p.ly || 0];
     if (!el._tracking) { s.setProperty("--lx", el._look[0]); s.setProperty("--ly", el._look[1]); }
     p.tears ? el.dataset.tears = p.tears : delete el.dataset.tears;
     p.sweat ? el.dataset.sweat = "" : delete el.dataset.sweat;
@@ -119,7 +123,7 @@
   var pending = null, idle;
   function look(x, y) {
     sprigs.forEach(function (el) {
-      if (el.dataset.mood === "sleepy") return;
+      if (el.dataset.mood === "sleepy" || el.dataset.look) return;
       var r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) return;
       var dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height * 0.58);
@@ -158,6 +162,23 @@
   // Morning visitors get the stretch, like the app before 9 AM.
   var hero = doc.querySelector(".hero .sprig");
   if (!still && new Date().getHours() < 9) { hero.classList.add("stretch"); heroSay.textContent = "Good morning."; }
+
+  /* ---------- Story: Sprig and Bilal ---------- */
+  var ms = doc.getElementById("maker-sprig"), mSay = doc.getElementById("maker-say");
+  if (ms) {
+    var M_LINES = ["Bilal made me!", "We match. Same glasses.", "Bilal knows where the salary goes now.", "No more bank statements!", "Free for you too!"], mi = 0;
+    var push = function () { ms.classList.remove("push"); void ms.offsetWidth; ms.classList.add("push"); };
+    var talk = function () {
+      mi = (mi + 1) % M_LINES.length;
+      mSay.textContent = M_LINES[mi];
+      mSay.classList.remove("pop"); void mSay.offsetWidth; mSay.classList.add("pop");
+      setMood(ms, "happy"); push();
+      clearTimeout(ms._calm); ms._calm = setTimeout(function () { setMood(ms, "calm"); }, 1600);
+    };
+    ms.addEventListener("click", talk);
+    doc.querySelector(".maker-photo").addEventListener("click", talk);
+    if (!still) (function next() { setTimeout(function () { push(); next(); }, 3500 + Math.random() * 3000); })();
+  }
 
   /* ---------- Reveal on scroll, section moods, count-ups ---------- */
   function countUp(el) {
