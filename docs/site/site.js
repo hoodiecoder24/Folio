@@ -201,7 +201,7 @@
       var sha = (asset.digest || "").replace(/^sha256:/, "");
       if (!sha) { var m = /SHA-256[:\s`]*([a-f0-9]{64})/i.exec(rel.body || ""); sha = m ? m[1] : ""; }
       blocks.forEach(function (b) {
-        b.querySelector("[data-dl-meta]").textContent = rel.tag_name.replace(/^v/, "Version ") + " · " + mb(asset.size) + " · Android 8 or newer";
+        b.querySelector("[data-dl-meta]").textContent = rel.tag_name.replace(/^(folio-)?v/, "Version ") + " · " + mb(asset.size) + " · Android 8 or newer";
         if (sha) { b.querySelector("[data-sha]").hidden = false; b.querySelector("[data-sha-val]").textContent = sha; }
       });
     })
