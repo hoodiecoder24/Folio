@@ -324,6 +324,61 @@ Dashboard → Apply for production after the 14 days, then release.
 
 ---
 
+## M7 · Website
+
+A one-page site at https://hoodiecoder24.github.io/Folio/ (GitHub Pages, `folio` `/docs`), plain
+HTML/CSS/JS, following `docs/design/folio-design.md`. Linear was still not connected, so these
+live here.
+
+### FOL-51 · Site shell: theme, logo, favicon, privacy kept · `Claude` · P1 · Done
+- **Change:** `docs/index.html`, `docs/site/*`. Neutral base, green accent, light/dark from the
+  system with a small toggle, Sprig-tile logo and favicon. `docs/privacy/` untouched.
+- **Check:** page and `/privacy/` both load from a local server; no console errors.
+
+### FOL-52 · Sprig in SVG, built from parts · `Claude` · P1 · Done
+- **Change:** Sprig ported from `Sprig.kt` with the same shapes (body, leaves, arms, eyes,
+  lids, mouths, tears, sweat, crown); blinks, looks toward the pointer or finger, moods per
+  section (thinking, happy, cheering).
+- **Check:** every mood renders next to the app's `sprig-moods` render.
+
+### FOL-53 · Sections and real app screens · `Claude` · P1 · Done
+- **Change:** hero, problem, solution, try-Sprig demo, screens in a phone frame (light/dark swap
+  with the site), features, privacy numbers, install guide, FAQ, footer with the AGPL line.
+- **Check:** reads well at 360 px and on a desktop, both themes.
+
+### FOL-54 · Download: release info, QR on computers, coin moment · `Claude` · P1 · Done
+- **Change:** button to `releases/latest/download/Folio.apk`; version, size and SHA-256 read from
+  the GitHub release; QR code to the site on computers; on download, green coins, Sprig cheers,
+  then a smooth scroll to the install guide. Before the first release the button says so
+  instead of linking to a missing file.
+- **Check:** works with and without a release; reduced-motion shows no motion.
+
+### FOL-55 · Release script for the public APK · `Claude` · P2 · Done
+- **Change:** `scripts/folio-web-release.sh` builds the signed standard release APK, names it
+  `Folio.apk`, prints its SHA-256 and creates the GitHub release with `gh`.
+- **Check:** refuses to run without the upload keystore.
+
+### FOL-56 · Speed and accessibility pass · `Claude` · P2 · Done
+- **Change:** WebP screens, lazy images, no web fonts, reduced-motion respected.
+- **Check:** Lighthouse mobile 90+ (performance, accessibility, best practices, SEO).
+
+### FOL-57 · Make the upload key and publish the first APK · `Bilal` · P1 · Todo
+Blocked on FOL-27 (the upload keystore does not exist yet), so there is no public download yet
+and no debug build was published in its place.
+
+1. Do FOL-27 (`docs/play-store/keystore.md`) and back the key up. **Every future update must be
+   signed with this same key**: Android refuses to install an update signed with a different
+   key, so if it is lost, everyone who installed from the website has to uninstall (and lose
+   their data) to get the next version.
+2. When you set up the app in Play Console, choose **Use my own key** for Play App Signing and
+   give it this same key (Play Console shows the steps). Otherwise Play signs with a key of its
+   own, and a phone with the website APK can't update from Play without uninstalling first.
+3. Install the GitHub CLI and sign in: `winget install GitHub.cli`, then `gh auth login`.
+4. From Git Bash in the repo: `./scripts/folio-web-release.sh`. The site picks up the version,
+   size and checksum by itself.
+
+---
+
 ## Log
 
 - **FOL-1 · Done.** Added `origin`, pushed `folio`; GitHub made it the default branch
@@ -610,3 +665,29 @@ Dashboard → Apply for production after the 14 days, then release.
   caught upstream's budget card still tinting cards with the budget colour (navy), a blue meter
   and pink-red "over": now a neutral card, grey meter, amber from 70% and when over, green "On
   track". `Folio-M3.5.apk` rebuilt on the Desktop. **M3.5 fully complete.**
+
+- **Website (M7) · FOL-51 to FOL-56 · Done.** One page at `docs/index.html` with `docs/site/`
+  (CSS, JS, favicon, QR, WebP screens), served by the existing Pages setup; `/privacy/` is
+  untouched and still loads. Plain HTML/CSS/JS, no fonts or libraries, about 70 KB before
+  images. Light/dark follow the system with a toggle (saved per browser); app screens swap with
+  the theme. Sprig is an SVG built from the same parts and numbers as `Sprig.kt` (checked mood by
+  mood against `sprig-moods-*`): blinks, looks toward the pointer or finger, giggles on tap,
+  thinks in the problem section, is happy in the solution, cheers on download, and stretches
+  for morning visitors. "Sprig follows your day" is a slider demo using the app's mood rule and
+  lines, with the ring going amber at 90%. Download: version, size and SHA-256 come from the
+  GitHub release (the list API, so no 404 in the console before the first release); before a
+  release exists the button says "Coming soon" and links to the repo rather than a missing file.
+  Computers see a QR code to this page; iPhones get a short "Android only" note. Clicking
+  download bursts green coins and notes from the button, Sprig cheers, then the page scrolls
+  to the install guide (all instant with reduced motion). Choices: the partial renders
+  (`home-over`, `budgets`) are shown as cropped cards, not in a phone frame, because they're
+  mostly empty below; Activity's render was too sparse to use. Checked with headless Chrome at
+  412 px and 1366 px in both themes, a scripted click (coins, cheer, scroll; no console errors,
+  no sideways scroll), and Lighthouse mobile on a local server: performance 99, accessibility
+  100, best practices 96 (the 404 it flagged is now gone), SEO 100.
+- **FOL-55 · Done.** `scripts/folio-web-release.sh` builds the signed universal standard release
+  APK, names it `Folio.apk`, tags `v<versionName>`, and creates the GitHub release with the
+  SHA-256 in the notes. It refuses without the upload keystore, without `gh`, with a dirty
+  tree, or if the tag exists. Checked: it stops at the keystore check today.
+- **FOL-57 · Bilal.** No public download yet: the upload keystore doesn't exist (FOL-27) and
+  `gh` isn't installed, and a debug build was deliberately not published in its place.
