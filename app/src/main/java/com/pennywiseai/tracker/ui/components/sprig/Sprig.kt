@@ -134,10 +134,28 @@ fun Sprig(
     size: Dp,
     modifier: Modifier = Modifier,
     accessory: SprigAccessory? = null,
+    /** Plays one stretch (arms up, a long body) when it first shows; for mornings. */
+    stretch: Boolean = false,
 ) {
     val rest = mood.restPose(accessory)
     val colors = sprigColors()
-    val pose = if (rememberAnimationsEnabled()) animatedPose(mood, rest) else rest
+    val animate = rememberAnimationsEnabled()
+    val stretching = androidx.compose.runtime.remember { androidx.compose.animation.core.Animatable(0f) }
+    androidx.compose.runtime.LaunchedEffect(stretch, animate) {
+        if (stretch && animate) {
+            stretching.animateTo(1f, tween(STRETCH_MS / 2))
+            stretching.animateTo(0f, tween(STRETCH_MS / 2))
+        }
+    }
+    val base = if (animate) animatedPose(mood, rest) else rest
+    val s = stretching.value
+    val pose = if (s == 0f) base else base.copy(
+        armLeft = base.armLeft + (160f - base.armLeft) * s,
+        armRight = base.armRight + (160f - base.armRight) * s,
+        squash = base.squash + 0.08f * s,
+        blink = maxOf(base.blink, 0.8f * s),
+        mouth = if (s > 0.3f) Mouth.Open else base.mouth,
+    )
     Canvas(modifier.size(size).clearAndSetSemantics {}) {
         scale(this.size.minDimension / BOX, pivot = Offset.Zero) { drawSprig(pose, colors) }
     }
@@ -199,6 +217,7 @@ private fun blinkAt(t: Float, width: Float): Float {
 
 private const val BOX = 100f
 private const val LOOP_MS = 2600
+private const val STRETCH_MS = 900
 
 /** Draws Sprig into a 100×100 box. Also used by the home-screen widget's still image. */
 internal fun DrawScope.drawSprig(pose: SprigPose, c: SprigColors) {

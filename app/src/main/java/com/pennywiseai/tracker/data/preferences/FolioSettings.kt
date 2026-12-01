@@ -20,6 +20,34 @@ object FolioSettings {
     private const val FILE = "folio_settings"
     private const val SHOW_ADVANCED = "show_advanced_features"
     private const val LKR_MARKER = "lkr_marker"
+    private const val UNDER_LAST_DAY = "under_last_day"
+    private const val UNDER_STREAK = "under_streak"
+
+    /**
+     * Records [day] as finished under today's amount and returns the streak of such days in a
+     * row (design spec §6: 3+ earns Sprig a crown). Recording the same day twice changes nothing.
+     */
+    fun recordUnderDay(context: Context, day: java.time.LocalDate): Int {
+        val p = prefs(context)
+        val last = p.getString(UNDER_LAST_DAY, null)?.let(java.time.LocalDate::parse)
+        val streak = nextUnderStreak(last, p.getInt(UNDER_STREAK, 0), day)
+        p.edit().putString(UNDER_LAST_DAY, day.toString()).putInt(UNDER_STREAK, streak).apply()
+        return streak
+    }
+
+    /** The current streak, or 0 once a day was missed (the last under day is before yesterday). */
+    fun underStreak(context: Context, today: java.time.LocalDate): Int {
+        val p = prefs(context)
+        val last = p.getString(UNDER_LAST_DAY, null)?.let(java.time.LocalDate::parse) ?: return 0
+        return if (last >= today.minusDays(1)) p.getInt(UNDER_STREAK, 0) else 0
+    }
+
+    /** Pure streak rule, tested: same day keeps it, the next day adds one, a gap restarts at 1. */
+    internal fun nextUnderStreak(last: java.time.LocalDate?, streak: Int, day: java.time.LocalDate): Int = when {
+        last == day -> streak.coerceAtLeast(1)
+        last == day.minusDays(1) -> streak + 1
+        else -> 1
+    }
 
     /** How Sri Lankan rupees are written: "Rs" (default), "LKR" or "රු". */
     val lkrMarkers = listOf("Rs", "LKR", "රු")

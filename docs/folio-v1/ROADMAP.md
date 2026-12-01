@@ -602,3 +602,11 @@ Dashboard → Apply for production after the 14 days, then release.
   Surface so text gets the theme colour like the app. Not rendered: Budgets (its card needs a
   full `BudgetGroupSpending` from the database; Sprig and the amber/neutral colours there are
   covered by the shared components). `Folio-M3.5.apk` is on the Desktop. **M3.5 complete.**
+- **M3.5 leftovers · Done.** Crown: a Folio-only streak (`FolioSettings.recordUnderDay`, tested in
+  `UnderStreakTest`) counts days in a row that finished under; Sprig wears the crown on Home at
+  3+. Morning stretch: before 9 AM, the first Home of the app open, Sprig raises its arms and
+  stretches once (900 ms; none with animations off). Coin rain: the day-under shower now plays
+  inside the ring, behind Sprig, instead of over the whole card. Budgets render added, and it
+  caught upstream's budget card still tinting cards with the budget colour (navy), a blue meter
+  and pink-red "over": now a neutral card, grey meter, amber from 70% and when over, green "On
+  track". `Folio-M3.5.apk` rebuilt on the Desktop. **M3.5 fully complete.**

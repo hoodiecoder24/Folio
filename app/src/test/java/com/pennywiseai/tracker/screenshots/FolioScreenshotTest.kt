@@ -156,6 +156,37 @@ class FolioScreenshotTest(private val dark: Boolean) {
         }
     }
 
+    /** Budgets: one on track, one over (calm amber, never red). */
+    @Test
+    fun budgets() = shot("budgets") {
+        fun spending(name: String, limit: String, actual: String, pct: Float) =
+            com.pennywiseai.tracker.data.repository.BudgetGroupSpending(
+                group = com.pennywiseai.tracker.data.database.entity.BudgetWithCategories(
+                    com.pennywiseai.tracker.data.database.entity.BudgetEntity(
+                        name = name,
+                        limitAmount = BigDecimal(limit),
+                        periodType = com.pennywiseai.tracker.data.database.entity.BudgetPeriodType.MONTHLY,
+                        startDate = java.time.LocalDate.of(2026, 11, 1),
+                        endDate = java.time.LocalDate.of(2026, 11, 30),
+                    ),
+                    emptyList(),
+                ),
+                categorySpending = emptyList(),
+                totalBudget = BigDecimal(limit),
+                totalActual = BigDecimal(actual),
+                remaining = BigDecimal(limit) - BigDecimal(actual),
+                percentageUsed = pct,
+                dailyAllowance = BigDecimal("2100"),
+                daysRemaining = 12,
+                daysElapsed = 18,
+            )
+        Column(Modifier.padding(16.dp)) {
+            com.pennywiseai.tracker.ui.components.cards.BudgetCard(spending("Monthly spending", "80000", "54350", 68f), "LKR")
+            Spacer(Modifier.height(12.dp))
+            com.pennywiseai.tracker.ui.components.cards.BudgetCard(spending("Eating out", "12000", "13400", 112f), "LKR")
+        }
+    }
+
     @Test
     fun more() = shot("more") { MoreScreen(onNavigate = {}, onOpenInsights = {}, onOpenAssistant = {}) }
 

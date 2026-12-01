@@ -443,11 +443,16 @@ fun HomeScreen(
                     val perDay = safeToSpend?.primary?.takeIf { showSafeToSpend && it.currency == currency }?.perDay
                     // A gentle burst, once a day, when the evening finds the user still under.
                     var cheer by remember { mutableStateOf(false) }
+                    val heroContext = androidx.compose.ui.platform.LocalContext.current
+                    var underStreak by remember {
+                        mutableStateOf(com.pennywiseai.tracker.data.preferences.FolioSettings.underStreak(heroContext, java.time.LocalDate.now()))
+                    }
                     val under = perDay != null && spent <= perDay
                     LaunchedEffect(under) {
                         if (under && java.time.LocalTime.now().hour >= UNDER_TODAY_CHEER_HOUR &&
                             viewModel.claimUnderTodayCheer(java.time.LocalDate.now())
                         ) {
+                            underStreak = com.pennywiseai.tracker.data.preferences.FolioSettings.recordUnderDay(heroContext, java.time.LocalDate.now())
                             cheer = true
                         }
                     }
@@ -460,11 +465,9 @@ fun HomeScreen(
                             modifier = Modifier.padding(horizontal = Dimensions.Padding.content),
                             cashTrigger = cashTrigger,
                             cashIncome = cashIncome,
-                        )
-                        com.pennywiseai.tracker.ui.components.celebration.Celebration(
-                            play = cheer,
-                            onFinished = { cheer = false },
-                            modifier = Modifier.matchParentSize(),
+                            crown = underStreak >= 3,
+                            coinRain = cheer,
+                            onCoinRainDone = { cheer = false },
                         )
                     }
                 }

@@ -32,6 +32,7 @@ import com.pennywiseai.tracker.ui.components.toColorOr
 import com.pennywiseai.tracker.ui.theme.Dimensions
 import com.pennywiseai.tracker.ui.theme.PennyWiseText
 import com.pennywiseai.tracker.ui.theme.Spacing
+import com.pennywiseai.tracker.ui.theme.overBudget
 import com.pennywiseai.tracker.ui.theme.readableOn
 import com.pennywiseai.tracker.ui.theme.success
 import com.pennywiseai.tracker.ui.theme.warning
@@ -52,7 +53,8 @@ fun BudgetCard(
     GroupedRow(
         position = ListItemPosition.Single,
         modifier = modifier,
-        containerColor = color.copy(alpha = 0.10f).compositeOver(MaterialTheme.colorScheme.surfaceContainerLow),
+        // Folio: a neutral card; the budget's colour doesn't tint it (design spec §2).
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         onClick = onClick
     ) {
         BudgetStatusContent(groupSpending, currency)
@@ -77,8 +79,8 @@ internal fun BudgetStatusContent(
     val color = budget.color.toColorOr(scheme.primary)
     val statusColor = when {
         !tracksSpending -> scheme.success
-        isOver || spending.percentageUsed >= 90f -> scheme.error
-        spending.percentageUsed >= 70f -> scheme.warning
+        // Folio: close to or over is calm amber, never red (design spec §2).
+        isOver || spending.percentageUsed >= 70f -> scheme.overBudget
         else -> scheme.success
     }
     val actual = CurrencyFormatter.formatCurrency(spending.totalActual, currency)
@@ -113,7 +115,7 @@ internal fun BudgetStatusContent(
     }
     val amountColor = when {
         hero -> scheme.onPrimaryContainer
-        tracksSpending && isOver && !AmountPrivacy.hidden -> scheme.error
+        tracksSpending && isOver && !AmountPrivacy.hidden -> scheme.overBudget
         else -> scheme.onSurface
     }
 
@@ -162,7 +164,8 @@ internal fun BudgetStatusContent(
                 color = when {
                     hero -> scheme.onPrimaryContainer
                     tracksSpending && (isOver || spending.percentageUsed >= 70f) -> statusColor
-                    else -> color
+                    // Folio: a neutral meter until it's close; colour means something.
+                    else -> scheme.onSurfaceVariant
                 },
                 trackColor = scheme.surfaceContainerHighest,
                 dense = dense || compact

@@ -86,6 +86,10 @@ internal fun SprigMood.line(): Int = when (this) {
 }
 
 private const val SLEEPY_HOUR = 22
+private const val MORNING_HOUR = 9
+
+/** Once per app open (design spec §7). */
+private var morningStretchPlayed = false
 private const val RING_STROKE_DP = 4f
 
 private val TAP_LINES = listOf(
@@ -110,6 +114,9 @@ internal fun TodayHero(
     /** Bumped on each live save; [cashIncome] says which way the money went. */
     cashTrigger: Int = 0,
     cashIncome: Boolean = false,
+    /** A day finished under: coins rain gently behind Sprig. */
+    coinRain: Boolean = false,
+    onCoinRainDone: () -> Unit = {},
 ) {
     val mood = sprigMoodFor(spent, perDay, now)
     val progress = perDay?.takeIf { it.signum() > 0 }
@@ -182,7 +189,20 @@ internal fun TodayHero(
                         drawArc(fill, -90f, 360f * ring.value, false, Offset(inset, inset), arcSize, style = Stroke(stroke, cap = StrokeCap.Round))
                     }
                 }
-                Sprig(mood = mood, size = 120.dp, accessory = accessory, modifier = Modifier.graphicsLayer { translationY = hop.value })
+                // Behind Sprig: drawn first, inside the ring.
+                com.pennywiseai.tracker.ui.components.celebration.Celebration(
+                    play = coinRain,
+                    onFinished = onCoinRainDone,
+                    modifier = Modifier.size(168.dp),
+                )
+                Sprig(
+                    mood = mood,
+                    size = 120.dp,
+                    accessory = accessory,
+                    // Mornings: one stretch the first time Home shows today.
+                    stretch = now.hour < MORNING_HOUR && !morningStretchPlayed.also { morningStretchPlayed = true },
+                    modifier = Modifier.graphicsLayer { translationY = hop.value },
+                )
             }
             Text(
                 text = stringResource(R.string.folio_home_spent_today),
