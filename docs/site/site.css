@@ -68,7 +68,7 @@ header.top.scrolled { border-bottom-color: var(--line); }
 .bar nav a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 99px; font-size: .95rem; }
 .bar nav a:hover { color: var(--text); background: var(--raised); }
 .bar .pill-sm { margin-left: auto; }
-@media (min-width: 760px) { .bar nav { display: flex; } .bar .pill-sm { margin-left: 0; } }
+@media (min-width: 880px) { .bar nav { display: flex; } .bar .pill-sm { margin-left: 0; } }
 .icon-btn {
   width: 44px; height: 44px; border-radius: 99px; border: 1px solid var(--line); background: var(--card);
   color: var(--text); display: grid; place-items: center; cursor: pointer; flex: none;
@@ -238,6 +238,14 @@ input[type="range"] { width: 100%; margin-top: 24px; accent-color: var(--accent)
 .privacy-list li { display: flex; gap: 12px; align-items: flex-start; }
 .privacy-list li::before { content: ""; width: 22px; height: 22px; flex: none; margin-top: 2px; border-radius: 99px; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat; }
 :root[data-theme="dark"] .privacy-list li::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23052E16' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E"); }
+
+/* Story */
+.story { max-width: 760px; }
+.story > p { font-size: 1.125rem; color: var(--muted); margin-top: 16px; }
+.story > p a { color: var(--text); }
+.maker { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.maker b { display: block; }
+.maker .av { background: var(--card); }
 
 /* Download section and install guide */
 .get { text-align: center; }

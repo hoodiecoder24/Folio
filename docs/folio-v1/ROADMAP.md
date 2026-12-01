@@ -691,3 +691,7 @@ and no debug build was published in its place.
   tree, or if the tag exists. Checked: it stops at the keystore check today.
 - **FOL-57 · Bilal.** No public download yet: the upload keystore doesn't exist (FOL-27) and
   `gh` isn't installed, and a debug build was deliberately not published in its place.
+- **FOL-58 · Done.** "Why Folio exists" section (and a Story link in the header): who makes it, the
+  problem (bank texts never answer "how am I doing today?"), the approach (no typing, no account,
+  on the phone, kind), and the PennyWise AI credit. Written from what's in the repo; Bilal to
+  replace it with their own words if the real reason differs.
