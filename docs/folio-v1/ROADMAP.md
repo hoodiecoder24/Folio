@@ -716,3 +716,19 @@ links are updated.
   Canonical URL, share image (`site/og.png`) and the QR code (decoded to check) now point there.
   GitHub Pages stays up because the app's privacy link uses it. Deploy after changes with
   `npx wrangler@4 deploy`; it doesn't deploy on push by itself (see FOL-60).
+- **FOL-61 · Done.** Folio datasheet, two A4 pages, in the website's own look: `docs/datasheet/datasheet.html`
+  uses `site/site.css`, the logo, phone frames, cards and the same Sprig art (moved into
+  `docs/site/sprig.js`, now shared by the site and the datasheet; added website-only `waving` and
+  `winking` poses). Dark `Folio-Datasheet.pdf` for phones, light `Folio-Datasheet-Print.pdf` for
+  printing; both on the Desktop and behind a "Download datasheet" button in the website's Get
+  section (plus a footer link). Sprig per section: waving (hero), thinking (problem), happy (how
+  it works), cheering with coins (features), winking (privacy), waving goodbye (Get Folio).
+  Still moments: the bank SMS beside its clean row, SMS → row → filled donut, coins around Sprig.
+  Quick facts come from the code via `node scripts/build-datasheet.mjs`: Android 8.0+ (minSdk
+  26), version 2.27.0, 179 banks in 26 countries, the 5 Sri Lankan banks (supported-banks.json),
+  64 MB (the universal release APK, measured from an unsigned `assembleStandardRelease`). Two
+  pages, because one page would have needed text under 9pt. Checked by rasterising the PDFs: every
+  text run is 9pt or larger, fonts embedded, the QR decodes to the website, both links are live
+  in the PDF, and the build fails if any page's content is cut off. Choices: the photo is
+  `site/bilal.webp` (there is no `bilal.jpg`); the phone status bar was dropped from the
+  datasheet's hero because its clock was 6pt.

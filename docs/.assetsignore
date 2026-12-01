@@ -3,3 +3,6 @@
 !/index.html
 !/site/
 !/privacy/
+!/datasheet/
+/datasheet/*
+!/datasheet/*.pdf
