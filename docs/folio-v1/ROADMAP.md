@@ -743,8 +743,8 @@ links are updated.
   shops and amounts, no account numbers. Reviewed as a set at phone size; fixed clipped text
   in the SMS pile, Sprig cut off at the edge on slide 4 and hidden behind the phone on slide 5.
 - **FOL-27, FOL-57 · Done** (Claude, at Bilal's request so the download works now). Upload keystore
-  `E:\dev\keysolio-upload.jks` (RSA 4096, alias `folio-upload`, random 32-character password in
-  `E:\dev\keysolio-upload-PASSWORD.txt` and `local.properties`; none of it in git). **Bilal:** move
+  `E:\dev\keys\folio-upload.jks` (RSA 4096, alias `folio-upload`, random 32-character password in
+  `E:\dev\keys\folio-upload-PASSWORD.txt` and `local.properties`; none of it in git). **Bilal:** move
   the password into a password manager, back up the .jks, delete the text file. Signed universal
   release APK (64.2 MB, apksigner verified) published as GitHub release `folio-v2.27.0` (upstream
   already owns `v2.27.0`, so public builds use a `folio-` prefix; the script and site handle it).
