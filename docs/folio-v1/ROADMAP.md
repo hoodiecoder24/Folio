@@ -377,6 +377,14 @@ and no debug build was published in its place.
 4. From Git Bash in the repo: `./scripts/folio-web-release.sh`. The site picks up the version,
    size and checksum by itself.
 
+
+### FOL-60 · Cloudflare: auto-deploy and a nicer address · `Bilal` · P3 · Todo
+Optional. (1) Auto-deploy: Cloudflare dashboard → Workers & Pages → folio → Settings → Build →
+Connect the GitHub repo `hoodiecoder24/Folio`, branch `folio`, deploy command
+`npx wrangler@4 deploy`. (2) The address contains your account's workers.dev subdomain
+(`bilalmaisoor24`); change it under Workers & Pages → Account details → Subdomain, or add a custom
+domain under folio → Settings → Domains & Routes. Tell Claude the new address so the QR code and
+links are updated.
 ---
 
 ## Log
@@ -702,3 +710,9 @@ and no debug build was published in its place.
   sharpened and edge-defringed for dark pages; metadata stripped. Sprig sits on the desk beside
   it in matching glasses, tilted to look up at Bilal, pushes its glasses up now and then, and
   has lines on tap ("Bilal made me!", "We match. Same glasses.").
+- **FOL-59 · Done.** The website also runs on Cloudflare Workers (static assets, no server code) at
+  https://folio.bilalmaisoor24.workers.dev. `wrangler.jsonc` serves `docs/`, and `docs/.assetsignore`
+  limits the upload to `index.html`, `site/` and `privacy/` (checked: repo docs return 404).
+  Canonical URL, share image (`site/og.png`) and the QR code (decoded to check) now point there.
+  GitHub Pages stays up because the app's privacy link uses it. Deploy after changes with
+  `npx wrangler@4 deploy`; it doesn't deploy on push by itself (see FOL-60).

@@ -1,0 +1,5 @@
+# Cloudflare Workers uploads only the website from docs/ (wrangler.jsonc); the rest is repo docs.
+/*
+!/index.html
+!/site/
+!/privacy/

@@ -1,0 +1,12 @@
+// Folio website on Cloudflare Workers (static assets only, no server code).
+// Deploy: npx wrangler@4 deploy   (serves docs/, filtered by docs/.assetsignore)
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "folio",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./docs",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}
