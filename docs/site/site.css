@@ -122,6 +122,8 @@ header.top.scrolled { border-bottom-color: var(--line); }
 .qr { display: none; align-items: center; gap: 16px; margin-top: 8px; padding: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); max-width: 380px; }
 .qr img { width: 112px; height: 112px; border-radius: 10px; background: #fff; padding: 6px; flex: none; }
 .desktop .qr { display: flex; }
+.ds-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 8px; font-size: .92rem; }
+.ds-links .btn svg { width: 18px; height: 18px; }
 .ios-note { display: none; font-size: .92rem; color: var(--amber); }
 .ios .ios-note { display: block; }
 
@@ -303,6 +305,9 @@ footer { padding: 56px 0 40px; border-top: 1px solid var(--line); }
 .s-look { transform: translate(calc(var(--lx) * 1.8px), calc(var(--ly) * 2.2px)); transition: transform .18s ease-out; }
 .s-lid { transform-origin: 0 50px; transform: scaleY(var(--lid)); transition: transform .09s; }
 .s-lash { opacity: 0; }
+.s-lidR { transform: scaleY(var(--lidr, var(--lid))); }
+.s-wink { display: none; }
+.sprig[data-mood="winking"] .s-wink { display: inline; }
 .s-cheek { opacity: var(--cheeks); transition: opacity .4s; }
 .s-squash { transform-origin: 50px 92px; }
 .s-lift { transition: transform .4s var(--spring); }
